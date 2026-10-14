@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment variables
+.env
+.env.production
+.env.local
+.env.*.local
+
+# Stakeholder Resources
+# Note: Keep local copy safe, exclude large docx/pdf from standard public git pushes if needed
+Stakeholder Resources/*.pdf
+Stakeholder Resources/*.docx
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

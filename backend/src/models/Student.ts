@@ -1,0 +1,75 @@
+import mongoose, { Schema, Document } from 'mongoose';
+
+export interface INextLesson {
+  title: string;
+  date: string;
+  time: string;
+  instructor: string;
+  type: string;
+  linkOrLocation: string;
+}
+
+export interface IStudent extends Document {
+  studentId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  courseEnrolled: string;
+  packageEnrolled: string;
+  registrationDate: string;
+  status: string;
+  completedStages: number;
+  theoryExamScore?: number;
+  mockTestStatus?: string;
+  nextLesson: INextLesson;
+  // Enrollment input fields stored for reference
+  courseId?: string;
+  packageId?: string;
+  transmission?: string;
+  preferredTime?: string;
+  paymentMethod?: string;
+  momoNumber?: string;
+}
+
+const NextLessonSchema = new Schema<INextLesson>(
+  {
+    title: { type: String, required: true },
+    date: { type: String, required: true },
+    time: { type: String, required: true },
+    instructor: { type: String, required: true },
+    type: { type: String, required: true },
+    linkOrLocation: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+const StudentSchema = new Schema<IStudent>(
+  {
+    studentId: { type: String, required: true, unique: true, index: true },
+    fullName: { type: String, required: true },
+    email: { type: String, required: true },
+    phone: { type: String, required: true },
+    courseEnrolled: { type: String, required: true },
+    packageEnrolled: { type: String, required: true },
+    registrationDate: { type: String, required: true },
+    status: {
+      type: String,
+      required: true,
+      enum: ['Pending', 'In Progress', 'Completed', 'Suspended'],
+      default: 'In Progress',
+    },
+    completedStages: { type: Number, default: 1 },
+    theoryExamScore: { type: Number },
+    mockTestStatus: { type: String },
+    nextLesson: { type: NextLessonSchema, required: true },
+    courseId: { type: String },
+    packageId: { type: String },
+    transmission: { type: String },
+    preferredTime: { type: String },
+    paymentMethod: { type: String },
+    momoNumber: { type: String },
+  },
+  { timestamps: true }
+);
+
+export const Student = mongoose.model<IStudent>('Student', StudentSchema);

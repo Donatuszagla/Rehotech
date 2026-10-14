@@ -1,0 +1,161 @@
+export const typeDefs = `#graphql
+  type CompanyInfo {
+    name: String!
+    tagline: String!
+    founderCeo: String!
+    headquarters: String!
+    accraLocation: String!
+    phone: String!
+    phoneIntl: String!
+    whatsapp: String!
+    email: String!
+  }
+
+  type Division {
+    id: ID!
+    name: String!
+    slug: String!
+    tagline: String!
+    shortDescription: String!
+    fullDescription: String!
+    accentColor: String!
+    iconName: String!
+    status: String!
+    features: [String!]!
+  }
+
+  type Course {
+    id: ID!
+    code: String!
+    title: String!
+    slug: String!
+    category: String!
+    duration: String!
+    theoryHours: String!
+    practicalHours: String!
+    isPopular: Boolean
+    summary: String!
+    description: String!
+    curriculum: [String!]!
+    prerequisites: [String!]!
+    certification: String!
+  }
+
+  type PackageTier {
+    id: ID!
+    name: String!
+    badge: String
+    price: Float!
+    period: String!
+    description: String!
+    inclusions: [String!]!
+    exclusions: [String!]
+    recommendedFor: String!
+    isFeatured: Boolean
+  }
+
+  type Testimonial {
+    id: ID!
+    name: String!
+    location: String!
+    role: String!
+    rating: Int!
+    date: String!
+    comment: String!
+    courseTaken: String!
+    avatarUrl: String
+  }
+
+  type FAQItem {
+    id: ID!
+    category: String!
+    question: String!
+    answer: String!
+  }
+
+  type NextLesson {
+    title: String!
+    date: String!
+    time: String!
+    instructor: String!
+    type: String!
+    linkOrLocation: String!
+  }
+
+  type StudentProfile {
+    id: ID!
+    studentId: String!
+    fullName: String!
+    email: String!
+    phone: String!
+    courseEnrolled: String!
+    packageEnrolled: String!
+    registrationDate: String!
+    status: String!
+    completedStages: Int!
+    theoryExamScore: Int
+    mockTestStatus: String
+    nextLesson: NextLesson!
+  }
+
+  input EnrollmentInput {
+    fullName: String!
+    email: String!
+    phone: String!
+    courseId: String!
+    packageId: String!
+    transmission: String
+    preferredTime: String
+    paymentMethod: String
+    momoNumber: String
+  }
+
+  type EnrollmentResponse {
+    success: Boolean!
+    referenceCode: String!
+    message: String!
+    studentId: String!
+    amountDue: Float!
+    currency: String!
+  }
+
+  input ContactInput {
+    name: String!
+    email: String!
+    phone: String!
+    division: String!
+    subject: String
+    message: String!
+  }
+
+  type ContactResponse {
+    success: Boolean!
+    message: String!
+    ticketId: String!
+  }
+
+  type LoginResponse {
+    success: Boolean!
+    token: String
+    student: StudentProfile
+    message: String!
+  }
+
+  type Query {
+    company: CompanyInfo!
+    divisions: [Division!]!
+    division(slug: String!): Division
+    courses: [Course!]!
+    course(slug: String!): Course
+    packages: [PackageTier!]!
+    testimonials: [Testimonial!]!
+    faqs: [FAQItem!]!
+    studentProfile(studentId: String!): StudentProfile
+  }
+
+  type Mutation {
+    submitEnrollment(input: EnrollmentInput!): EnrollmentResponse!
+    submitContactEnquiry(input: ContactInput!): ContactResponse!
+    studentLogin(studentId: String!, phoneOrPin: String!): LoginResponse!
+  }
+`;

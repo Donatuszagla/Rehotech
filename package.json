@@ -1,0 +1,12 @@
+{
+  "name": "rehotech-root",
+  "private": true,
+  "description": "REHOTECH Ghana Limited - Fullstack Workspace with separate Frontend and Backend",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "start:backend": "npm --prefix backend start"
+  }
+}
