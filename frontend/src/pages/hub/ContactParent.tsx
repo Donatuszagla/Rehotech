@@ -8,7 +8,7 @@ export const ContactParent: React.FC = () => {
     name: '',
     email: '',
     phone: '',
-    division: 'Driving School & Licensing',
+    division: 'Driving School & Consultancy',
     subject: '',
     message: '',
   });
@@ -61,7 +61,7 @@ export const ContactParent: React.FC = () => {
             Contact Rehotech Ghana
           </h1>
           <p className="text-gray-600 text-sm">
-            Have an enquiry regarding our driving courses, vehicle registration, or corporate partnerships? Send us a message or call directly.
+            Have an enquiry about our driver training, accident claims, mining support, construction, car rental, towing, or insurance assessment services? Contact us directly.
           </p>
         </div>
 
@@ -214,9 +214,13 @@ export const ContactParent: React.FC = () => {
                       onChange={handleChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                     >
-                      <option value="Driving School & Licensing">Driving School & Licensing</option>
-                      <option value="Construction & Engineering">Construction & Engineering</option>
-                      <option value="Executive Office">Executive Office / Partnerships</option>
+                      <option value="Driving School & Consultancy">Driving School & Consultancy</option>
+                      <option value="Motor Accident Claims Assistance">Motor Accident Claims Assistance</option>
+                      <option value="Mining Support Services">Mining Support Services</option>
+                      <option value="Building Construction & Property Management">Building Construction & Property Management</option>
+                      <option value="Car Rental & Vehicle Towing">Car Rental & Vehicle Towing</option>
+                      <option value="Insurance Assessor & Vehicle Evaluation">Insurance Assessor & Vehicle Evaluation</option>
+                      <option value="Executive Office / Partnerships">Executive Office / Partnerships</option>
                     </select>
                   </div>
                 </div>

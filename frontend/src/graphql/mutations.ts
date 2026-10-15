@@ -47,6 +47,7 @@ export const STUDENT_LOGIN = gql`
         completedStages
         theoryExamScore
         mockTestStatus
+        paymentStatus
         nextLesson {
           title
           date
@@ -54,9 +55,26 @@ export const STUDENT_LOGIN = gql`
           instructor
           type
           linkOrLocation
+          videoUrl
+          hasLiveQA
         }
       }
       message
     }
   }
 `;
+
+export const CONFIRM_PAYMENT = gql`
+  mutation ConfirmPayment($studentId: String!, $referenceCode: String!, $paystackRef: String!) {
+    confirmPayment(studentId: $studentId, referenceCode: $referenceCode, paystackRef: $paystackRef) {
+      success
+      studentId
+      referenceCode
+      message
+      smsStatus
+      emailStatus
+      tempPin
+    }
+  }
+`;
+

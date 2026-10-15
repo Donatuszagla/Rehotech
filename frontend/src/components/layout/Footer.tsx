@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
             <span className="font-bold text-white text-sm">Rehotech Ghana Ltd</span>
           </div>
           <p className="text-sm text-gray-400 leading-relaxed mb-4">
-            A multi-division company offering driving education, civil engineering, construction, and mining support services across Ghana.
+            A Ghanaian company delivering specialised driver training, accident claims assistance, mining support, building construction, car rental, vehicle towing, and insurance assessment.
           </p>
           <div className="space-y-2 text-sm">
             <a href="tel:+233243744631" className="flex items-center gap-2 hover:text-white transition-colors">

@@ -136,6 +136,7 @@ export const GET_STUDENT_PROFILE = gql`
       completedStages
       theoryExamScore
       mockTestStatus
+      paymentStatus
       nextLesson {
         title
         date
@@ -143,6 +144,8 @@ export const GET_STUDENT_PROFILE = gql`
         instructor
         type
         linkOrLocation
+        videoUrl
+        hasLiveQA
       }
     }
   }

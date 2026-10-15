@@ -42,7 +42,7 @@ const mockLink = new ApolloLink((operation: Operation) => {
               data: {
                 company: {
                   name: 'Rehotech Ghana Limited',
-                  tagline: 'Engineering Progress · Driving Solutions · Building Futures',
+                  tagline: 'Professional Services · Specialised Driver Training · Fleet & Mining Support',
                   founderCeo: 'Mr. Stephen Otoo',
                   headquarters: 'Kumasi, Ashanti Region, Ghana',
                   accraLocation: 'East Legon / UPSA Road, Greater Accra, Ghana',

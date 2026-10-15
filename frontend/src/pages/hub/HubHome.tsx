@@ -4,46 +4,63 @@ import { FaCheckCircle, FaPhone, FaWhatsapp, FaArrowRight } from 'react-icons/fa
 
 const divisions = [
   {
-    name: 'Driving School & Licensing',
-    desc: 'DVLA-approved driver training, theory classes, and full licensing support.',
-    status: 'Now Open',
+    name: 'Driving School & Consultancy',
+    desc: 'DVLA-accredited driver training for individuals and corporate organisations, dual-control practicals, defensive driving, and professional road safety consultancy.',
+    status: 'Actively Enrolling',
     path: '/driving-school',
     image: '/images/hero-lesson.jpg',
     active: true,
   },
   {
-    name: 'Civil Engineering Works',
-    desc: 'Structural engineering, drainage, foundations, and site development.',
-    status: 'Coming Soon',
-    path: '/businesses',
-    image: '/images/construction.jpg',
-    active: false,
-  },
-  {
-    name: 'Road & Building Construction',
-    desc: 'Commercial buildings, residential turnkey builds, and asphalt paving.',
-    status: 'Coming Soon',
-    path: '/businesses',
-    image: '/images/parallax-fleet.jpg',
+    name: 'Motor Accident Claims Assistance',
+    desc: 'Expert guidance with accident incident documentation, insurer liaison, damage assessment, and prompt claims settlement.',
+    status: 'Available',
+    path: '/contact?service=accident-claims',
+    image: '/images/in-car.jpg',
     active: false,
   },
   {
     name: 'Mining Support Services',
-    desc: 'Logistics, heavy equipment support, and specialized contractor operations.',
-    status: 'Coming Soon',
-    path: '/businesses',
-    image: '/images/in-car.jpg',
+    desc: 'Critical site logistics, heavy equipment deployment, personnel transit, and specialized contractor operations compliant with HSEQ standards.',
+    status: 'Available',
+    path: '/contact?service=mining-support',
+    image: '/images/construction.jpg',
+    active: false,
+  },
+  {
+    name: 'Building Construction & Property Management',
+    desc: 'Residential, commercial, and institutional building construction plus comprehensive property management and facilities oversight.',
+    status: 'Available',
+    path: '/contact?service=building-construction',
+    image: '/images/parallax-fleet.jpg',
+    active: false,
+  },
+  {
+    name: 'Car Rental & Vehicle Towing',
+    desc: 'Executive sedans and SUVs for corporate lease and daily hire, plus 24/7 emergency breakdown towing and roadside recovery.',
+    status: 'Available',
+    path: '/contact?service=car-rental-towing',
+    image: '/images/license-success.jpg',
+    active: false,
+  },
+  {
+    name: 'Insurance Assessor & Vehicle Evaluation',
+    desc: 'Independent vehicle damage assessment, insurance loss adjustment, certified pre-purchase inspection, and market valuation reporting.',
+    status: 'Available',
+    path: '/contact?service=insurance-assessor',
+    image: '/images/parallax-fleet.jpg',
     active: false,
   },
 ];
 
+
 const whyUs = [
-  'Licensed and DVLA-accredited driving institution',
-  'Experienced, certified driving instructors',
-  'Modern fleet of dual-control training vehicles',
-  'Online theory classes via Zoom and physical sessions',
-  'Flexible payment plans with Ghana Mobile Money',
-  'Convenient offices in Kumasi and Accra',
+  'Specialised driver training for individuals and corporate organisations',
+  'Professional motor accident claims assistance and insurer liaison',
+  'Dependable mining support logistics and heavy operations',
+  'Building construction and property management services',
+  'Reliable car rental fleet and 24/7 emergency vehicle towing',
+  'Certified insurance assessment and independent vehicle evaluation',
 ];
 
 export const HubHome: React.FC = () => {
@@ -60,15 +77,15 @@ export const HubHome: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-950/85 to-blue-900/70" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <span className="inline-block bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded mb-3 uppercase tracking-wider">
               Rehotech Ghana Limited
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-5 drop-shadow-sm">
-              Engineering Progress.<br />Driving Solutions.<br />Building Futures.
+              Reliable Services.<br />Professional Standards.<br />Practical Solutions.
             </h1>
             <p className="text-blue-100 text-base sm:text-lg mb-8 leading-relaxed drop-shadow">
-              A Ghanaian corporate enterprise offering accredited driving education, civil engineering, construction, and mining support services.
+              Rehotech Ghana Limited is a Ghanaian company committed to delivering reliable, professional, and customer-focused services across multiple industries. Our core services include specialised driver training, motor accident claims assistance, mining support, building construction and property management, car rental, vehicle towing, and insurance assessment.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -76,6 +93,12 @@ export const HubHome: React.FC = () => {
                 className="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded transition shadow-md"
               >
                 Visit Driving School
+              </Link>
+              <Link
+                to="/businesses"
+                className="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold px-6 py-3 rounded transition backdrop-blur-sm"
+              >
+                Our Businesses
               </Link>
               <Link
                 to="/contact"
@@ -91,17 +114,17 @@ export const HubHome: React.FC = () => {
       {/* ── 2. WHAT WE DO: VISUAL BUSINESS VERTICALS ───────────────────── */}
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-3xl mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
               Operating Divisions
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">What We Do</h2>
-            <p className="text-gray-500 text-sm mt-1">
-              Rehotech operates across multiple business verticals. Division 1 (Driving School) is actively enrolling students today.
+            <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+              We deliver a diverse portfolio of professional services designed to meet the needs of individuals, corporate organisations, and institutional clients across Ghana.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {divisions.map((d) => (
               <div
                 key={d.name}
@@ -142,9 +165,9 @@ export const HubHome: React.FC = () => {
                     ) : (
                       <Link
                         to={d.path}
-                        className="text-xs text-gray-400 hover:text-blue-700"
+                        className="text-xs text-blue-700 font-semibold hover:underline inline-flex items-center gap-1"
                       >
-                        Learn more →
+                        Inquire About Service <FaArrowRight className="text-[10px]" />
                       </Link>
                     )}
                   </div>
@@ -158,29 +181,29 @@ export const HubHome: React.FC = () => {
       {/* ── 3. PARALLAX FIXED-BACKGROUND STRIP (STEP AHEAD STYLE) ───────── */}
       <section
         className="parallax-bg relative py-20 text-white my-6"
-        style={{ backgroundImage: "url('/images/construction.jpg')" }}
+        style={{ backgroundImage: "url('/images/hero-lesson.jpg')" }}
       >
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[2px]" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-2xl sm:text-4xl font-extrabold mb-3">
-            Committed to Quality, Safety & National Standards
+            Knowledge, Skills &amp; Service Excellence
           </h2>
-          <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto mb-8">
-            From educating the next generation of safe drivers to executing strategic infrastructure works, Rehotech delivers reliable results aligned with client needs.
+          <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+            At Rehotech Ghana Limited, we are committed to professionalism, safety, efficiency, and service excellence — delivering practical solutions that meet the diverse needs of individuals, corporate organisations, and institutional clients.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/driving-school/register"
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded text-sm transition shadow-lg"
             >
-              Enroll in Driving School
+              Enroll in Driver Training
             </Link>
             <Link
               to="/about"
               className="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold px-6 py-3 rounded text-sm transition"
             >
-              About Company
+              About Rehotech
             </Link>
           </div>
         </div>

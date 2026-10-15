@@ -5,34 +5,38 @@ import { FaCheck, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
 export const AboutParent: React.FC = () => {
   const whyChooseUs = [
     {
-      title: 'Integrated Services',
-      desc: 'Versatile service delivery across driver education, vehicle documentation, engineering, construction, and mining support.',
+      title: 'Driving School & Consultancy',
+      desc: 'Specialised driver training for individuals and corporate organisations, with DVLA licensing support, defensive driving, and road safety consultancy.',
     },
     {
-      title: 'Client-Centered Delivery',
-      desc: 'Structured around understanding and responding directly to individual and corporate client requirements.',
+      title: 'Motor Accident Claims Assistance',
+      desc: 'Professional end-to-end guidance, damage documentation, and insurer liaison to ensure fair and prompt resolution of accident claims.',
     },
     {
-      title: 'Professional Conduct',
-      desc: 'A firm commitment to integrity, transparent pricing, and ethical service delivery.',
+      title: 'Mining Support Services',
+      desc: "Dependable site logistics, heavy equipment deployment, and specialized contractor operations compliant with Ghana's mining HSEQ standards.",
     },
     {
-      title: 'Practical Solutions',
-      desc: 'Focus on efficient and realistic solutions aligned directly with client budgets, timelines, and statutory objectives.',
+      title: 'Building Construction & Property Management',
+      desc: 'Residential, commercial, and institutional building construction, plus property management and facilities oversight across Ghana.',
     },
     {
-      title: 'Long-Term Relationships',
-      desc: 'Built on mutual trust, organizational accountability, and sustainable partnerships.',
+      title: 'Car Rental & Vehicle Towing',
+      desc: 'Executive and utility fleet for corporate lease and daily hire, plus 24/7 emergency breakdown towing and roadside recovery.',
+    },
+    {
+      title: 'Insurance Assessor & Vehicle Evaluation',
+      desc: 'Certified independent vehicle damage assessment, insurance loss adjustment, pre-purchase inspection, and market valuation reports.',
     },
   ];
 
   const industriesServed = [
-    'Private individuals and first-time learners',
-    'Corporate organizations and commercial fleets',
-    'Construction companies and contractors',
-    'Mining firms and logistics operators',
-    'Property developers and estate planners',
-    'Educational institutions and public organizations',
+    'Individual learners and licensed drivers',
+    'Corporate organisations and commercial fleets',
+    'Mining firms and heavy industrial contractors',
+    'Insurance companies and motor assessors',
+    'Property developers and estate managers',
+    'Institutional clients and public agencies',
   ];
 
   return (
@@ -41,7 +45,7 @@ export const AboutParent: React.FC = () => {
       <section className="relative py-20 bg-gray-900 text-white overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center animate-kenburns"
-          style={{ backgroundImage: "url('/images/construction.jpg')" }}
+          style={{ backgroundImage: "url('/images/parallax-fleet.jpg')" }}
         />
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[1px]" />
 
@@ -52,8 +56,8 @@ export const AboutParent: React.FC = () => {
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
             About Rehotech Ghana Limited
           </h1>
-          <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Founded by Mr. Stephen Otoo, Rehotech Ghana Limited is an indigenous corporate enterprise with its corporate headquarters in Kumasi, Ashanti Region, and operational hubs in Greater Accra.
+          <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
+            Rehotech Ghana Limited is a Ghanaian company committed to delivering reliable, professional, and customer-focused services across multiple industries. We provide a diverse portfolio of services designed to meet the needs of individuals, corporate organisations, and institutional clients.
           </p>
         </div>
       </section>
@@ -65,7 +69,7 @@ export const AboutParent: React.FC = () => {
             <div className="h-48 overflow-hidden">
               <img
                 src="/images/parallax-fleet.jpg"
-                alt="Rehotech Driving School Fleet"
+                alt="Rehotech Corporate Fleet"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -74,10 +78,10 @@ export const AboutParent: React.FC = () => {
                 Our Vision
               </span>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Driving Solutions, Building Futures
+                Delivering Reliable Services Across Industries
               </h3>
               <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                To be recognized as a leading indigenous multidisciplinary solutions company in Ghana, delivering high-value services that improve road safety, build infrastructure, and empower individuals and enterprises.
+                To be Ghana’s premier indigenous solutions company across driver education, accident claims facilitation, mining support, car rental, and vehicle recovery — recognized for safety, operational integrity, and client trust.
               </p>
             </div>
           </div>
@@ -85,8 +89,8 @@ export const AboutParent: React.FC = () => {
           <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
             <div className="h-48 overflow-hidden">
               <img
-                src="/images/construction.jpg"
-                alt="Rehotech Civil Engineering Works"
+                src="/images/hero-lesson.jpg"
+                alt="Rehotech Specialised Driver Training"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -95,10 +99,10 @@ export const AboutParent: React.FC = () => {
                 Our Mission
               </span>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Commitment to Excellence & Safety
+                Professionalism, Safety & Service Excellence
               </h3>
               <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                To provide accessible, high-standard professional services through disciplined teamwork, modern technology, and customer-first execution across all our operating divisions.
+                At Rehotech Ghana Limited, we are committed to professionalism, safety, efficiency, and service excellence. Through our dedication to quality service delivery and customer satisfaction, we strive to build lasting relationships with our clients while providing practical solutions that meet their diverse needs.
               </p>
             </div>
           </div>
@@ -112,10 +116,10 @@ export const AboutParent: React.FC = () => {
           <div className="absolute inset-0 bg-blue-950/85" />
           <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
             <h3 className="text-2xl sm:text-3xl font-bold mb-3">
-              Integrity, Professionalism & Value Delivery
+              Integrity, Professionalism & Safety Delivery
             </h3>
             <p className="text-blue-100 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
-              We uphold the highest ethical and regulatory standards in driver training, technical coordination, and stakeholder engagements across Ghana.
+              We provide a diverse portfolio of services — from specialised driver training and motor accident claims to mining support, building construction, car rental, and insurance assessment — built on a foundation of integrity and client trust.
             </p>
           </div>
         </section>

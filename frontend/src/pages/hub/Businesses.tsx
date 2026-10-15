@@ -19,14 +19,14 @@ export const Businesses: React.FC = () => {
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
             Rehotech Business Verticals
           </h1>
-          <p className="text-gray-600 text-sm">
-            Rehotech Ghana Limited operates multiple service divisions providing practical solutions across driver education, construction, and engineering.
+          <p className="text-gray-600 text-sm max-w-2xl mx-auto leading-relaxed">
+            Rehotech Ghana Limited is a Ghanaian company committed to delivering reliable, professional, and customer-focused services across multiple industries. Our core services include specialised driver training, motor accident claims assistance, mining support, building construction and property management, car rental, vehicle towing, and insurance assessment.
           </p>
         </div>
 
         <div className="space-y-6 mb-16 max-w-4xl mx-auto">
           {divisions.map((div, idx) => {
-            const isActive = div.status === 'active';
+            const isDrivingSchool = div.slug === 'driving-school';
 
             return (
               <div
@@ -42,11 +42,9 @@ export const Businesses: React.FC = () => {
                     <h3 className="text-xl font-bold text-gray-900">{div.name}</h3>
                   </div>
                   <span
-                    className={`inline-block text-xs font-semibold px-2.5 py-1 rounded self-start sm:self-auto ${
-                      isActive ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'
-                    }`}
+                    className="inline-block text-xs font-semibold px-2.5 py-1 rounded self-start sm:self-auto bg-green-50 text-green-700"
                   >
-                    {isActive ? 'Active Operations' : 'Pipeline'}
+                    Active Operations
                   </span>
                 </div>
 
@@ -70,7 +68,7 @@ export const Businesses: React.FC = () => {
 
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                   <span className="text-xs text-gray-500 italic">{div.tagline}</span>
-                  {isActive ? (
+                  {isDrivingSchool ? (
                     <Link
                       to="/driving-school"
                       className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-4 py-2 rounded transition"
@@ -79,10 +77,10 @@ export const Businesses: React.FC = () => {
                     </Link>
                   ) : (
                     <Link
-                      to="/contact"
-                      className="text-xs text-blue-700 font-semibold hover:underline"
+                      to={`/contact?service=${div.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs text-blue-700 font-semibold hover:underline"
                     >
-                      Inquire About Division →
+                      Inquire About Service <FaArrowRight className="text-[10px]" />
                     </Link>
                   )}
                 </div>
