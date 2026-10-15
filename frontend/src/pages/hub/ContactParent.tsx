@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
 import { useMutation } from '@apollo/client';
 import { SUBMIT_CONTACT_ENQUIRY } from '../../graphql/mutations';
-import {
-  FaMapMarkerAlt,
-  FaPhoneAlt,
-  FaWhatsapp,
-  FaEnvelope,
-  FaClock,
-  FaCheckCircle,
-} from 'react-icons/fa';
-import { ShieldCheck } from 'lucide-react';
+import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaCheckCircle } from 'react-icons/fa';
 
 export const ContactParent: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -50,60 +42,124 @@ export const ContactParent: React.FC = () => {
           ticketId: res.data.submitContactEnquiry.ticketId,
           message: res.data.submitContactEnquiry.message,
         });
-        window.scrollTo({ top: 200, behavior: 'smooth' });
+        window.scrollTo({ top: 100, behavior: 'smooth' });
       }
     } catch (err) {
       console.error(err);
+      alert('Error sending message. Please call 024 374 4631.');
     }
   };
 
   return (
-    <div className="py-12 bg-slate-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-reho-cobalt-600 bg-reho-cobalt-50 px-3 py-1 rounded-full border border-reho-cobalt-200 inline-block mb-3">
-            Client Services & Inquiries
+    <div className="py-12 bg-gray-50 min-h-screen">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
+            Get In Touch
           </span>
-          <h1 className="text-3xl sm:text-5xl font-display font-extrabold text-reho-navy-900 tracking-tight">
-            Contact Rehotech Ghana Limited
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
+            Contact Rehotech Ghana
           </h1>
-          <p className="text-sm text-slate-600 mt-2">
-            Connect with our headquarters in Kumasi or our Accra regional training and operations hub.
+          <p className="text-gray-600 text-sm">
+            Have an enquiry regarding our driving courses, vehicle registration, or corporate partnerships? Send us a message or call directly.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
-          {/* Col 1: Contact Form */}
-          <div className="lg:col-span-7 bg-white rounded-card shadow-ambient border border-slate-200 p-8 sm:p-10">
-            {submittedTicket ? (
-              <div className="text-center py-8 space-y-4">
-                <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
-                  <FaCheckCircle />
-                </div>
-                <h3 className="text-2xl font-bold text-reho-navy-900">
-                  Enquiry Dispatched Successfully
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                  {submittedTicket.message}
-                </p>
-                <div className="inline-block bg-slate-100 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-700">
-                  Tracking Ticket: {submittedTicket.ticketId}
-                </div>
-                <div className="pt-4">
-                  <button
-                    onClick={() => setSubmittedTicket(null)}
-                    className="px-6 py-2.5 bg-reho-cobalt-600 text-white rounded-btn text-xs font-bold"
-                  >
-                    Send Another Message
-                  </button>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left: Contact Info */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-6">
+              <h3 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-3">
+                Corporate Office Details
+              </h3>
+
+              <div className="flex items-start gap-3">
+                <FaPhoneAlt className="text-blue-700 text-sm mt-1 shrink-0" />
+                <div>
+                  <h4 className="font-bold text-sm text-gray-900">Phone Support</h4>
+                  <p className="text-xs text-gray-500">Mon - Sat, 7:00 AM - 6:00 PM</p>
+                  <a href="tel:0243744631" className="text-sm font-semibold text-blue-700 hover:underline">
+                    024 374 4631
+                  </a>
                 </div>
               </div>
+
+              <div className="flex items-start gap-3">
+                <FaWhatsapp className="text-green-600 text-base mt-0.5 shrink-0" />
+                <div>
+                  <h4 className="font-bold text-sm text-gray-900">WhatsApp Desk</h4>
+                  <p className="text-xs text-gray-500">Quick replies & booking assistance</p>
+                  <a
+                    href="https://wa.me/233243744631"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-green-700 hover:underline"
+                  >
+                    +233 24 374 4631
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <FaEnvelope className="text-blue-700 text-sm mt-1 shrink-0" />
+                <div>
+                  <h4 className="font-bold text-sm text-gray-900">Email Enquiries</h4>
+                  <p className="text-xs text-gray-500">Official correspondence</p>
+                  <a href="mailto:info@rehotechgh.com" className="text-sm font-semibold text-gray-800 hover:underline">
+                    info@rehotechgh.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 border-t border-gray-100 pt-4">
+                <FaMapMarkerAlt className="text-blue-700 text-base mt-0.5 shrink-0" />
+                <div>
+                  <h4 className="font-bold text-sm text-gray-900">Office Locations</h4>
+                  <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+                    <strong>Kumasi (HQ):</strong> Ahodwo / Danyame Road, Ashanti Region.<br />
+                    <strong>Accra Hub:</strong> East Legon / UPSA Enclave, Greater Accra.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Contact Form */}
+          <div className="lg:col-span-7">
+            {submittedTicket ? (
+              <div className="bg-white border border-gray-200 rounded-lg p-8 text-center shadow-sm">
+                <div className="w-14 h-14 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                  <FaCheckCircle />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-1">
+                  Message Sent Successfully!
+                </h3>
+                <p className="text-xs text-gray-500 mb-4 font-mono">
+                  Ticket Reference: {submittedTicket.ticketId}
+                </p>
+                <p className="text-sm text-gray-600 mb-6">
+                  {submittedTicket.message}
+                </p>
+                <button
+                  onClick={() => setSubmittedTicket(null)}
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-6 py-2.5 rounded transition"
+                >
+                  Send Another Message
+                </button>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form
+                onSubmit={handleSubmit}
+                className="bg-white border border-gray-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-4"
+              >
+                <h3 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-4">
+                  Send Us a Direct Message
+                </h3>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      Your Name *
+                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                      Your Full Name *
                     </label>
                     <input
                       type="text"
@@ -111,30 +167,13 @@ export const ContactParent: React.FC = () => {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="e.g. Stephen Mensah"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-reho-cobalt-500 text-sm"
+                      placeholder="e.g. John Mensah"
+                      className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="stephen@example.com"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-reho-cobalt-500 text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
                       Phone Number *
                     </label>
                     <input
@@ -143,33 +182,47 @@ export const ContactParent: React.FC = () => {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="024 374 4631"
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-reho-cobalt-500 text-sm"
+                      placeholder="e.g. 024 123 4567"
+                      className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="e.g. john@example.com"
+                      className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      Business Division Routing *
+                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                      Department / Service
                     </label>
                     <select
                       name="division"
                       value={formData.division}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-reho-cobalt-500 text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                     >
-                      <option>Driving School & Licensing (Division 1)</option>
-                      <option>Civil Engineering Works</option>
-                      <option>Road & Building Construction</option>
-                      <option>Mining Support Services</option>
-                      <option>Market Evaluation & Consultation</option>
-                      <option>General Corporate Administration</option>
+                      <option value="Driving School & Licensing">Driving School & Licensing</option>
+                      <option value="Construction & Engineering">Construction & Engineering</option>
+                      <option value="Executive Office">Executive Office / Partnerships</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
                     Subject
                   </label>
                   <input
@@ -177,124 +230,35 @@ export const ContactParent: React.FC = () => {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Brief description of your inquiry"
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-reho-cobalt-500 text-sm"
+                    placeholder="e.g. Enrollment enquiry for weekend cohort"
+                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Message / Project Details *
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                    Your Message *
                   </label>
                   <textarea
-                    rows={4}
                     name="message"
                     required
+                    rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="How can Rehotech assist your personal or corporate requirements?"
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-reho-cobalt-500 text-sm"
+                    placeholder="Write your message here..."
+                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-reho-cobalt-600 hover:bg-reho-cobalt-700 text-white font-bold rounded-btn text-xs uppercase tracking-wider shadow-sm transition-colors disabled:opacity-50"
+                  className="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2.5 rounded text-sm transition"
                 >
-                  {loading ? 'Transmitting Message...' : 'Submit Official Enquiry'}
+                  {loading ? 'Sending Message...' : 'Submit Message'}
                 </button>
               </form>
             )}
-          </div>
-
-          {/* Col 2: Branch Info & Hours */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-reho-navy-950 text-white rounded-card shadow-ambient-lg p-8 border border-slate-800 space-y-6">
-              <h3 className="text-xl font-bold text-white border-b border-slate-800 pb-3 flex items-center">
-                <ShieldCheck className="w-4 h-4 mr-2 text-reho-gold-400" />
-                Office Locations & Desks
-              </h3>
-
-              <div className="space-y-4 text-xs text-slate-300">
-                <div className="flex items-start space-x-3">
-                  <FaMapMarkerAlt className="text-reho-gold-400 mt-1 shrink-0 text-base" />
-                  <div>
-                    <strong className="text-white block text-sm">
-                      Corporate Headquarters (Ashanti):
-                    </strong>
-                    <span>Kumasi, Ashanti Region, Ghana</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-3">
-                  <FaMapMarkerAlt className="text-reho-cobalt-400 mt-1 shrink-0 text-base" />
-                  <div>
-                    <strong className="text-white block text-sm">
-                      Accra Regional Enclave & Depot:
-                    </strong>
-                    <span>East Legon (Opposite UPSA), Greater Accra</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 pt-2">
-                  <FaPhoneAlt className="text-reho-gold-400 shrink-0" />
-                  <div>
-                    <span className="text-slate-400 block text-[11px]">Primary Telephone:</span>
-                    <a href="tel:0243744631" className="text-white font-bold hover:underline">
-                      024 374 4631
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3">
-                  <FaWhatsapp className="text-emerald-400 shrink-0 text-base" />
-                  <div>
-                    <span className="text-slate-400 block text-[11px]">WhatsApp Live Desk:</span>
-                    <a
-                      href="https://wa.me/233243744631"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-emerald-400 font-bold hover:underline"
-                    >
-                      +233 24 374 4631
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3">
-                  <FaEnvelope className="text-slate-400 shrink-0" />
-                  <div>
-                    <span className="text-slate-400 block text-[11px]">Corporate Email:</span>
-                    <a href="mailto:info@rehotechgh.com" className="text-slate-200 hover:underline">
-                      info@rehotechgh.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 pt-2 border-t border-slate-800">
-                  <FaClock className="text-slate-400 shrink-0" />
-                  <div>
-                    <span className="text-slate-400 block text-[11px]">Operating Hours:</span>
-                    <span>Monday – Saturday: 7:00 AM – 6:00 PM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Map Embed Visual */}
-            <div className="bg-white rounded-card shadow-ambient border border-slate-200 p-6 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Google Business Profile Map
-              </span>
-              <div className="rounded-xl overflow-hidden border border-slate-200 aspect-video bg-slate-100 flex items-center justify-center text-slate-400 text-xs text-center p-4">
-                <div>
-                  <FaMapMarkerAlt className="text-3xl text-reho-cobalt-600 mx-auto mb-2" />
-                  <strong className="text-slate-700 block">Rehotech Accra & Kumasi Training Hubs</strong>
-                  <span>East Legon, Opposite UPSA & Kumasi Central</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

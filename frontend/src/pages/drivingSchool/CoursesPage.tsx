@@ -3,7 +3,6 @@ import { useQuery } from '@apollo/client';
 import { GET_COURSES } from '../../graphql/queries';
 import { COURSES_DATA, Course } from '../../graphql/mockData';
 import { CourseCard } from '../../components/division/CourseCard';
-import { FaGraduationCap, FaFilter, FaCheckCircle, FaCar, FaClock } from 'react-icons/fa';
 
 export const CoursesPage: React.FC = () => {
   const { data } = useQuery(GET_COURSES);
@@ -18,47 +17,36 @@ export const CoursesPage: React.FC = () => {
       : courses.filter((c) => c.category === selectedCategory);
 
   return (
-    <div className="py-12 bg-slate-50 min-h-screen">
+    <div className="py-12 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Page Banner */}
-        <div className="bg-reho-navy-950 text-white rounded-card shadow-ambient-lg p-8 sm:p-12 mb-12 border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-reho-cobalt-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div className="relative z-10 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-reho-gold-400 bg-reho-gold-500/10 px-3 py-1 rounded-full border border-reho-gold-500/20 inline-block mb-3">
-              Driver Curriculum & Courses
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight mb-3">
-              Professional Driver Training Catalog
-            </h1>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Designed with strict adherence to DVLA standards, Ghana Highway Codes, and defensive road navigation. Choose a track tailored to your current driving ability.
-            </p>
-          </div>
+        {/* Banner */}
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
+            Driver Training Programs
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
+            Our Driving Courses
+          </h1>
+          <p className="text-gray-600 text-sm">
+            Choose a course suited to your experience level. All programs follow official DVLA standards with live Zoom theory and practical driving sessions.
+          </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div className="flex items-center space-x-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
-            <FaFilter className="text-reho-cobalt-600" />
-            <span>Filter By Category:</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                  selectedCategory === cat
-                    ? 'bg-reho-cobalt-600 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        {/* Filter */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-1.5 rounded text-xs font-semibold transition ${
+                selectedCategory === cat
+                  ? 'bg-blue-700 text-white'
+                  : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
 
         {/* Courses Grid */}
@@ -68,51 +56,51 @@ export const CoursesPage: React.FC = () => {
           ))}
         </div>
 
-        {/* 3 Core Components Callout */}
-        <div className="bg-white rounded-card shadow-ambient border border-slate-200 p-8 sm:p-10">
+        {/* 3 Pillars */}
+        <div className="bg-white border border-gray-200 rounded-lg p-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <h3 className="text-xl font-bold text-reho-navy-900">
-              The 3 Pillars of Every Rehotech Course
+            <h3 className="text-xl font-bold text-gray-900">
+              Every Course Includes 3 Key Elements
             </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              As mandated by DVLA regulations and corporate training standards.
+            <p className="text-xs text-gray-500 mt-1">
+              Required by DVLA standards to ensure you become a safe, licensed driver.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div className="p-6 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="w-12 h-12 bg-reho-cobalt-50 text-reho-cobalt-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
+            <div className="p-5 rounded bg-gray-50 border border-gray-100">
+              <span className="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-sm mx-auto mb-3">
                 1
-              </div>
-              <h4 className="font-bold text-sm text-slate-900 mb-1">
-                Theory Training (Zoom & Physical)
+              </span>
+              <h4 className="font-bold text-sm text-gray-900 mb-1">
+                Theory Classes (Zoom & In-Person)
               </h4>
-              <p className="text-xs text-slate-600">
-                Delivered via live Zoom classrooms and in-person lectures. All applicants, including experienced drivers, complete theory to prepare for the written test.
+              <p className="text-xs text-gray-600">
+                Covers road safety signs, highway code, and computerized DVLA mock test preparation.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
+            <div className="p-5 rounded bg-gray-50 border border-gray-100">
+              <span className="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-sm mx-auto mb-3">
                 2
-              </div>
-              <h4 className="font-bold text-sm text-slate-900 mb-1">
+              </span>
+              <h4 className="font-bold text-sm text-gray-900 mb-1">
                 Certified Medical Eye Testing
               </h4>
-              <p className="text-xs text-slate-600">
-                Conducted with certified optometry standards on-site or via accredited partners to verify visual acuity, color perception, and peripheral fields.
+              <p className="text-xs text-gray-600">
+                Official vision test conducted on-site to verify visual acuity and color perception.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
+            <div className="p-5 rounded bg-gray-50 border border-gray-100">
+              <span className="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-sm mx-auto mb-3">
                 3
-              </div>
-              <h4 className="font-bold text-sm text-slate-900 mb-1">
-                Practical Wheel Training & Assessment
+              </span>
+              <h4 className="font-bold text-sm text-gray-900 mb-1">
+                In-Car Practical Training
               </h4>
-              <p className="text-xs text-slate-600">
-                One-on-one sessions on our dual-control car fleet with certified instructors, culminating in mock road assessments prior to the official DVLA test.
+              <p className="text-xs text-gray-600">
+                One-on-one sessions in air-conditioned dual-control vehicles with certified instructors.
               </p>
             </div>
           </div>

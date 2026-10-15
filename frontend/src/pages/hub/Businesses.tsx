@@ -3,151 +3,88 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GET_DIVISIONS } from '../../graphql/queries';
 import { DIVISIONS_DATA, Division } from '../../graphql/mockData';
-import {
-  FaGraduationCap,
-  FaBuilding,
-  FaHardHat,
-  FaTruck,
-  FaChartLine,
-  FaCheckCircle,
-  FaArrowRight,
-} from 'react-icons/fa';
-import { ShieldCheck } from 'lucide-react';
+import { FaArrowRight, FaCheck } from 'react-icons/fa';
 
 export const Businesses: React.FC = () => {
   const { data } = useQuery(GET_DIVISIONS);
   const divisions: Division[] = data?.divisions || DIVISIONS_DATA;
 
-  const iconMap: Record<string, any> = {
-    Car: FaGraduationCap,
-    HardHat: FaHardHat,
-    Building: FaBuilding,
-    Pickaxe: FaTruck,
-    Briefcase: FaChartLine,
-  };
-
   return (
-    <div className="py-12 bg-slate-50 min-h-screen">
+    <div className="py-12 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-reho-cobalt-600 bg-reho-cobalt-50 px-3 py-1 rounded-full border border-reho-cobalt-200 inline-block mb-3">
-            Plug-and-Play Architecture
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
+            Our Divisions
           </span>
-          <h1 className="text-3xl sm:text-5xl font-display font-extrabold text-reho-navy-900 tracking-tight">
-            Our Business Verticals
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
+            Rehotech Business Verticals
           </h1>
-          <p className="text-sm text-slate-600 mt-2">
-            Engineered to scale. Rehotech unites high-performing divisions under one shared design language, corporate standard, and executive governance.
+          <p className="text-gray-600 text-sm">
+            Rehotech Ghana Limited operates multiple service divisions providing practical solutions across driver education, construction, and engineering.
           </p>
         </div>
 
-        <div className="space-y-12 mb-16">
+        <div className="space-y-6 mb-16 max-w-4xl mx-auto">
           {divisions.map((div, idx) => {
-            const Icon = iconMap[div.iconName] || FaCheckCircle;
             const isActive = div.status === 'active';
 
             return (
               <div
                 key={div.id}
                 id={div.slug}
-                className={`bg-white rounded-card shadow-ambient border p-8 sm:p-10 transition-all ${
-                  isActive
-                    ? 'border-reho-cobalt-300 ring-2 ring-reho-cobalt-500/10'
-                    : 'border-slate-200'
-                }`}
+                className="bg-white border border-gray-200 rounded-lg p-6 sm:p-8 hover:border-blue-700 transition"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  <div className="lg:col-span-8 space-y-4">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-12 h-12 rounded-xl bg-reho-cobalt-50 text-reho-cobalt-600 flex items-center justify-center text-xl">
-                        <Icon />
-                      </div>
-                      <div>
-                        <div className="flex items-center space-x-2">
-                          <span className="text-xs font-bold text-slate-400 font-mono">
-                            Division 0{idx + 1}
-                          </span>
-                          <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                              isActive
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-slate-100 text-slate-500'
-                            }`}
-                          >
-                            {isActive ? 'Active Launch' : 'Strategic Pipeline'}
-                          </span>
-                        </div>
-                        <h3 className="text-2xl font-bold text-reho-navy-900">
-                          {div.name}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-reho-cobalt-600 font-semibold italic">
-                      "{div.tagline}"
-                    </p>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {div.fullDescription}
-                    </p>
-
-                    <div className="pt-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                        Key Capabilities & Deliverables:
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {div.features.map((f, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center space-x-2 text-xs text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100"
-                          >
-                            <FaCheckCircle className="text-emerald-500 text-[11px] shrink-0" />
-                            <span>{f}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div>
+                    <span className="text-xs font-semibold text-blue-700 block mb-1">
+                      Division 0{idx + 1}
+                    </span>
+                    <h3 className="text-xl font-bold text-gray-900">{div.name}</h3>
                   </div>
+                  <span
+                    className={`inline-block text-xs font-semibold px-2.5 py-1 rounded self-start sm:self-auto ${
+                      isActive ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'
+                    }`}
+                  >
+                    {isActive ? 'Active Operations' : 'Pipeline'}
+                  </span>
+                </div>
 
-                  <div className="lg:col-span-4 flex flex-col justify-center items-center text-center p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
-                    {isActive ? (
-                      <>
-                        <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shadow-sm">
-                          <FaCheckCircle />
-                        </div>
-                        <h4 className="font-bold text-sm text-slate-900">
-                          Division 1 Active
-                        </h4>
-                        <p className="text-xs text-slate-500">
-                          Enrolment open for private and commercial driver training courses.
-                        </p>
-                        <Link
-                          to="/driving-school"
-                          className="w-full py-3 px-4 rounded-btn font-bold text-xs uppercase tracking-wider bg-reho-cobalt-600 hover:bg-reho-cobalt-700 text-white shadow-sm transition-colors flex items-center justify-center"
-                        >
-                          Visit Driving School Division <FaArrowRight className="ml-2 text-xs" />
-                        </Link>
-                      </>
-                    ) : (
-                      <>
-                        <div className="w-14 h-14 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-2xl">
-                          <ShieldCheck />
-                        </div>
-                        <h4 className="font-bold text-sm text-slate-900">
-                          Pre-Launch Phase
-                        </h4>
-                        <p className="text-xs text-slate-500">
-                          Structured to scale as part of Rehotech's 6-phase growth plan.
-                        </p>
-                        <Link
-                          to="/contact?division="
-                          className="w-full py-2.5 px-4 rounded-btn font-semibold text-xs text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors"
-                        >
-                          Send Corporate Enquiry
-                        </Link>
-                      </>
-                    )}
+                <p className="text-sm text-gray-600 mb-4 leading-relaxed">
+                  {div.fullDescription}
+                </p>
+
+                <div className="mb-6">
+                  <h4 className="text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                    Key Capabilities:
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
+                    {div.features.map((feat, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <FaCheck className="text-blue-700 text-[10px] shrink-0" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
                   </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                  <span className="text-xs text-gray-500 italic">{div.tagline}</span>
+                  {isActive ? (
+                    <Link
+                      to="/driving-school"
+                      className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-4 py-2 rounded transition"
+                    >
+                      Visit Driving School <FaArrowRight className="text-[10px]" />
+                    </Link>
+                  ) : (
+                    <Link
+                      to="/contact"
+                      className="text-xs text-blue-700 font-semibold hover:underline"
+                    >
+                      Inquire About Division →
+                    </Link>
+                  )}
                 </div>
               </div>
             );

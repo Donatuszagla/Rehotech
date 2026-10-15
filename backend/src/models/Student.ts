@@ -14,6 +14,21 @@ export interface IStudent extends Document {
   fullName: string;
   email: string;
   phone: string;
+  whatsappNumber?: string;
+  dateOfBirth?: string;
+  gender?: string;
+  location?: string;
+  // Identity Document
+  idType?: string;
+  idNumber?: string;
+  idExpiry?: string;
+  // Emergency Contact
+  emergencyContactName?: string;
+  emergencyContactRelation?: string;
+  emergencyContactPhone?: string;
+  // Passport Photo
+  passportPhotoUrl?: string;
+  // Academic
   courseEnrolled: string;
   packageEnrolled: string;
   registrationDate: string;
@@ -22,7 +37,7 @@ export interface IStudent extends Document {
   theoryExamScore?: number;
   mockTestStatus?: string;
   nextLesson: INextLesson;
-  // Enrollment input fields stored for reference
+  // Course selection refs
   courseId?: string;
   packageId?: string;
   transmission?: string;
@@ -49,6 +64,21 @@ const StudentSchema = new Schema<IStudent>(
     fullName: { type: String, required: true },
     email: { type: String, required: true },
     phone: { type: String, required: true },
+    whatsappNumber: { type: String },
+    dateOfBirth: { type: String },
+    gender: { type: String },
+    location: { type: String },
+    // Identity Document
+    idType: { type: String },
+    idNumber: { type: String },
+    idExpiry: { type: String },
+    // Emergency Contact
+    emergencyContactName: { type: String },
+    emergencyContactRelation: { type: String },
+    emergencyContactPhone: { type: String },
+    // Passport Photo
+    passportPhotoUrl: { type: String },
+    // Academic
     courseEnrolled: { type: String, required: true },
     packageEnrolled: { type: String, required: true },
     registrationDate: { type: String, required: true },
@@ -62,6 +92,7 @@ const StudentSchema = new Schema<IStudent>(
     theoryExamScore: { type: Number },
     mockTestStatus: { type: String },
     nextLesson: { type: NextLessonSchema, required: true },
+    // Registration details
     courseId: { type: String },
     packageId: { type: String },
     transmission: { type: String },

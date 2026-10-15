@@ -88,6 +88,21 @@ export const typeDefs = `#graphql
     fullName: String!
     email: String!
     phone: String!
+    whatsappNumber: String
+    dateOfBirth: String
+    gender: String
+    location: String
+    # ID Document
+    idType: String
+    idNumber: String
+    idExpiry: String
+    # Emergency Contact
+    emergencyContactName: String
+    emergencyContactRelation: String
+    emergencyContactPhone: String
+    # Photo
+    passportPhotoUrl: String
+    # Academic
     courseEnrolled: String!
     packageEnrolled: String!
     registrationDate: String!
@@ -102,10 +117,24 @@ export const typeDefs = `#graphql
     fullName: String!
     email: String!
     phone: String!
+    whatsappNumber: String
+    dateOfBirth: String
+    gender: String
+    location: String
+    # Identity Document
+    idType: String
+    idNumber: String
+    idExpiry: String
+    # Emergency Contact
+    emergencyContactName: String
+    emergencyContactRelation: String
+    emergencyContactPhone: String
+    # Course & Schedule
     courseId: String!
     packageId: String!
     transmission: String
     preferredTime: String
+    # Payment
     paymentMethod: String
     momoNumber: String
   }

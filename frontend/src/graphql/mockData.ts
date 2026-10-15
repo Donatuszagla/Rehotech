@@ -66,6 +66,11 @@ export interface StudentProfile {
   fullName: string;
   email: string;
   phone: string;
+  idType?: string;
+  idNumber?: string;
+  emergencyContactName?: string;
+  emergencyContactRelation?: string;
+  emergencyContactPhone?: string;
   courseEnrolled: string;
   packageEnrolled: string;
   registrationDate: string;
