@@ -28,27 +28,35 @@ export const EnrollmentGuide: React.FC = () => {
   ];
 
   return (
-    <div className="py-12 bg-gray-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Banner */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
-            Enrollment Guide
+    <div className="bg-gray-50 min-h-screen">
+      {/* ── Hero Banner with Photo ─────────────────────────────────────── */}
+      <section className="relative py-20 bg-gray-900 text-white overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center animate-kenburns"
+          style={{ backgroundImage: "url('/images/in-car.jpg')" }}
+        />
+        <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[1px]" />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 text-center">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-900/60 border border-blue-400/30 px-3.5 py-1 rounded-full inline-block mb-3">
+            Enrollment Roadmap
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
-            How to Enroll & What You Need
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-3">
+            How to Enroll & Obtain Your Driver’s License
           </h1>
-          <p className="text-gray-600 text-sm">
-            Everything you need to know about registration documents, training schedules, and obtaining your DVLA driver's license.
+          <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            Everything you need to know about registration documents, training schedules, eye tests, and the official DVLA examination roadmap.
           </p>
         </div>
+      </section>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12">
         {/* 4 Requirements */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {requirements.map((req, idx) => {
             const Icon = req.icon;
             return (
-              <div key={idx} className="bg-white border border-gray-200 rounded-lg p-6">
+              <div key={idx} className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
                 <div className="w-10 h-10 rounded bg-blue-50 text-blue-700 flex items-center justify-center text-lg mb-4">
                   <Icon />
                 </div>
@@ -64,8 +72,8 @@ export const EnrollmentGuide: React.FC = () => {
           <LicensingProcessSteps />
         </div>
 
-        {/* Timetable / Cohort Options */}
-        <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-4xl mx-auto mb-12">
+        {/* Timetable / Cohort Options with Photo */}
+        <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-4xl mx-auto mb-12 shadow-sm">
           <h3 className="text-xl font-bold text-gray-900 mb-6">
             Training Cohorts & Schedules
           </h3>
