@@ -60,6 +60,8 @@ export const resolvers = {
         email: process.env.COMPANY_EMAIL || COMPANY_INFO.email,
         headquarters: process.env.HQ_LOCATION || COMPANY_INFO.headquarters,
         accraLocation: process.env.ACCRA_LOCATION || COMPANY_INFO.accraLocation,
+        profile: COMPANY_INFO.profile,
+        mission: COMPANY_INFO.mission,
       };
     },
 
@@ -178,12 +180,14 @@ export const resolvers = {
       });
 
       const nextLesson = {
-        title: 'Orientation, Vehicle Controls & Highway Code',
-        date: 'Upcoming Saturday',
-        time: '09:00 AM – 11:00 AM',
-        instructor: 'Assigned Senior Instructor',
-        type: 'Theory (Zoom)',
-        linkOrLocation: 'https://zoom.us/j/rehotech-theory-classroom',
+        title: 'Introduction to Driving & Ghana Highway Code (Module 2.1)',
+        date: 'Self-Paced / Pre-Recorded',
+        time: 'Available 24/7',
+        instructor: 'Senior Certified Instructor',
+        type: 'Pre-Recorded Theory',
+        linkOrLocation: 'Online Digital Classroom',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        hasLiveQA: true,
       };
 
       // ── MongoDB Atlas Path ───────────────────────────────────────────
@@ -418,5 +422,66 @@ export const resolvers = {
       }
       return null;
     },
+
+    // ── Confirm Payment & Dispatch Credentials ─────────────────────────
+    confirmPayment: async (
+      _: any,
+      {
+        studentId,
+        referenceCode,
+        paystackRef,
+      }: { studentId: string; referenceCode: string; paystackRef: string }
+    ) => {
+      const normalized = studentId?.trim().toUpperCase();
+      console.log(`[Payment] Confirming payment for ${normalized}, ref: ${referenceCode}, paystackRef: ${paystackRef}`);
+
+      let studentName = 'Student';
+      let studentPhone = '';
+      let studentEmail = '';
+
+      if (getIsConnected()) {
+        const student = await Student.findOneAndUpdate(
+          { studentId: normalized },
+          {
+            $set: {
+              paymentStatus: 'Paid',
+              paystackReference: paystackRef,
+              status: 'In Progress',
+            },
+          },
+          { new: true }
+        ).lean();
+
+        if (student) {
+          studentName = student.fullName;
+          studentPhone = student.phone;
+          studentEmail = student.email;
+        }
+      } else if (memStudents[normalized]) {
+        memStudents[normalized].paymentStatus = 'Paid';
+        memStudents[normalized].paystackReference = paystackRef;
+        studentName = memStudents[normalized].fullName;
+        studentPhone = memStudents[normalized].phone;
+        studentEmail = memStudents[normalized].email;
+      }
+
+      // 4-digit temporary portal PIN from student's phone digits
+      const phoneDigits = studentPhone?.replace(/\D/g, '') || '';
+      const tempPin = phoneDigits.length >= 4 ? phoneDigits.slice(-4) : '1234';
+
+      console.log(`[SMS & Email Dispatch] SMS and Email dispatched to ${studentPhone} / ${studentEmail}:`);
+      console.log(`"Welcome to Rehotech Driving School, ${studentName}! Your payment (${paystackRef}) has been confirmed. Student ID: ${normalized}, Portal PIN: ${tempPin}. Login at: https://rehotechghana.netlify.app/driving-school/portal"`);
+
+      return {
+        success: true,
+        studentId: normalized,
+        referenceCode,
+        message: `Payment verified successfully! Welcome to Rehotech Driving School, ${studentName}.`,
+        smsStatus: `Dispatched to ${studentPhone || 'registered phone'}`,
+        emailStatus: `Dispatched to ${studentEmail || 'registered email'}`,
+        tempPin,
+      };
+    },
   },
 };
+

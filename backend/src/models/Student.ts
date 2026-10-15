@@ -7,6 +7,8 @@ export interface INextLesson {
   instructor: string;
   type: string;
   linkOrLocation: string;
+  videoUrl?: string;
+  hasLiveQA?: boolean;
 }
 
 export interface IStudent extends Document {
@@ -44,6 +46,9 @@ export interface IStudent extends Document {
   preferredTime?: string;
   paymentMethod?: string;
   momoNumber?: string;
+  // Payment tracking
+  paymentStatus?: string;
+  paystackReference?: string;
 }
 
 const NextLessonSchema = new Schema<INextLesson>(
@@ -54,6 +59,8 @@ const NextLessonSchema = new Schema<INextLesson>(
     instructor: { type: String, required: true },
     type: { type: String, required: true },
     linkOrLocation: { type: String, required: true },
+    videoUrl: { type: String },
+    hasLiveQA: { type: Boolean, default: false },
   },
   { _id: false }
 );
@@ -99,6 +106,8 @@ const StudentSchema = new Schema<IStudent>(
     preferredTime: { type: String },
     paymentMethod: { type: String },
     momoNumber: { type: String },
+    paymentStatus: { type: String, default: 'Pending' },
+    paystackReference: { type: String },
   },
   { timestamps: true }
 );

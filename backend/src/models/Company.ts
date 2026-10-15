@@ -10,6 +10,8 @@ export interface ICompany extends Document {
   phoneIntl: string;
   whatsapp: string;
   email: string;
+  profile?: string;
+  mission?: string;
 }
 
 const CompanySchema = new Schema<ICompany>(
@@ -23,6 +25,8 @@ const CompanySchema = new Schema<ICompany>(
     phoneIntl: { type: String, required: true },
     whatsapp: { type: String, required: true },
     email: { type: String, required: true },
+    profile: { type: String },
+    mission: { type: String },
   },
   { timestamps: true }
 );

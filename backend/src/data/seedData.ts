@@ -1,6 +1,6 @@
 export const COMPANY_INFO = {
   name: 'Rehotech Ghana Limited',
-  tagline: 'Engineering Progress · Driving Solutions · Building Futures',
+  tagline: 'Professional Services · Driver Training · Construction · Fleet & Mining Support',
   founderCeo: 'Mr. Stephen Otoo',
   headquarters: 'Kumasi, Ashanti Region, Ghana',
   accraLocation: 'East Legon / UPSA Road, Greater Accra, Ghana',
@@ -8,93 +8,119 @@ export const COMPANY_INFO = {
   phoneIntl: '+233 24 374 4631',
   whatsapp: '233243744631',
   email: 'info@rehotechgh.com',
+  profile:
+    'Rehotech Ghana Limited is a Ghanaian company committed to delivering reliable, professional, and customer-focused services across multiple industries. We provide a diverse portfolio of services designed to meet the needs of individuals, corporate organisations, and institutional clients.',
+  mission:
+    'At Rehotech Ghana Limited, we are committed to professionalism, safety, efficiency, and service excellence. Through our dedication to quality service delivery and customer satisfaction, we strive to build lasting relationships with our clients while providing practical solutions that meet their diverse needs.',
 };
 
 export const DIVISIONS = [
   {
     id: 'div-driving',
-    name: 'Rehotech Driving School & Licensing',
+    name: 'Driving School & Consultancy',
     slug: 'driving-school',
-    tagline: 'Saving Lives Through Quality Education',
-    shortDescription: 'Accredited driver education, live Zoom theory, hands-on dual-control practicals, and seamless DVLA licensing support.',
-    fullDescription: 'Division 1 of Rehotech Ghana Limited. Designed to equip learners with defensive driving techniques, vehicle handling precision, and DVLA compliance needed for safe, responsible driving across Ghana.',
-    accentColor: '#2563EB',
+    tagline: 'Knowledge, Skills & Professional Mindset for Safe Driving',
+    shortDescription: 'Specialised driver training for individuals and corporate organisations, DVLA licensing support, dual-control practicals, defensive driving, and professional road safety consultancy.',
+    fullDescription: 'Our Driving School & Consultancy division provides specialised driver training for individuals and corporate organisations. We offer comprehensive theory and practical lessons, DVLA licensing facilitation, defensive driving techniques, and professional road safety consultancy services.',
+    accentColor: '#1D4ED8',
     iconName: 'Car',
     status: 'active',
     features: [
-      'DVLA-Compliant Curriculum',
-      'Dual-Control Fleet (Manual & Automatic)',
-      'Live Zoom Theoretical Classrooms',
-      'Certified In-House Eye Testing',
-      'Structured 5-Stage Licensing Pathway'
+      'Specialised Training for Individuals & Corporate Organisations',
+      'DVLA-Compliant Curriculum & Certification Pathway',
+      'Defensive Driving, Road Safety & Professional Mindset',
+      'Dual-Control Vehicle Fleet (Manual & Automatic)',
+      'Professional Road Safety Consultancy Services'
     ]
   },
   {
-    id: 'div-civil',
-    name: 'Civil Engineering Works',
-    slug: 'civil-engineering',
-    tagline: 'Precision Infrastructure & Grounding',
-    shortDescription: 'Specialized structural engineering, site development, drainage systems, and civil infrastructure coordination.',
-    fullDescription: 'Comprehensive civil engineering activities executing modern site works in accordance with statutory building codes and international safety benchmarks.',
-    accentColor: '#0EA5E9',
-    iconName: 'HardHat',
-    status: 'upcoming',
+    id: 'div-accident-claims',
+    name: 'Motor Accident Claims Assistance',
+    slug: 'accident-claims',
+    tagline: 'Professional Claims Guidance & Settlement Facilitation',
+    shortDescription: 'Comprehensive assistance for motor accident claims, incident documentation, insurance liaison, and prompt settlement processing.',
+    fullDescription: 'Professional advisory and claims management for individual motorists and corporate fleets involved in road accidents. We handle evidence gathering, damage assessment, insurer coordination, and claims follow-up to ensure fair and prompt resolution.',
+    accentColor: '#0284C7',
+    iconName: 'ShieldCheck',
+    status: 'active',
     features: [
-      'Structural Site Evaluation',
-      'Drainage & Earthworks Coordination',
-      'Foundation & Concrete Engineering',
-      'HSEQ Compliant Site Safety'
-    ]
-  },
-  {
-    id: 'div-construction',
-    name: 'Road & Building Construction',
-    slug: 'construction',
-    tagline: 'Building Enduring Value Across Ghana',
-    shortDescription: 'Commercial, residential, and road infrastructure construction delivered with technical capability and integrity.',
-    fullDescription: 'From urban asphalt networks to commercial developments, Rehotech leverages multidisciplinary engineering leadership to build high-durability projects.',
-    accentColor: '#D97706',
-    iconName: 'Building',
-    status: 'upcoming',
-    features: [
-      'Paved & Feeder Road Construction',
-      'Commercial Facility Construction',
-      'Residential Turnkey Builds',
-      'Material Testing & Quality Control'
+      'Accident Incident Documentation & Assessment',
+      'Insurance Company Liaison & Claims Filing',
+      'Third-Party & Comprehensive Claim Advisory',
+      'Corporate Fleet Accident Case Management',
+      'Resolution Tracking & Settlement Verification'
     ]
   },
   {
     id: 'div-mining',
     name: 'Mining Support Services',
     slug: 'mining-support',
-    tagline: 'Operational Reliability & Safety in Heavy Industry',
-    shortDescription: 'Critical logistics, equipment deployment support, and specialized contractor operations for mining hubs.',
-    fullDescription: 'Delivering dependable, client-focused operational assistance with strict attention to environmental protection, workforce health, and regulatory adherence.',
-    accentColor: '#EAB308',
+    tagline: 'Operational Reliability & Safety Excellence in Mining',
+    shortDescription: 'Critical site logistics, heavy duty equipment deployment, personnel transport, and specialized contractor operations for mining hubs.',
+    fullDescription: "Delivering dependable, client-focused operational assistance with strict attention to environmental protection, workforce health, and regulatory adherence across Ghana's mining corridors.",
+    accentColor: '#D97706',
     iconName: 'Pickaxe',
-    status: 'upcoming',
+    status: 'active',
     features: [
-      'Heavy Equipment Logistics',
-      'Site Maintenance Support',
-      'Tailings & Environmental Compliance',
-      'Rigorous HSEQ Monitoring'
+      'Heavy Equipment Logistics & Supply Support',
+      'Mining Site Personnel Transport Services',
+      'Strict HSEQ Compliance & Safety Protocol',
+      'Contractor Operations & Equipment Fleet Care',
+      'Tailings & Environmental Regulation Adherence'
     ]
   },
   {
-    id: 'div-consulting',
-    name: 'Consultation & Market Evaluation',
-    slug: 'consultation',
-    tagline: 'Informed Commercial & Technical Strategy',
-    shortDescription: 'Strategic feasibility assessments, technical advisory, commercial evaluation, and investment due diligence.',
-    fullDescription: 'Assisting corporate organizations, property developers, and investors in navigating capital projects with data-backed market insight and statutory clarity.',
-    accentColor: '#8B5CF6',
-    iconName: 'Briefcase',
-    status: 'upcoming',
+    id: 'div-building-construction',
+    name: 'Building Construction & Property Management',
+    slug: 'building-construction',
+    tagline: 'Quality Construction & Reliable Property Solutions',
+    shortDescription: 'Professional building construction and comprehensive property management services for residential, commercial, and institutional clients.',
+    fullDescription: 'Delivering high-quality construction projects and dependable property management solutions across Ghana. From residential builds and commercial developments to full property oversight, we provide end-to-end construction and facilities management services.',
+    accentColor: '#059669',
+    iconName: 'Building',
+    status: 'active',
     features: [
-      'Feasibility & Opportunity Assessment',
-      'Regulatory & Permit Advisory',
-      'Technical Due Diligence',
-      'Project Risk Modeling'
+      'Residential & Commercial Building Construction',
+      'Institutional & Industrial Project Delivery',
+      'Property Management & Facilities Oversight',
+      'Renovation, Refurbishment & Extension Works',
+      'Project Supervision & Quality Assurance'
+    ]
+  },
+  {
+    id: 'div-car-rental-towing',
+    name: 'Car Rental & Vehicle Towing',
+    slug: 'car-rental-towing',
+    tagline: 'Reliable Fleet Hire & 24/7 Emergency Recovery Services',
+    shortDescription: 'Executive sedans, SUVs, and commercial vehicles for corporate lease and daily hire, plus 24/7 emergency breakdown towing and roadside recovery.',
+    fullDescription: "Supplying dependable, fully maintained, and comprehensively insured vehicles for Ghana's urban and regional road conditions, alongside round-the-clock emergency recovery and towing solutions utilizing modern flatbed carriers and wheel-lift tow trucks.",
+    accentColor: '#2563EB',
+    iconName: 'Truck',
+    status: 'active',
+    features: [
+      'Corporate Long-Term Leases & Daily Rentals',
+      'Executive Sedans, 4x4 SUVs & Utility Fleet',
+      '24/7 Emergency Breakdown & Towing Response',
+      'Damage-Free Flatbed & Wheel-Lift Recovery',
+      'Inter-City Long-Distance Vehicle Transit'
+    ]
+  },
+  {
+    id: 'div-insurance-assessor',
+    name: 'Insurance Assessor & Vehicle Evaluation',
+    slug: 'insurance-assessor',
+    tagline: 'Independent, Accurate & Professional Vehicle Assessment',
+    shortDescription: 'Independent vehicle damage assessment, pre-purchase inspection, insurance loss adjustment, and certified vehicle valuation services.',
+    fullDescription: 'Providing certified, independent vehicle damage and valuation assessments for insurance companies, private clients, and corporate fleets. Our evaluations support accurate claims settlement, pre-purchase decision-making, and regulatory compliance.',
+    accentColor: '#7C3AED',
+    iconName: 'ClipboardCheck',
+    status: 'active',
+    features: [
+      'Independent Vehicle Damage Assessment',
+      'Insurance Loss Adjustment & Reporting',
+      'Certified Pre-Purchase Vehicle Inspection',
+      'Market Valuation & Depreciation Reports',
+      'Fleet Condition Audits for Corporate Clients'
     ]
   }
 ];
@@ -397,8 +423,11 @@ export const INITIAL_STUDENT = {
     time: '10:00 AM - 11:30 AM',
     instructor: 'Mr. David Mensah (Certified Senior Instructor)',
     type: 'Practical Wheel',
-    linkOrLocation: 'Accra Depot / East Legon bypass'
+    linkOrLocation: 'Accra Depot / East Legon bypass',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    hasLiveQA: true,
   },
+  paymentStatus: 'Paid',
   theoryExamScore: 92,
   mockTestStatus: 'Passed (94%)'
 };

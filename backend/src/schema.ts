@@ -9,6 +9,8 @@ export const typeDefs = `#graphql
     phoneIntl: String!
     whatsapp: String!
     email: String!
+    profile: String
+    mission: String
   }
 
   type Division {
@@ -80,6 +82,8 @@ export const typeDefs = `#graphql
     instructor: String!
     type: String!
     linkOrLocation: String!
+    videoUrl: String
+    hasLiveQA: Boolean
   }
 
   type StudentProfile {
@@ -110,6 +114,7 @@ export const typeDefs = `#graphql
     completedStages: Int!
     theoryExamScore: Int
     mockTestStatus: String
+    paymentStatus: String
     nextLesson: NextLesson!
   }
 
@@ -199,11 +204,22 @@ export const typeDefs = `#graphql
     contactEnquiries: [ContactEnquiryItem!]!
   }
 
+  type PaymentConfirmation {
+    success: Boolean!
+    studentId: String!
+    referenceCode: String!
+    message: String!
+    smsStatus: String!
+    emailStatus: String!
+    tempPin: String
+  }
+
   type Mutation {
     submitEnrollment(input: EnrollmentInput!): EnrollmentResponse!
     submitContactEnquiry(input: ContactInput!): ContactResponse!
     studentLogin(studentId: String!, phoneOrPin: String!): LoginResponse!
     updateStudentStage(studentId: String!, stage: Int!): StudentProfile
     rescheduleLesson(studentId: String!, date: String!, time: String!): StudentProfile
+    confirmPayment(studentId: String!, referenceCode: String!, paystackRef: String!): PaymentConfirmation!
   }
 `;
