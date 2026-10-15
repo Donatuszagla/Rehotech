@@ -24,7 +24,7 @@ export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
           alt={course.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute top-3 left-3 flex items-center gap-2">
+        <div className="absolute top-3 px-3 flex items-center justify-between gap-2 w-full">
           <span className="font-semibold text-xs text-white bg-blue-700/90 backdrop-blur-sm px-2.5 py-1 rounded">
             {course.code}
           </span>

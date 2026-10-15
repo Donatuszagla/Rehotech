@@ -229,9 +229,11 @@ const mockLink = new ApolloLink((operation: Operation) => {
   });
 });
 
-const isMocksEnabled = import.meta.env.VITE_GRAPHQL_ENABLE_MOCKS !== 'false';
+const isMocksEnabled = import.meta.env.VITE_GRAPHQL_ENABLE_MOCKS === 'true';
+const graphqlEndpoint = import.meta.env.VITE_GRAPHQL_ENDPOINT || 'http://localhost:4000/graphql';
+
 const httpLink = createHttpLink({
-  uri: import.meta.env.VITE_GRAPHQL_ENDPOINT || 'https://api.rehotechgh.com/graphql',
+  uri: graphqlEndpoint,
 });
 
 export const apolloClient = new ApolloClient({

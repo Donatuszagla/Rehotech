@@ -4,6 +4,7 @@
  * Skips collections that already have documents (idempotent).
  */
 
+import { Company } from '../models/Company.js';
 import { Course } from '../models/Course.js';
 import { Package } from '../models/Package.js';
 import { Division } from '../models/Division.js';
@@ -11,6 +12,7 @@ import { Testimonial } from '../models/Testimonial.js';
 import { FAQ } from '../models/FAQ.js';
 import { Student } from '../models/Student.js';
 import {
+  COMPANY_INFO,
   COURSES,
   PACKAGES,
   DIVISIONS,
@@ -22,6 +24,15 @@ import {
 export async function seedDatabase(): Promise<void> {
   try {
     console.log('🌱 Checking MongoDB Atlas seed state...');
+
+    // ── Company ───────────────────────────────────────────────────────
+    const compCount = await Company.countDocuments();
+    if (compCount === 0) {
+      await Company.create(COMPANY_INFO);
+      console.log(`  ✅ Seeded company profile`);
+    } else {
+      console.log(`  ⏭️  Company profile already seeded`);
+    }
 
     // ── Divisions ─────────────────────────────────────────────────────
     const divCount = await Division.countDocuments();

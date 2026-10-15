@@ -141,20 +141,33 @@ export const StudentPortal: React.FC = () => {
           /* Authenticated Dashboard */
           <div className="space-y-6">
             {/* Top Student Header Card */}
-            <div className="bg-white border border-gray-200 rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
-                    {currentStudent.studentId}
-                  </span>
-                  <span className="text-xs text-green-700 font-medium bg-green-50 px-2 py-0.5 rounded">
-                    ● {currentStudent.status}
-                  </span>
+            <div className="bg-white border border-gray-200 rounded-lg p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+              <div className="flex items-center gap-4">
+                {currentStudent.passportPhotoUrl ? (
+                  <img
+                    src={currentStudent.passportPhotoUrl}
+                    alt={currentStudent.fullName}
+                    className="w-16 h-16 rounded-full object-cover border-2 border-blue-700 shadow-sm shrink-0"
+                  />
+                ) : (
+                  <div className="w-16 h-16 rounded-full bg-blue-100 text-blue-700 font-bold text-xl flex items-center justify-center shrink-0 border border-blue-200">
+                    {currentStudent.fullName.charAt(0)}
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="font-mono text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                      {currentStudent.studentId}
+                    </span>
+                    <span className="text-xs text-green-700 font-medium bg-green-50 px-2 py-0.5 rounded">
+                      ● {currentStudent.status}
+                    </span>
+                  </div>
+                  <h1 className="text-2xl font-bold text-gray-900">{currentStudent.fullName}</h1>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Enrolled in: <strong className="text-gray-800">{currentStudent.courseEnrolled}</strong> ({currentStudent.packageEnrolled})
+                  </p>
                 </div>
-                <h1 className="text-2xl font-bold text-gray-900">{currentStudent.fullName}</h1>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  Enrolled in: <strong className="text-gray-800">{currentStudent.courseEnrolled}</strong> ({currentStudent.packageEnrolled})
-                </p>
               </div>
 
               <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-gray-100">

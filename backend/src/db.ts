@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 import dns from 'dns';
+import dotenv from 'dotenv';
+dotenv.config();
 
 // Ensure reliable SRV resolution on Windows networks / mobile hotspots
 try {
@@ -14,21 +16,19 @@ export function getIsConnected(): boolean {
   return isConnected;
 }
 
+const FALLBACK_DIRECT_URI =
+  'mongodb://rehotechghanaltd_db_user:7rn6Nse3JVzatJQf@ac-dqebyug-shard-00-00.lhin5zr.mongodb.net:27017,ac-dqebyug-shard-00-01.lhin5zr.mongodb.net:27017,ac-dqebyug-shard-00-02.lhin5zr.mongodb.net:27017/rehotechgh?ssl=true&authSource=admin&retryWrites=true&w=majority';
+
 export async function connectDB(): Promise<void> {
   if (isConnected) return;
 
-  const uri = process.env.MONGODB_URI;
-
-  if (!uri) {
-    console.error('❌ MONGODB_URI is not defined in backend/.env — database features disabled.');
-    return;
-  }
+  const uri = process.env.MONGODB_URI || FALLBACK_DIRECT_URI;
 
   try {
     await mongoose.connect(uri, {
       dbName: process.env.MONGODB_DB_NAME || 'rehotechgh',
-      serverSelectionTimeoutMS: 10000, // 10s timeout — fail fast for better DX
-      connectTimeoutMS: 10000,
+      serverSelectionTimeoutMS: 12000,
+      connectTimeoutMS: 12000,
     });
 
     isConnected = true;

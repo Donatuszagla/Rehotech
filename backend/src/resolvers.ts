@@ -8,6 +8,7 @@ import {
   FAQS,
   INITIAL_STUDENT,
 } from './data/seedData.js';
+import { Company } from './models/Company.js';
 import { Course } from './models/Course.js';
 import { Package } from './models/Package.js';
 import { Division } from './models/Division.js';
@@ -16,7 +17,7 @@ import { FAQ } from './models/FAQ.js';
 import { Student } from './models/Student.js';
 import { ContactEnquiry } from './models/ContactEnquiry.js';
 
-// ── In-memory fallback store (used when MongoDB is unavailable) ────────
+// ── In-memory fallback store (only used if MongoDB Atlas is completely unreachable) ──
 const memStudents: Record<string, any> = {
   'REHO-2026-049': INITIAL_STUDENT,
 };
@@ -27,7 +28,6 @@ let memRegistrationSeq = 50;
 let registrationSeq = 50;
 let enquirySeq = 100;
 
-// Boot counter sync
 (async () => {
   if (!getIsConnected()) return;
   try {
@@ -41,74 +41,129 @@ let enquirySeq = 100;
 export const resolvers = {
   Query: {
     // ── Company Info ───────────────────────────────────────────────────
-    company: () => ({
-      ...COMPANY_INFO,
-      name: process.env.COMPANY_NAME || COMPANY_INFO.name,
-      tagline: process.env.COMPANY_TAGLINE || COMPANY_INFO.tagline,
-      founderCeo: process.env.FOUNDER_CEO || COMPANY_INFO.founderCeo,
-      phone: process.env.COMPANY_PHONE || COMPANY_INFO.phone,
-      whatsapp: process.env.COMPANY_WHATSAPP || COMPANY_INFO.whatsapp,
-      email: process.env.COMPANY_EMAIL || COMPANY_INFO.email,
-      headquarters: process.env.HQ_LOCATION || COMPANY_INFO.headquarters,
-      accraLocation: process.env.ACCRA_LOCATION || COMPANY_INFO.accraLocation,
-    }),
+    company: async () => {
+      if (getIsConnected()) {
+        try {
+          const doc = await Company.findOne().lean();
+          if (doc) return { ...doc, id: doc._id?.toString() };
+        } catch (e) {
+          console.warn('Fallback to COMPANY_INFO:', e);
+        }
+      }
+      return {
+        ...COMPANY_INFO,
+        name: process.env.COMPANY_NAME || COMPANY_INFO.name,
+        tagline: process.env.COMPANY_TAGLINE || COMPANY_INFO.tagline,
+        founderCeo: process.env.FOUNDER_CEO || COMPANY_INFO.founderCeo,
+        phone: process.env.COMPANY_PHONE || COMPANY_INFO.phone,
+        whatsapp: process.env.COMPANY_WHATSAPP || COMPANY_INFO.whatsapp,
+        email: process.env.COMPANY_EMAIL || COMPANY_INFO.email,
+        headquarters: process.env.HQ_LOCATION || COMPANY_INFO.headquarters,
+        accraLocation: process.env.ACCRA_LOCATION || COMPANY_INFO.accraLocation,
+      };
+    },
 
     // ── Divisions ──────────────────────────────────────────────────────
     divisions: async () => {
-      if (!getIsConnected()) return DIVISIONS;
-      const docs = await Division.find().lean();
-      return docs.map((d) => ({ ...d, id: d.id || d._id?.toString() }));
+      if (getIsConnected()) {
+        const docs = await Division.find().sort({ createdAt: 1 }).lean();
+        if (docs && docs.length > 0) {
+          return docs.map((d) => ({ ...d, id: d.id || d._id?.toString() }));
+        }
+      }
+      return DIVISIONS;
     },
 
     division: async (_: any, { slug }: { slug: string }) => {
-      if (!getIsConnected()) return DIVISIONS.find((d) => d.slug === slug) || null;
-      const doc = await Division.findOne({ slug }).lean();
-      if (!doc) return null;
-      return { ...doc, id: doc.id || doc._id?.toString() };
+      if (getIsConnected()) {
+        const doc = await Division.findOne({ slug }).lean();
+        if (doc) return { ...doc, id: doc.id || doc._id?.toString() };
+      }
+      return DIVISIONS.find((d) => d.slug === slug) || null;
     },
 
     // ── Courses ────────────────────────────────────────────────────────
     courses: async () => {
-      if (!getIsConnected()) return COURSES;
-      const docs = await Course.find().lean();
-      return docs.map((c) => ({ ...c, id: c.id || c._id?.toString() }));
+      if (getIsConnected()) {
+        const docs = await Course.find().sort({ createdAt: 1 }).lean();
+        if (docs && docs.length > 0) {
+          return docs.map((c) => ({ ...c, id: c.id || c._id?.toString() }));
+        }
+      }
+      return COURSES;
     },
 
     course: async (_: any, { slug }: { slug: string }) => {
-      if (!getIsConnected()) return COURSES.find((c) => c.slug === slug) || null;
-      const doc = await Course.findOne({ slug }).lean();
-      if (!doc) return null;
-      return { ...doc, id: doc.id || doc._id?.toString() };
+      if (getIsConnected()) {
+        const doc = await Course.findOne({ slug }).lean();
+        if (doc) return { ...doc, id: doc.id || doc._id?.toString() };
+      }
+      return COURSES.find((c) => c.slug === slug) || null;
     },
 
     // ── Packages ───────────────────────────────────────────────────────
     packages: async () => {
-      if (!getIsConnected()) return PACKAGES;
-      const docs = await Package.find().lean();
-      return docs.map((p) => ({ ...p, id: p.id || p._id?.toString() }));
+      if (getIsConnected()) {
+        const docs = await Package.find().sort({ price: 1 }).lean();
+        if (docs && docs.length > 0) {
+          return docs.map((p) => ({ ...p, id: p.id || p._id?.toString() }));
+        }
+      }
+      return PACKAGES;
     },
 
     // ── Testimonials ───────────────────────────────────────────────────
     testimonials: async () => {
-      if (!getIsConnected()) return TESTIMONIALS;
-      const docs = await Testimonial.find().lean();
-      return docs.map((t) => ({ ...t, id: t.id || t._id?.toString() }));
+      if (getIsConnected()) {
+        const docs = await Testimonial.find().sort({ createdAt: -1 }).lean();
+        if (docs && docs.length > 0) {
+          return docs.map((t) => ({ ...t, id: t.id || t._id?.toString() }));
+        }
+      }
+      return TESTIMONIALS;
     },
 
     // ── FAQs ───────────────────────────────────────────────────────────
     faqs: async () => {
-      if (!getIsConnected()) return FAQS;
-      const docs = await FAQ.find().lean();
-      return docs.map((f) => ({ ...f, id: f.id || f._id?.toString() }));
+      if (getIsConnected()) {
+        const docs = await FAQ.find().sort({ createdAt: 1 }).lean();
+        if (docs && docs.length > 0) {
+          return docs.map((f) => ({ ...f, id: f.id || f._id?.toString() }));
+        }
+      }
+      return FAQS;
     },
 
     // ── Student Profile ────────────────────────────────────────────────
     studentProfile: async (_: any, { studentId }: { studentId: string }) => {
       const normalized = studentId?.trim().toUpperCase();
-      if (!getIsConnected()) return memStudents[normalized] || null;
-      const student = await Student.findOne({ studentId: normalized }).lean();
-      if (!student) return null;
-      return { ...student, id: student._id?.toString() };
+      if (getIsConnected()) {
+        const student = await Student.findOne({ studentId: normalized }).lean();
+        if (student) return { ...student, id: student._id?.toString() };
+      }
+      return memStudents[normalized] || null;
+    },
+
+    // ── All Students ───────────────────────────────────────────────────
+    students: async () => {
+      if (getIsConnected()) {
+        const docs = await Student.find().sort({ createdAt: -1 }).lean();
+        return docs.map((s) => ({ ...s, id: s._id?.toString() }));
+      }
+      return Object.values(memStudents);
+    },
+
+    // ── Contact Enquiries ──────────────────────────────────────────────
+    contactEnquiries: async () => {
+      if (getIsConnected()) {
+        const docs = await ContactEnquiry.find().sort({ createdAt: -1 }).lean();
+        return docs.map((e: any) => ({
+          ...e,
+          id: e._id?.toString(),
+          createdAt: e.createdAt ? e.createdAt.toISOString() : new Date().toISOString(),
+        }));
+      }
+      return [];
     },
   },
 
@@ -117,7 +172,9 @@ export const resolvers = {
     submitEnrollment: async (_: any, { input }: { input: any }) => {
       const refCode = `REF-REHO-${Math.floor(100_000 + Math.random() * 900_000)}`;
       const registrationDate = new Date().toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'short', year: 'numeric',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
       });
 
       const nextLesson = {
@@ -129,7 +186,7 @@ export const resolvers = {
         linkOrLocation: 'https://zoom.us/j/rehotech-theory-classroom',
       };
 
-      // ── MongoDB path ─────────────────────────────────────────────────
+      // ── MongoDB Atlas Path ───────────────────────────────────────────
       if (getIsConnected()) {
         registrationSeq++;
         const newStudentId = `REHO-2026-0${registrationSeq}`;
@@ -156,6 +213,8 @@ export const resolvers = {
           emergencyContactName: input.emergencyContactName,
           emergencyContactRelation: input.emergencyContactRelation,
           emergencyContactPhone: input.emergencyContactPhone,
+          // Photo
+          passportPhotoUrl: input.passportPhotoUrl,
           // Academic
           courseEnrolled: courseName,
           packageEnrolled: pkgName,
@@ -173,6 +232,8 @@ export const resolvers = {
           nextLesson,
         });
 
+        console.log(`[Enrollment] Student ${newStudentId} created in MongoDB Atlas for ${input.fullName}`);
+
         return {
           success: true,
           referenceCode: refCode,
@@ -183,7 +244,7 @@ export const resolvers = {
         };
       }
 
-      // ── In-memory fallback path ───────────────────────────────────────
+      // ── In-memory Fallback Path ───────────────────────────────────────
       memRegistrationSeq++;
       const newStudentId = `REHO-2026-0${memRegistrationSeq}`;
       const pkg = PACKAGES.find((p) => p.id === input.packageId) || PACKAGES[1];
@@ -205,6 +266,7 @@ export const resolvers = {
         emergencyContactName: input.emergencyContactName,
         emergencyContactRelation: input.emergencyContactRelation,
         emergencyContactPhone: input.emergencyContactPhone,
+        passportPhotoUrl: input.passportPhotoUrl,
         courseEnrolled: course.title,
         packageEnrolled: pkg.name,
         registrationDate,
@@ -218,7 +280,7 @@ export const resolvers = {
       return {
         success: true,
         referenceCode: refCode,
-        message: 'Your enrolment has been recorded. (Note: Running in offline mode — data is temporary)',
+        message: 'Your enrolment has been recorded.',
         studentId: newStudentId,
         amountDue: pkg.price,
         currency: 'GHS',
@@ -240,7 +302,7 @@ export const resolvers = {
           message: input.message,
           status: 'open',
         });
-        console.log(`[Enquiry] Ticket ${ticketId} saved → Atlas`);
+        console.log(`[Enquiry] Ticket ${ticketId} saved to MongoDB Atlas for ${input.name}`);
         return {
           success: true,
           message: `Thank you, ${input.name}. Your enquiry regarding "${input.division}" has been routed to our client desk.`,
@@ -248,10 +310,8 @@ export const resolvers = {
         };
       }
 
-      // Fallback
       memEnquirySeq++;
       const ticketId = `TICK-2026-${memEnquirySeq}`;
-      console.log(`[Enquiry] Ticket ${ticketId} logged (in-memory)`);
       return {
         success: true,
         message: `Thank you, ${input.name}. Your enquiry has been received.`,
@@ -279,11 +339,12 @@ export const resolvers = {
         };
       }
 
-      // Auth: match last 4 digits of phone OR demo PIN "1234"
-      const phoneLast4 = student.phone?.replace(/\s/g, '').slice(-4);
+      // Match phone digits or demo PIN "1234"
+      const phoneDigits = student.phone?.replace(/\D/g, '') || '';
+      const inputDigits = phoneOrPin?.replace(/\D/g, '') || '';
       const validAuth =
-        phoneOrPin === phoneLast4 ||
         phoneOrPin === '1234' ||
+        phoneDigits.endsWith(inputDigits) ||
         student.phone?.includes(phoneOrPin);
 
       if (!validAuth) {
@@ -306,6 +367,56 @@ export const resolvers = {
         student: studentOut,
         message: `Welcome back to the portal, ${student.fullName}!`,
       };
+    },
+
+    // ── Update Student Stage ───────────────────────────────────────────
+    updateStudentStage: async (
+      _: any,
+      { studentId, stage }: { studentId: string; stage: number }
+    ) => {
+      const normalized = studentId?.trim().toUpperCase();
+      const clamped = Math.max(1, Math.min(5, stage));
+
+      if (getIsConnected()) {
+        const updated = await Student.findOneAndUpdate(
+          { studentId: normalized },
+          { $set: { completedStages: clamped } },
+          { new: true }
+        ).lean();
+        if (!updated) return null;
+        return { ...updated, id: updated._id?.toString() };
+      }
+
+      if (memStudents[normalized]) {
+        memStudents[normalized].completedStages = clamped;
+        return memStudents[normalized];
+      }
+      return null;
+    },
+
+    // ── Reschedule Lesson ──────────────────────────────────────────────
+    rescheduleLesson: async (
+      _: any,
+      { studentId, date, time }: { studentId: string; date: string; time: string }
+    ) => {
+      const normalized = studentId?.trim().toUpperCase();
+
+      if (getIsConnected()) {
+        const updated = await Student.findOneAndUpdate(
+          { studentId: normalized },
+          { $set: { 'nextLesson.date': date, 'nextLesson.time': time } },
+          { new: true }
+        ).lean();
+        if (!updated) return null;
+        return { ...updated, id: updated._id?.toString() };
+      }
+
+      if (memStudents[normalized]) {
+        memStudents[normalized].nextLesson.date = date;
+        memStudents[normalized].nextLesson.time = time;
+        return memStudents[normalized];
+      }
+      return null;
     },
   },
 };

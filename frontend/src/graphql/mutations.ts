@@ -34,6 +34,12 @@ export const STUDENT_LOGIN = gql`
         fullName
         email
         phone
+        idType
+        idNumber
+        emergencyContactName
+        emergencyContactRelation
+        emergencyContactPhone
+        passportPhotoUrl
         courseEnrolled
         status
         completedStages

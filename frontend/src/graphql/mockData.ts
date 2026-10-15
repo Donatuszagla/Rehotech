@@ -71,6 +71,7 @@ export interface StudentProfile {
   emergencyContactName?: string;
   emergencyContactRelation?: string;
   emergencyContactPhone?: string;
+  passportPhotoUrl?: string;
   courseEnrolled: string;
   packageEnrolled: string;
   registrationDate: string;
@@ -464,6 +465,12 @@ export const INITIAL_STUDENT_PROFILE: StudentProfile = {
   fullName: 'Kofi Boateng',
   email: 'kofi.boateng@example.com',
   phone: '024 374 4631',
+  idType: 'Ghana Card',
+  idNumber: 'GHA-721839201-4',
+  emergencyContactName: 'Mary Otoo',
+  emergencyContactRelation: 'Spouse',
+  emergencyContactPhone: '055 123 4567',
+  passportPhotoUrl: '/images/license-success.jpg',
   courseEnrolled: 'New Licenses and Training',
   packageEnrolled: 'Executive All-Inclusive',
   registrationDate: '12th Oct 2026',

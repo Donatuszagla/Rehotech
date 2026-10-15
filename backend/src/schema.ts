@@ -129,6 +129,8 @@ export const typeDefs = `#graphql
     emergencyContactName: String
     emergencyContactRelation: String
     emergencyContactPhone: String
+    # Photo
+    passportPhotoUrl: String
     # Course & Schedule
     courseId: String!
     packageId: String!
@@ -170,6 +172,19 @@ export const typeDefs = `#graphql
     message: String!
   }
 
+  type ContactEnquiryItem {
+    id: ID!
+    ticketId: String!
+    name: String!
+    email: String!
+    phone: String!
+    division: String!
+    subject: String
+    message: String!
+    status: String!
+    createdAt: String
+  }
+
   type Query {
     company: CompanyInfo!
     divisions: [Division!]!
@@ -180,11 +195,15 @@ export const typeDefs = `#graphql
     testimonials: [Testimonial!]!
     faqs: [FAQItem!]!
     studentProfile(studentId: String!): StudentProfile
+    students: [StudentProfile!]!
+    contactEnquiries: [ContactEnquiryItem!]!
   }
 
   type Mutation {
     submitEnrollment(input: EnrollmentInput!): EnrollmentResponse!
     submitContactEnquiry(input: ContactInput!): ContactResponse!
     studentLogin(studentId: String!, phoneOrPin: String!): LoginResponse!
+    updateStudentStage(studentId: String!, stage: Int!): StudentProfile
+    rescheduleLesson(studentId: String!, date: String!, time: String!): StudentProfile
   }
 `;

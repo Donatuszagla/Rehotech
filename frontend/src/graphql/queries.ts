@@ -123,6 +123,12 @@ export const GET_STUDENT_PROFILE = gql`
       fullName
       email
       phone
+      idType
+      idNumber
+      emergencyContactName
+      emergencyContactRelation
+      emergencyContactPhone
+      passportPhotoUrl
       courseEnrolled
       packageEnrolled
       registrationDate
