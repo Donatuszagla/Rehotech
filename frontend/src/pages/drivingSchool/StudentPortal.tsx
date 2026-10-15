@@ -239,6 +239,7 @@ export const StudentPortal: React.FC = () => {
                 Upcoming Class / Lesson
               </h3>
 
+              {currentStudent.nextLesson ? (
               <div className="bg-blue-50 border border-blue-200 rounded p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-bold text-blue-800 uppercase tracking-wider block">
@@ -261,6 +262,9 @@ export const StudentPortal: React.FC = () => {
                   <FaVideo /> Join Zoom Classroom
                 </a>
               </div>
+              ) : (
+                <p className="text-xs text-gray-400">No upcoming lesson scheduled.</p>
+              )}
             </div>
 
             {/* Student Details / ID Info Card */}
