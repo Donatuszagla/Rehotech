@@ -16,10 +16,11 @@ export interface Course {
   code: string;
   title: string;
   slug: string;
-  category: 'Beginner' | 'Advanced' | 'Specialized' | 'Commercial';
+  category: 'Beginner' | 'Advanced' | 'Specialized' | 'Commercial' | 'Executive';
   duration: string;
   theoryHours: string;
   practicalHours: string;
+  price?: number;
   summary: string;
   description: string;
   curriculum: string[];
@@ -55,10 +56,33 @@ export interface Testimonial {
 
 export interface FAQItem {
   id: string;
-  category: 'Enrolment' | 'Licensing' | 'Lessons' | 'Payment';
+  category: string;
   question: string;
   answer: string;
 }
+
+export const CAMPUSES = [
+  'Accra Campus',
+  'Kumasi Campus',
+  'Takoradi / Cape Coast Campus',
+  'Nkawkaw Campus',
+];
+
+export const PRACTICAL_TIME_SLOTS = [
+  'Morning (7:00 AM – 10:00 AM)',
+  'Midday (10:00 AM – 1:00 PM)',
+  'Afternoon (2:00 PM – 5:00 PM)',
+  'Evening (5:00 PM – 7:00 PM)',
+  'Weekend Cohort (Saturdays & Sundays)',
+  'Flexible / Custom Working Hours',
+];
+
+export const DIGITAL_PAYMENT_METHODS = [
+  'Mobile Money (MTN MoMo, Telecel Cash, AT Money)',
+  'Hubtel Instant Digital Checkout',
+  'Paystack (Debit Card / Visa / Mastercard)',
+  'Direct Bank Transfer / GHQR',
+];
 
 export interface NextLesson {
   title: string;
@@ -100,8 +124,8 @@ export const DIVISIONS_DATA: Division[] = [
     id: 'div-driving',
     name: 'Driving School & Consultancy',
     slug: 'driving-school',
-    tagline: 'Knowledge, Skills & Professional Mindset for Safe Driving',
-    shortDescription: 'Specialised driver training for individuals and corporate organisations, DVLA licensing support, dual-control practicals, defensive driving, and professional road safety consultancy.',
+    tagline: 'Rehotech — Your Journey, Our Commitment.',
+    shortDescription: 'Specialised driver training for individuals and corporate organisations, DVLA licensing support, practical in-car lessons, defensive driving, and professional road safety consultancy.',
     fullDescription: 'Our Driving School & Consultancy division provides specialised driver training for individuals and corporate organisations. We offer comprehensive theory and practical lessons, DVLA licensing facilitation, defensive driving techniques, and professional road safety consultancy services.',
     accentColor: '#1D4ED8',
     iconName: 'Car',
@@ -110,15 +134,15 @@ export const DIVISIONS_DATA: Division[] = [
       'Specialised Training for Individuals & Corporate Organisations',
       'DVLA-Compliant Curriculum & Certification Pathway',
       'Defensive Driving, Road Safety & Professional Mindset',
-      'Dual-Control Vehicle Fleet (Manual & Automatic)',
+      'Modern Training Fleet (Manual & Automatic)',
       'Professional Road Safety Consultancy Services'
     ]
   },
   {
     id: 'div-accident-claims',
-    name: 'Motor Accident Claims Assistance',
+    name: 'Auto Klinick: Motor Accident Claims Assistance',
     slug: 'accident-claims',
-    tagline: 'Professional Claims Guidance & Settlement Facilitation',
+    tagline: 'Rehotech — Beyond Driving, Beyond Expectations.',
     shortDescription: 'Comprehensive assistance for motor accident claims, incident documentation, insurance liaison, and prompt settlement processing.',
     fullDescription: 'Professional advisory and claims management for individual motorists and corporate fleets involved in road accidents. We handle evidence gathering, damage assessment, insurer coordination, and claims follow-up to ensure fair and prompt resolution.',
     accentColor: '#0284C7',
@@ -188,9 +212,9 @@ export const DIVISIONS_DATA: Division[] = [
   },
   {
     id: 'div-insurance-assessor',
-    name: 'Insurance Assessor & Vehicle Evaluation',
+    name: 'Auto Klinick: Insurance Assessor & Vehicle Evaluation',
     slug: 'insurance-assessor',
-    tagline: 'Independent, Accurate & Professional Vehicle Assessment',
+    tagline: 'Rehotech — Beyond Driving, Beyond Expectations.',
     shortDescription: 'Independent vehicle damage assessment, pre-purchase inspection, insurance loss adjustment, and certified vehicle valuation services.',
     fullDescription: 'Providing certified, independent vehicle damage and valuation assessments for insurance companies, private clients, and corporate fleets. Our evaluations support accurate claims settlement, pre-purchase decision-making, and regulatory compliance.',
     accentColor: '#7C3AED',
@@ -209,17 +233,18 @@ export const DIVISIONS_DATA: Division[] = [
 
 export const COURSES_DATA: Course[] = [
   {
-    id: 'course-new-full',
+    id: 'course-beginner-license',
     code: 'RDS-101',
-    title: 'New Licenses and Training',
-    slug: 'new-licenses-and-training',
+    title: 'Beginner Driver with License',
+    slug: 'beginner-driver-with-license',
     category: 'Beginner',
     duration: '4 to 6 Weeks',
-    theoryHours: '20 Hours (Zoom & Physical)',
+    theoryHours: '20 Hours Theory ( Zoom / In person )',
     practicalHours: '24 Hours On-Wheel',
+    price: 2600,
     isPopular: true,
     summary: 'Our flagship all-inclusive training program for absolute beginners desiring mastery of driving fundamentals and an official DVLA driver\'s license.',
-    description: 'Designed from the ground up to cultivate defensive, cautious, and proficient drivers. Includes digital theory sessions delivered via live Zoom, in-house eye testing, intensive one-on-one dual-control car lessons, mock tests, and complete license issuance facilitation.',
+    description: 'Designed from the ground up to cultivate defensive, cautious, and proficient drivers. Includes comprehensive Theory ( Zoom / In person ), in-house eye testing, intensive one-on-one modern training fleet lessons, computerized DVLA mock tests, and complete license issuance facilitation.',
     curriculum: [
       'Road Signs, Markings, and Ghana Highway Code',
       'Vehicle Handling, Controls, and Pre-Trip Inspections',
@@ -228,181 +253,221 @@ export const COURSES_DATA: Course[] = [
       'Night Driving & Adverse Weather Adaptation',
       'DVLA Computerized Theory Exam Prep & Mock Tests'
     ],
-    prerequisites: ['Valid Ghana Card / National ID', 'Minimum age 18 years', 'Medical eye assessment (conducted on-site)'],
+    prerequisites: ['Valid Ghana Card or Passport', 'Minimum age 18 years', 'Medical eye assessment (conducted on-site)'],
     certification: 'Official DVLA Driver\'s License (Class B) + Rehotech Certificate of Competency'
   },
   {
-    id: 'course-new-license',
+    id: 'course-beginner-no-license',
     code: 'RDS-102',
-    title: 'New License Only',
-    slug: 'new-license-only',
-    category: 'Specialized',
-    duration: '1 to 2 Weeks',
-    theoryHours: '8 Hours (Refresher)',
-    practicalHours: '4 Hours Evaluation',
-    summary: 'Tailored for experienced drivers who know how to drive but require formal DVLA theory testing, verification, and legitimate license acquisition.',
-    description: 'This accelerated track verifies road proficiency, conducts certified eye testing, reviews highway safety laws, and arranges official DVLA road safety assessment appointments.',
-    curriculum: [
-      'Comprehensive Highway Code & Road Regulations Review',
-      'DVLA Theory Examination Testing Strategies',
-      'Driving Assessment & Error Correction on Dual-Control Fleet',
-      'Official Road Test Simulation'
-    ],
-    prerequisites: ['Demonstrated driving ability', 'Valid Ghana Card / National ID', 'Pass eye test'],
-    certification: 'Official DVLA Driver\'s License'
-  },
-  {
-    id: 'course-training-only',
-    code: 'RDS-103',
-    title: 'Practical Training Only',
-    slug: 'training-only',
+    title: 'Beginner Driver without License',
+    slug: 'beginner-driver-without-license',
     category: 'Beginner',
     duration: '3 to 4 Weeks',
-    theoryHours: '12 Hours (Zoom)',
+    theoryHours: '16 Hours Theory ( Zoom / In person )',
     practicalHours: '20 Hours On-Wheel',
-    summary: 'Focuses entirely on driving competence, muscle memory, and vehicle mastery without immediate licensing fees.',
-    description: 'Ideal for students, teenagers preparing for future driving, or individuals who already hold a license from another jurisdiction and need hands-on Ghanaian road mastery.',
+    price: 1900,
+    summary: 'Complete foundational driver training for learners focusing purely on driving competence, muscle memory, and vehicle mastery without immediate DVLA licensing fees.',
+    description: 'Ideal for students, teenagers preparing for future driving, or individuals who wish to master defensive road handling before applying for an official license later.',
     curriculum: [
       'Pedal Coordination (Clutch, Brake, Accelerator)',
       'Steering Methods & Spatial Awareness',
       'City Traffic Navigation (Roundabouts, Flyovers & Junctions)',
-      'Basic Vehicle Maintenance Essentials & Tyre Changing'
+      'Basic Vehicle Maintenance Essentials & Tyre Changing',
+      'Defensive Driving Principles'
     ],
-    prerequisites: ['Minimum age 16 years (with parent consent) or 18+'],
-    certification: 'Rehotech Driving School Graduate Certificate'
+    prerequisites: ['Minimum age 16 years (with guardian consent) or 18+'],
+    certification: 'Rehotech Driving School Graduate Certificate of Competency'
   },
   {
-    id: 'course-polish-up',
-    code: 'RDS-104',
-    title: 'Polish Up Course',
-    slug: 'polish-up',
+    id: 'course-polish-license',
+    code: 'RDS-103',
+    title: 'Polish with License',
+    slug: 'polish-with-license',
     category: 'Advanced',
-    duration: '1 to 2 Weeks',
-    theoryHours: '4 Hours',
-    practicalHours: '10 Hours On-Wheel',
-    summary: 'Targeted maneuvers and specific skill refinement to overcome driving anxiety and master tricky real-world scenarios.',
-    description: 'Perfect for drivers who struggle with parallel parking, reversing into tight spots, steep hill starts without rolling back, or merging onto high-speed highways.',
+    duration: '2 to 3 Weeks',
+    theoryHours: '10 Hours Theory ( Zoom / In person )',
+    practicalHours: '15 Hours On-Wheel',
+    price: 2550,
+    summary: 'Targeted maneuver refinement and confidence clinic combined with complete DVLA theory verification and official driver\'s license processing.',
+    description: 'Perfect for drivers who know basic driving but need precision parking clinics, highway merging confidence, and official DVLA license acquisition.',
     curriculum: [
       'Precision Reverse & Parallel Parking Mastery',
       'Hill Starts & Half-Clutch Mastery (Manual & Automatic)',
-      'Heavy Traffic & Rush-Hour Navigation (Accra / Kumasi corridors)',
-      'Emergency Braking & Skid Recovery Techniques'
+      'Heavy Traffic & Rush-Hour Navigation',
+      'Highway Cruising & Night Driving Practice',
+      'DVLA Theory & Practical Test Simulation'
     ],
-    prerequisites: ['Existing learner permit or driver license'],
-    certification: 'Advanced Skills Competency Endorsement'
+    prerequisites: ['Demonstrated basic vehicle handling', 'Valid Ghana Card or Passport'],
+    certification: 'Official DVLA Driver\'s License (Class B) + Competency Certificate'
   },
   {
-    id: 'course-refresher',
-    code: 'RDS-105',
-    title: 'Refresher Driving Course',
-    slug: 'refresher-driving',
+    id: 'course-polish-no-license',
+    code: 'RDS-104',
+    title: 'Polish without License',
+    slug: 'polish-without-license',
     category: 'Advanced',
-    duration: '2 Weeks',
-    theoryHours: '6 Hours (Zoom)',
+    duration: '1 to 2 Weeks',
+    theoryHours: '6 Hours Theory ( Zoom / In person )',
     practicalHours: '12 Hours On-Wheel',
-    summary: 'Designed for previously licensed drivers returning to the wheel after a prolonged break or relocation to Ghana.',
-    description: 'Rebuild your road confidence, understand current Ghanaian road laws and traffic enforcement protocols, and regain smooth defensive road habits.',
+    price: 1850,
+    summary: 'Targeted skills booster and anxiety elimination clinic for licensed or returning drivers without licensing fees.',
+    description: 'Overcome driving fear, master tricky roundabouts, eliminate hill start rollback, and refine tight parking maneuvers under professional guidance on our modern training fleet.',
     curriculum: [
-      'Re-establishing Spatial Judgment & Road Confidence',
-      'Modern Traffic Dynamics & Intersection Etiquette',
-      'Defensive Driving Refresher & Eco-Driving Habits',
-      'Highway Cruising & Night Driving Practice'
+      'Parallel Parking & Tight Space Reversing',
+      'Steep Incline Starts & Stop-and-Go Traffic',
+      'Complex Roundabouts & Intersection Right-of-Way',
+      'Emergency Braking & Defensive Collision Avoidance'
     ],
-    prerequisites: ['Valid or expired driver\'s license'],
-    certification: 'Refresher Driving Excellence Certificate'
+    prerequisites: ['Existing learner permit, expired license, or foreign driver license'],
+    certification: 'Advanced Skills Refinement Certificate'
   },
   {
-    id: 'course-upgrading',
-    code: 'RDS-106',
-    title: 'License Upgrading',
-    slug: 'license-upgrading',
-    category: 'Commercial',
-    duration: '3 to 5 Weeks',
-    theoryHours: '16 Hours',
-    practicalHours: '20 Hours Heavy Fleet',
-    summary: 'Upgrade your existing Class B license to Class C (Commercial Goods) or Class D/E (Heavy Vehicles & Bus Transit).',
-    description: 'Professional commercial driver development covering heavy vehicle dynamics, air brake systems, load securing, passenger safety, and DVLA commercial licensing protocols.',
+    id: 'course-executive',
+    code: 'RDS-105',
+    title: 'Executive All-Inclusive',
+    slug: 'executive-all-inclusive',
+    category: 'Executive',
+    duration: '4 to 6 Weeks Turnkey',
+    theoryHours: 'Unlimited Theory ( Zoom / In person )',
+    practicalHours: '30 Hours VIP Training',
+    price: 4000,
+    isPopular: true,
+    summary: 'Our premium turnkey VIP executive package: complete hands-off peace of mind with dedicated one-on-one senior instructor, door-to-door transit, and all licensing steps handled.',
+    description: 'Designed for busy executives, diplomats, and professionals. Features priority booking, personalized training pace, eye testing, complete DVLA exam registration, test car facilitation, and license home delivery.',
     curriculum: [
-      'Heavy Vehicle Pre-Trip Inspection Protocols',
-      'Air Brake Systems & Pneumatic Operation',
-      'Turning Radii, Blind Spots, and Articulated Dynamics',
-      'Logbook Management, Rest Hours, and Fleet Regulations'
+      'VIP Personalized Theory (Zoom & In-Person Clinics)',
+      'Comprehensive Highway Code & Defensive Roadcraft',
+      'Executive Chauffeur-Standard Defensive Techniques',
+      'Adverse Weather, Night Driving, and Emergency Protocols',
+      'Full DVLA Examination Booking, VIP Testing Escort & License Issuance'
     ],
-    prerequisites: ['Minimum 2 years holding valid Class B license', 'Medical fitness clearance'],
-    certification: 'DVLA Class C/D/E Commercial License Accreditation'
+    prerequisites: ['Valid Ghana Card or Passport', 'Minimum age 18 years'],
+    certification: 'Official DVLA Driver\'s License (Class B) + Rehotech Executive Competency Certificate'
+  },
+  {
+    id: 'course-license-only',
+    code: 'RDS-106',
+    title: 'License Only',
+    slug: 'license-only',
+    category: 'Specialized',
+    duration: '1 to 2 Weeks',
+    theoryHours: '8 Hours (Refresher & Mock)',
+    practicalHours: '4 Hours Evaluation',
+    price: 1750,
+    summary: 'Accelerated track for proficient drivers who drive confidently but require formal DVLA theory examination prep, verification, and legitimate license acquisition.',
+    description: 'This accelerated track reviews highway safety laws, conducts certified eye testing, verifies road proficiency, prepares you for the computerized exam, and books your official DVLA test.',
+    curriculum: [
+      'Ghana Highway Code & Road Regulations Review',
+      'DVLA Computerized Theory Exam Prep & Mock Tests',
+      'Driving Competency Assessment on Modern Training Fleet',
+      'Official DVLA Road Test Facilitation & Scheduling'
+    ],
+    prerequisites: ['Demonstrated driving ability', 'Valid Ghana Card or Passport', 'Pass eye test'],
+    certification: 'Official DVLA Driver\'s License'
   }
 ];
 
 export const PACKAGES_DATA: PackageTier[] = [
   {
-    id: 'pkg-polish',
-    name: 'Polish Up / Skills Booster',
-    price: 850,
-    period: 'Flexible Schedule',
-    description: 'Perfect for targeting specific maneuvers, reversing, hill control, or rebuilding road confidence.',
+    id: 'pkg-beginner-license',
+    name: 'Beginner Driver with License',
+    badge: 'Most Popular',
+    price: 2600,
+    period: '4–6 Weeks Course',
+    isFeatured: true,
+    description: 'All-inclusive training program for absolute beginners desiring complete driving mastery and an official DVLA driver\'s license.',
     inclusions: [
-      '10 Hours of 1-on-1 Practical Wheel Training',
-      'Choice of Manual or Automatic Dual-Control Car',
-      'Parking & Reverse Maneuver Precision Clinic',
-      'Dedicated Certified Driving Instructor',
-      'Flexible Weekend or Evening Slots'
+      '20 Hours Theory ( Zoom / In person ) Lectures',
+      '24 Hours Hands-on Practical Lessons on Modern Training Fleet',
+      'Certified Medical Eye Examination Included',
+      'Official Ghana Highway Code & Learning Materials',
+      'DVLA Computerized Mock Examination Prep',
+      'Official DVLA Driver\'s License (Class B) Issuance Facilitation'
     ],
-    exclusions: ['DVLA License Processing', 'Eye Testing'],
-    recommendedFor: 'Licensed drivers needing a confidence boost'
+    exclusions: ['Optional expedited express DVLA processing'],
+    recommendedFor: 'New learners wanting complete training plus official license'
   },
   {
-    id: 'pkg-standard',
-    name: 'Standard Driver Foundation',
-    badge: 'Popular',
-    price: 1850,
+    id: 'pkg-beginner-no-license',
+    name: 'Beginner Driver without License',
+    price: 1900,
     period: '3–4 Weeks Course',
-    isFeatured: true,
-    description: 'Our core comprehensive curriculum covering rigorous theory, eye test, and intensive road mastery.',
+    description: 'Focuses entirely on driving competence, muscle memory, and vehicle handling without immediate licensing fees.',
     inclusions: [
-      '20 Hours Live Zoom & Physical Theory Lectures',
-      '20 Hours Hands-on Practical Lessons',
-      'Certified In-House Medical Eye Examination',
-      'Complete Highway Code & Safety Manual Provided',
-      'DVLA Written Mock Examination Sessions',
-      'Pick-up & Drop-off at designated regional transit points'
+      '16 Hours Theory ( Zoom / In person ) Lectures',
+      '20 Hours Hands-on Practical Lessons on Modern Training Fleet',
+      'Ghana Highway Code & Study Materials Provided',
+      'Pedal Coordination & Maneuver Training',
+      'Certificate of Competence upon completion'
     ],
-    exclusions: ['Final DVLA licensing fee (billed at cost)'],
-    recommendedFor: 'New learners seeking safe driving competency'
+    exclusions: ['DVLA License Processing & Eye Test'],
+    recommendedFor: 'Students & learners desiring road skills before licensing'
+  },
+  {
+    id: 'pkg-polish-license',
+    name: 'Polish with License',
+    price: 2550,
+    period: '2–3 Weeks Course',
+    description: 'Targeted maneuvers, precision clinics, and complete DVLA license verification and processing.',
+    inclusions: [
+      '10 Hours Theory ( Zoom / In person ) Lectures',
+      '15 Hours Practical Driving Refinement on Modern Training Fleet',
+      'Certified Medical Eye Examination Included',
+      'Parking, Reverse & Hill Control Precision Clinic',
+      'Official DVLA Driver\'s License (Class B) Processing'
+    ],
+    recommendedFor: 'Drivers needing maneuver refinement and legitimate license'
+  },
+  {
+    id: 'pkg-polish-no-license',
+    name: 'Polish without License',
+    price: 1850,
+    period: '1–2 Weeks Course',
+    description: 'Skills booster and anxiety elimination clinic for already-licensed or overseas drivers without licensing fees.',
+    inclusions: [
+      '6 Hours Theory ( Zoom / In person ) Lectures',
+      '12 Hours 1-on-1 Practical Wheel Training',
+      'Choice of Manual or Automatic Modern Training Car',
+      'Roundabouts, Highway Merging & Reverse Clinic',
+      'Dedicated Certified Driving Instructor'
+    ],
+    exclusions: ['DVLA License Processing'],
+    recommendedFor: 'Drivers needing a confidence booster or retraining'
   },
   {
     id: 'pkg-executive',
-    name: 'Executive All-Inclusive & License',
-    badge: 'Zero Stress',
-    price: 2950,
+    name: 'Executive All-Inclusive',
+    badge: 'VIP Turnkey',
+    price: 4000,
     period: '4–6 Weeks Turnkey',
-    description: 'Complete hands-off peace of mind. Every single requirement, training hour, and DVLA licensing step handled.',
+    isFeatured: true,
+    description: 'Premium VIP turnkey experience: complete hands-off peace of mind. Every single requirement, training hour, and licensing step handled.',
     inclusions: [
-      '24 Hours Hands-on Dual-Control Car Training',
-      'Unlimited Live Zoom Theory & Weekend Clinics',
+      '30 Hours Hands-on Practical Lessons on Modern Training Fleet',
+      'Unlimited Theory ( Zoom / In person ) & Weekend Clinics',
       'Certified Medical Eye Testing & Certification',
-      'All DVLA Computerized Examination Registration Fees',
-      'DVLA Practical Driving Road Test Scheduling & Car Rental for Test',
-      'Official DVLA Driver\'s License Issuance Facilitation',
-      'Priority Scheduling & Flexible One-on-One VIP Trainer',
+      'All DVLA Computerized Exam & Booking Fees Included',
+      'Car Rental & Escort for Official DVLA Road Test',
+      'Official DVLA Driver\'s License Home/Office Delivery Facilitation',
+      'Priority Scheduling & Dedicated Senior VIP Instructor',
       'Student Portal VIP Access with full lesson recordings'
     ],
     recommendedFor: 'Busy executives, university students & professionals'
   },
   {
-    id: 'pkg-corporate',
-    name: 'Corporate Fleet & Defensive Driving',
-    price: 4500,
-    period: 'Custom Corporate Cohort',
-    description: 'Tailored for corporate staff, company drivers, transport organizations, and institutional fleets.',
+    id: 'pkg-license-only',
+    name: 'License Only',
+    price: 1750,
+    period: '1–2 Weeks Accelerated',
+    description: 'Direct licensing verification track for experienced drivers who already know how to drive.',
     inclusions: [
-      'Defensive Driving & Hazard Perception Audit',
-      'Fuel Efficiency & Eco-Driving Protocols',
-      'Pre-Trip Vehicle Safety & Maintenance Auditing',
-      'Driver Behavioral Evaluation & Risk Profiling',
-      'Comprehensive Corporate Driver Evaluation Report',
-      'Emergency First-Response Protocols'
+      '8 Hours DVLA Mock Exam Preparation & Theory Review',
+      '4 Hours In-Car Competency Evaluation on Modern Training Fleet',
+      'Certified Medical Eye Examination Included',
+      'DVLA Written & Practical Test Scheduling',
+      'Official DVLA Driver\'s License (Class B) Issuance Facilitation'
     ],
-    recommendedFor: 'Mining, NGO, logistics, and corporate transport fleets'
+    recommendedFor: 'Proficient drivers needing legitimate DVLA licensing'
   }
 ];
 
@@ -414,8 +479,8 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     role: 'Financial Analyst',
     rating: 5,
     date: '2 weeks ago',
-    comment: 'Rehotech made passing the DVLA test so seamless! The dual-control cars are brand new and spotless. My instructor Mr. Mensah was extraordinarily patient and taught me defensive tricks I use every single day.',
-    courseTaken: 'New Licenses and Training'
+    comment: 'Rehotech made passing the DVLA test so seamless! The training cars are brand new and spotless. My instructor Mr. Mensah was extraordinarily patient and taught me defensive tricks I use every single day.',
+    courseTaken: 'Beginner Driver with License'
   },
   {
     id: 'test-2',
@@ -424,7 +489,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     role: 'Entrepreneur',
     rating: 5,
     date: '1 month ago',
-    comment: 'The Zoom theory sessions were a game changer for my busy schedule. I attended lectures in the evening after work, and did my practicals on Saturday mornings. Passed both tests on my first attempt!',
+    comment: 'The flexible theory sessions (Zoom / In-person) were a game changer for my busy schedule. I attended lectures in the evening after work, and did my practicals on Saturday mornings. Passed both tests on my first attempt!',
     courseTaken: 'Executive All-Inclusive'
   },
   {
@@ -434,8 +499,8 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     role: 'Medical Officer',
     rating: 5,
     date: '3 weeks ago',
-    comment: 'I hadn\'t driven in 4 years after relocating back to Ghana. The Polish Up course completely removed my fear of Accra roundabouts and heavy traffic. Highly professional, disciplined organization!',
-    courseTaken: 'Polish Up Course'
+    comment: 'I hadn\'t driven in 4 years after relocating back to Ghana. The Polish with License course completely removed my fear of Accra roundabouts and heavy traffic. Highly professional, disciplined organization!',
+    courseTaken: 'Polish with License'
   },
   {
     id: 'test-4',
@@ -445,46 +510,207 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     rating: 5,
     date: 'Just recently',
     comment: 'Transparency in pricing is what won me over. No surprise fees, no hidden charges. Paying via MTN MoMo was super smooth, and the student portal kept all my timetable updates right on my phone.',
-    courseTaken: 'Standard Driver Foundation'
+    courseTaken: 'Beginner Driver without License'
   }
 ];
 
 export const FAQ_DATA: FAQItem[] = [
+  // ── General Information ──────────────────────────────────────────
   {
-    id: 'faq-1',
-    category: 'Licensing',
-    question: 'Is Rehotech Driving School DVLA-accredited?',
-    answer: 'Yes! Rehotech Driving School operates in strict compliance with the Driver and Vehicle Licensing Authority (DVLA) regulations of Ghana. All our curricula, instructors, and examination processes meet or exceed national standards.'
+    id: 'faq-gen-1',
+    category: 'General Information',
+    question: 'What is the Rehotech Student Portal?',
+    answer: 'The Rehotech Digital Platform is our comprehensive online portal that allows students to register, select training courses, make digital payments, track learning stages, review lesson schedules, and receive instant notifications digitally—minimizing paperwork and maximizing training efficiency.'
   },
   {
-    id: 'faq-2',
-    category: 'Lessons',
-    question: 'How are the Zoom theory classes structured?',
-    answer: 'Our theory program includes interactive digital classrooms delivered via Zoom, allowing learners to participate from home or office. Sessions cover the Ghana Highway Code, road signs, defensive principles, and DVLA test preparation, followed by question-and-answer periods.'
+    id: 'faq-gen-2',
+    category: 'General Information',
+    question: 'Is using the digital platform mandatory?',
+    answer: 'While we strongly recommend using the Rehotech Student Portal for seamless lesson tracking, digital receipts, and real-time exam notifications, our campus admissions staff across Accra, Kumasi, Takoradi / Cape Coast, and Nkawkaw are always on hand to assist with guided digital registration.'
   },
   {
-    id: 'faq-3',
-    category: 'Enrolment',
-    question: 'What documents are required to register for driver training?',
-    answer: 'You will need: (1) A valid Ghana Card or Passport, (2) Two recent passport-sized photographs, and (3) You must be at least 18 years of age. Eye testing is conducted directly through our accredited medical partner.'
+    id: 'faq-gen-3',
+    category: 'General Information',
+    question: 'How do I access the student portal?',
+    answer: 'Once enrolled and tuition is confirmed, you receive an automated SMS and email containing your official Student ID (e.g., REHO-2026-050) and temporary secure PIN. Simply click "Student Portal" on our website and log in using your ID and PIN or phone number.'
+  },
+
+  // ── Registration & Account Management ────────────────────────────
+  {
+    id: 'faq-reg-1',
+    category: 'Registration & Account Management',
+    question: 'How do I register as a student?',
+    answer: 'Registration is done online in four simple steps: (1) Fill in your personal information on our portal, (2) Choose your training course and preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), (3) Upload a passport photo and valid Ghana Card or Passport, and (4) Complete tuition payment via our digital checkout.'
   },
   {
-    id: 'faq-4',
-    category: 'Payment',
-    question: 'Which payment methods do you accept?',
-    answer: 'We accept instant Mobile Money payments (MTN MoMo, Telecel Cash, and AT Money) as well as direct bank transfers and on-site payments. Flexible installment plans (up to 2 or 3 installments) are available for all standard packages.'
+    id: 'faq-reg-2',
+    category: 'Registration & Account Management',
+    question: 'Can tertiary students receive a discount?',
+    answer: 'Yes! We offer special student cohort rates and promotional group discounts for tertiary students presenting a valid university or polytechnic student ID card. Contact our help desk on 024 374 4631 for active campus promo codes.'
   },
   {
-    id: 'faq-5',
-    category: 'Lessons',
-    question: 'Can I choose between automatic and manual transmission cars?',
-    answer: 'Yes. Our training fleet features both modern manual transmission and automatic transmission vehicles equipped with dual-control safety pedals for maximum learner confidence.'
+    id: 'faq-reg-3',
+    category: 'Registration & Account Management',
+    question: 'Can I update my personal details later?',
+    answer: 'Yes. You can update your emergency contact, phone number, and preferred schedule directly inside the Rehotech Student Portal or by contacting your assigned campus coordinator.'
   },
   {
-    id: 'faq-6',
-    category: 'Licensing',
-    question: 'How long does it take from enrollment to getting my license?',
-    answer: 'For regular courses, the process typically takes 4 to 6 weeks depending on your availability for on-wheel lessons and the scheduled DVLA exam date. Accelerated tracks can be completed in 2 to 3 weeks.'
+    id: 'faq-reg-4',
+    category: 'Registration & Account Management',
+    question: 'What are the requirements for enrolling in a driving course?',
+    answer: 'Applicants must: (1) Be at least 18 years old for driver licensing (16+ with guardian consent for practical training), (2) Possess a valid Ghana Card or National Passport, (3) Undergo a certified medical eye screening, and (4) Provide one clear passport-sized photo.'
+  },
+  {
+    id: 'faq-reg-5',
+    category: 'Registration & Account Management',
+    question: 'Do I need prior driving experience to enroll?',
+    answer: 'No prior driving experience is necessary. Our "Beginner Driver with License" and "Beginner Driver without License" courses are specifically designed for absolute novices, taking you step-by-step from pedal basics to confident road mastery.'
+  },
+
+  // ── Lesson Booking & Scheduling ──────────────────────────────────
+  {
+    id: 'faq-sched-1',
+    category: 'Lesson Booking & Scheduling',
+    question: 'How do I book driving lessons?',
+    answer: 'Lessons are booked through the digital platform or with your dedicated training coordinator by selecting: (1) Your available dates and practical time slot (Morning, Midday, Afternoon, Evening, or Weekend Cohort), (2) Preferred campus location, and (3) Transmission type (Manual or Automatic).'
+  },
+  {
+    id: 'faq-sched-2',
+    category: 'Lesson Booking & Scheduling',
+    question: 'Can I reschedule a lesson?',
+    answer: 'Yes. Lessons can be rescheduled directly via the Student Portal or by notifying your instructor at least 24 hours in advance to ensure slot re-allocation without forfeiture.'
+  },
+  {
+    id: 'faq-sched-3',
+    category: 'Lesson Booking & Scheduling',
+    question: 'What happens if I miss a lesson?',
+    answer: 'If you miss a scheduled session due to an emergency, notify your coordinator promptly. Makeup practical sessions can be booked subject to instructor fleet availability.'
+  },
+  {
+    id: 'faq-sched-4',
+    category: 'Lesson Booking & Scheduling',
+    question: 'Are lessons available on weekends or after working hours?',
+    answer: 'Yes! We operate dedicated Weekend Cohorts (Saturdays & Sundays) as well as early morning and evening slots tailored specifically for working executives, university students, and busy professionals.'
+  },
+  {
+    id: 'faq-sched-5',
+    category: 'Lesson Booking & Scheduling',
+    question: 'How long does it take to complete a driving course?',
+    answer: 'Regular comprehensive courses typically span 4 to 6 weeks. Accelerated fast-track programs can be completed within 2 to 3 weeks depending on your weekly practical lesson availability and scheduled DVLA test dates.'
+  },
+
+  // ── Digital Payments & Receipts ──────────────────────────────────
+  {
+    id: 'faq-pay-1',
+    category: 'Digital Payments & Receipts',
+    question: 'What payment methods are accepted?',
+    answer: 'Rehotech operates a strictly digital payment policy for transparency, prompt accounting, and safety. We accept: Mobile Money (MTN MoMo, Telecel Cash, AT Money), Hubtel Instant Digital Checkout, Paystack, Visa/Mastercard debit cards, and direct bank transfers / GHQR. Cash payments are not accepted.'
+  },
+  {
+    id: 'faq-pay-2',
+    category: 'Digital Payments & Receipts',
+    question: 'Will I receive an official receipt for my payment?',
+    answer: 'Yes. Immediately after digital payment is confirmed, an official digital receipt with a unique transaction reference code is automatically sent to your registered email and SMS, and is permanently stored in your Student Portal profile.'
+  },
+
+  // ── Vehicle Use & Instructor Monitoring ──────────────────────────
+  {
+    id: 'faq-veh-1',
+    category: 'Vehicle Use & Instructor Monitoring',
+    question: 'What types of vehicles are used for training?',
+    answer: 'Our modern training fleet consists of well-maintained saloon cars and SUVs in both manual and automatic transmission, all fitted with certified auxiliary safety controls and instructor overrides for maximum learner safety.'
+  },
+  {
+    id: 'faq-veh-2',
+    category: 'Vehicle Use & Instructor Monitoring',
+    question: 'Are Rehotech vehicles digitally monitored?',
+    answer: 'Yes. All training fleet vehicles are digitally tracked via real-time GPS fleet telemetry to ensure route compliance, student safety, punctuality, and verifiable lesson durations.'
+  },
+  {
+    id: 'faq-veh-3',
+    category: 'Vehicle Use & Instructor Monitoring',
+    question: 'What does the tracking system monitor?',
+    answer: 'The telemetry monitors lesson start and completion timestamps, session mileage, driving speed, and route adherence. It does not record personal conversations or compromise student privacy.'
+  },
+  {
+    id: 'faq-veh-4',
+    category: 'Vehicle Use & Instructor Monitoring',
+    question: 'What happens if an instructor drives beyond my booked lesson time?',
+    answer: 'Instructors are strictly scheduled to deliver your full paid on-wheel hours. If a lesson is cut short or delayed, the missing minutes are logged and credited to your next practical session.'
+  },
+  {
+    id: 'faq-veh-5',
+    category: 'Vehicle Use & Instructor Monitoring',
+    question: 'Does vehicle tracking affect student privacy?',
+    answer: 'Absolutely not. Telemetry is strictly utilized for road safety audits, route verification, and operational fleet logistics in full compliance with Ghana Data Protection standards.'
+  },
+
+  // ── Training Progress, Testing & Certification ───────────────────
+  {
+    id: 'faq-prog-1',
+    category: 'Training Progress, Testing & Certification',
+    question: 'Can I track my learning progress?',
+    answer: 'Yes! Through the Rehotech Student Portal, students can view: (1) Total curriculum stages completed out of 5, (2) Instructor feedback and competency remarks, (3) Upcoming lesson details, and (4) Official DVLA mock exam readiness.'
+  },
+  {
+    id: 'faq-prog-2',
+    category: 'Training Progress, Testing & Certification',
+    question: 'Will my training records be stored digitally?',
+    answer: 'Yes, all your attendance hours, eye screening clearance, computerized mock exam scores, and DVLA registration progress are securely preserved in your permanent digital student file.'
+  },
+  {
+    id: 'faq-prog-3',
+    category: 'Training Progress, Testing & Certification',
+    question: 'Can I take the official driving test using the school’s vehicle?',
+    answer: 'Yes. For all license packages (Beginner Driver with License, Polish with License, Executive All-Inclusive, and License Only), we provide the familiar training vehicle for your official DVLA in-traffic driving examination.'
+  },
+  {
+    id: 'faq-prog-4',
+    category: 'Training Progress, Testing & Certification',
+    question: 'Will I receive a certificate after completing the course?',
+    answer: 'Yes! Upon fulfilling all practical driving competencies and passing your final evaluation, you receive an official Rehotech Driving School Certificate of Competence alongside your DVLA Driver’s License.'
+  },
+
+  // ── Notifications & Communication ────────────────────────────────
+  {
+    id: 'faq-notif-1',
+    category: 'Notifications & Communication',
+    question: 'Will I receive lesson reminders?',
+    answer: 'Yes. Automated reminders are sent via SMS, email, and portal notifications before each scheduled practical lesson or Theory ( Zoom / In person ) session.'
+  },
+  {
+    id: 'faq-notif-2',
+    category: 'Notifications & Communication',
+    question: 'How will Rehotech communicate important updates?',
+    answer: 'Official announcements, class timetable revisions, and DVLA examination schedules are communicated via instant SMS, registered email alerts, and the Student Portal noticeboard.'
+  },
+
+  // ── Technical Support & Issues ───────────────────────────────────
+  {
+    id: 'faq-supp-1',
+    category: 'Technical Support & Issues',
+    question: 'What should I do if I experience technical difficulties?',
+    answer: 'You can use the in-portal support messaging feature or contact Rehotech Customer Support on 024 374 4631 / 055 123 4567 during working hours (Monday to Saturday, 7:30 AM – 6:00 PM).'
+  },
+  {
+    id: 'faq-supp-2',
+    category: 'Technical Support & Issues',
+    question: 'What if I forget my login details?',
+    answer: 'You can use the "Forgot PIN / Reset Login" link on the student portal login page using your registered phone number or email, or contact support at 024 374 4631 for immediate assistance.'
+  },
+
+  // ── Data Protection & Security ───────────────────────────────────
+  {
+    id: 'faq-sec-1',
+    category: 'Data Protection & Security',
+    question: 'Is my data safe on the platform?',
+    answer: 'Yes. Rehotech employs modern 256-bit SSL encryption, restricted access controls, and secure cloud storage to protect all personal identity records and payment data.'
+  },
+  {
+    id: 'faq-sec-2',
+    category: 'Data Protection & Security',
+    question: 'Will my data be shared with third parties?',
+    answer: 'No. Student data is never sold, leased, or shared with third parties, except with the official Driver and Vehicle Licensing Authority (DVLA) as legally required for driver\'s license registration and certification.'
   }
 ];
 
@@ -500,7 +726,7 @@ export const INITIAL_STUDENT_PROFILE: StudentProfile = {
   emergencyContactRelation: 'Spouse',
   emergencyContactPhone: '055 123 4567',
   passportPhotoUrl: '/images/license-success.jpg',
-  courseEnrolled: 'New Licenses and Training',
+  courseEnrolled: 'Beginner Driver with License',
   packageEnrolled: 'Executive All-Inclusive',
   registrationDate: '12th Oct 2026',
   status: 'In Progress',

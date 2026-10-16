@@ -22,7 +22,7 @@ export const EnrollmentGuide: React.FC = () => {
     },
     {
       title: 'Theory Classes Completion',
-      desc: 'Attendance of the mandatory live Zoom lectures covering road safety, traffic rules, and highway regulations.',
+      desc: 'Attendance of Theory ( Zoom / In person ) covering road safety, traffic rules, and highway regulations.',
       icon: FaFileAlt,
     },
   ];
@@ -87,7 +87,7 @@ export const EnrollmentGuide: React.FC = () => {
                 For Busy Workers & Students
               </h4>
               <p className="text-xs text-gray-600 leading-relaxed mb-3">
-                Theory classes via Zoom on weekday evenings (7:30 PM – 9:00 PM). Practical driving sessions held on Saturdays and Sundays at your preferred time.
+                Theory ( Zoom / In person ) on weekday evenings (7:30 PM – 9:00 PM). Practical driving sessions held on Saturdays and Sundays at your preferred time.
               </p>
               <span className="text-xs font-semibold text-gray-700">Days: Saturdays & Sundays</span>
             </div>

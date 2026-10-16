@@ -17,6 +17,7 @@ export const ContactParent: React.FC = () => {
     ticketId: string;
     message: string;
   } | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [submitEnquiry, { loading }] = useMutation(SUBMIT_CONTACT_ENQUIRY);
 
@@ -30,6 +31,7 @@ export const ContactParent: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
     try {
       const res = await submitEnquiry({
         variables: {
@@ -43,10 +45,17 @@ export const ContactParent: React.FC = () => {
           message: res.data.submitContactEnquiry.message,
         });
         window.scrollTo({ top: 100, behavior: 'smooth' });
+      } else {
+        setErrorMessage(
+          res.data?.submitContactEnquiry?.message ||
+          'Message submission could not be completed. Please call 024 374 4631.'
+        );
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      alert('Error sending message. Please call 024 374 4631.');
+      setErrorMessage(
+        err?.message || 'Error transmitting your message. Please call our direct line at 024 374 4631.'
+      );
     }
   };
 
@@ -155,6 +164,19 @@ export const ContactParent: React.FC = () => {
                 <h3 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-4">
                   Send Us a Direct Message
                 </h3>
+
+                {errorMessage && (
+                  <div className="p-3.5 bg-red-50 border border-red-200 rounded text-xs text-red-800 flex items-start gap-2">
+                    <span className="font-semibold flex-1">{errorMessage}</span>
+                    <button
+                      type="button"
+                      onClick={() => setErrorMessage(null)}
+                      className="text-red-700 hover:text-red-900 font-bold ml-2 underline"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>

@@ -16,11 +16,14 @@ export const Businesses: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
             Our Divisions
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
-            Rehotech Business Verticals
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-1">
+            One Partner. Multiple Solutions. A Lifetime of Support.
           </h1>
+          <p className="text-xs sm:text-sm font-semibold text-blue-700 uppercase tracking-wider mb-3">
+            REHOTECH — FROM YOUR FIRST DRIVE TO EVERY TURN IN LIFE
+          </p>
           <p className="text-gray-600 text-sm max-w-2xl mx-auto leading-relaxed">
-            Rehotech Ghana Limited is a Ghanaian company committed to delivering reliable, professional, and customer-focused services across multiple industries. Our core services include specialised driver training, motor accident claims assistance, mining support, building construction and property management, car rental, vehicle towing, and insurance assessment.
+            Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses. From your first driving lesson to becoming a skilled professional driver, RehoTech supports you every step of the way.
           </p>
         </div>
 
@@ -87,6 +90,19 @@ export const Businesses: React.FC = () => {
               </div>
             );
           })}
+        </div>
+
+        {/* Stakeholder Sign-Off Banner */}
+        <div className="max-w-4xl mx-auto bg-blue-900 text-white rounded-lg p-6 text-center shadow-sm space-y-2 mb-12">
+          <p className="text-xs uppercase tracking-widest text-blue-200 font-semibold">
+            RehoTech: Since 2016, Your Trusted Partner Every Step of the Way
+          </p>
+          <h3 className="text-base sm:text-lg font-bold">
+            REHOTECH GHANA LIMITED — Your Journey, Our Commitment. Your Needs, Our Priority.
+          </h3>
+          <p className="text-xs text-blue-100 max-w-xl mx-auto pt-1 leading-relaxed">
+            At RehoTech, we do more than provide services; we build lasting relationships, create opportunities, and stand by our clients when it matters most.
+          </p>
         </div>
       </div>
     </div>

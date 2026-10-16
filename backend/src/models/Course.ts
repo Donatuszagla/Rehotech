@@ -9,6 +9,7 @@ export interface ICourse extends Document {
   duration: string;
   theoryHours: string;
   practicalHours: string;
+  price?: number;
   isPopular?: boolean;
   summary: string;
   description: string;
@@ -27,6 +28,7 @@ const CourseSchema = new Schema<ICourse>(
     duration: { type: String, required: true },
     theoryHours: { type: String, required: true },
     practicalHours: { type: String, required: true },
+    price: { type: Number },
     isPopular: { type: Boolean, default: false },
     summary: { type: String, required: true },
     description: { type: String, required: true },

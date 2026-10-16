@@ -21,22 +21,76 @@ import { ContactEnquiry } from './models/ContactEnquiry.js';
 const memStudents: Record<string, any> = {
   'REHO-2026-049': INITIAL_STUDENT,
 };
-let memEnquirySeq = 101;
-let memRegistrationSeq = 50;
 
-// ── Sequential counters (synced from DB on boot if connected) ──────────
-let registrationSeq = 50;
-let enquirySeq = 100;
+async function getNextStudentId(): Promise<string> {
+  const currentYear = new Date().getFullYear();
+  const prefix = `REHO-${currentYear}-`;
+  let maxSeq = 52; // baseline above demo records
 
-(async () => {
-  if (!getIsConnected()) return;
   try {
-    const studentCount = await Student.countDocuments();
-    const enquiryCount = await ContactEnquiry.countDocuments();
-    registrationSeq = Math.max(50, studentCount + 50);
-    enquirySeq = Math.max(100, enquiryCount + 100);
-  } catch (_) {}
-})();
+    if (getIsConnected()) {
+      const existing = await Student.find(
+        { studentId: new RegExp(`^${prefix}\\d+$`) },
+        'studentId'
+      ).lean();
+
+      for (const s of existing) {
+        const match = s.studentId.match(new RegExp(`^${prefix}(\\d+)$`));
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxSeq) {
+            maxSeq = num;
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[ID Gen] Error checking MongoDB for student sequence:', err);
+  }
+
+  // Also check memory fallback records
+  for (const sId of Object.keys(memStudents)) {
+    const match = sId.match(new RegExp(`^${prefix}(\\d+)$`));
+    if (match) {
+      const num = parseInt(match[1], 10);
+      if (!isNaN(num) && num > maxSeq) {
+        maxSeq = num;
+      }
+    }
+  }
+
+  const nextSeq = maxSeq + 1;
+  return `${prefix}${String(nextSeq).padStart(3, '0')}`;
+}
+
+async function getNextTicketId(): Promise<string> {
+  const currentYear = new Date().getFullYear();
+  const prefix = `TICK-${currentYear}-`;
+  let maxSeq = 100;
+
+  try {
+    if (getIsConnected()) {
+      const existing = await ContactEnquiry.find(
+        { ticketId: new RegExp(`^${prefix}\\d+$`) },
+        'ticketId'
+      ).lean();
+
+      for (const e of existing) {
+        const match = e.ticketId.match(new RegExp(`^${prefix}(\\d+)$`));
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxSeq) {
+            maxSeq = num;
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[ID Gen] Error checking MongoDB for enquiry tickets:', err);
+  }
+
+  return `${prefix}${maxSeq + 1}`;
+}
 
 export const resolvers = {
   Query: {
@@ -192,49 +246,67 @@ export const resolvers = {
 
       // ── MongoDB Atlas Path ───────────────────────────────────────────
       if (getIsConnected()) {
-        registrationSeq++;
-        const newStudentId = `REHO-2026-0${registrationSeq}`;
         const pkg = await Package.findOne({ id: input.packageId }).lean();
         const course = await Course.findOne({ id: input.courseId }).lean();
-        const pkgName = pkg?.name || 'Standard Driver Foundation';
-        const pkgPrice = pkg?.price || 1850;
-        const courseName = course?.title || 'New Licenses and Training';
+        const pkgName = pkg?.name || 'Beginner Driver with License';
+        const pkgPrice = pkg?.price || 2600;
+        const courseName = course?.title || 'Beginner Driver with License';
 
-        await Student.create({
-          studentId: newStudentId,
-          fullName: input.fullName,
-          email: input.email,
-          phone: input.phone,
-          whatsappNumber: input.whatsappNumber,
-          dateOfBirth: input.dateOfBirth,
-          gender: input.gender,
-          location: input.location,
-          // Identity
-          idType: input.idType,
-          idNumber: input.idNumber,
-          idExpiry: input.idExpiry,
-          // Emergency contact
-          emergencyContactName: input.emergencyContactName,
-          emergencyContactRelation: input.emergencyContactRelation,
-          emergencyContactPhone: input.emergencyContactPhone,
-          // Photo
-          passportPhotoUrl: input.passportPhotoUrl,
-          // Academic
-          courseEnrolled: courseName,
-          packageEnrolled: pkgName,
-          registrationDate,
-          status: 'In Progress',
-          completedStages: 1,
-          theoryExamScore: 0,
-          mockTestStatus: 'Scheduled',
-          courseId: input.courseId,
-          packageId: input.packageId,
-          transmission: input.transmission,
-          preferredTime: input.preferredTime,
-          paymentMethod: input.paymentMethod,
-          momoNumber: input.momoNumber,
-          nextLesson,
-        });
+        let newStudentId = await getNextStudentId();
+        let created = false;
+        let attempts = 0;
+
+        while (!created && attempts < 5) {
+          attempts++;
+          try {
+            await Student.create({
+              studentId: newStudentId,
+              fullName: input.fullName,
+              email: input.email,
+              phone: input.phone,
+              whatsappNumber: input.whatsappNumber,
+              dateOfBirth: input.dateOfBirth,
+              gender: input.gender,
+              location: input.location,
+              // Identity
+              idType: input.idType,
+              idNumber: input.idNumber,
+              idExpiry: input.idExpiry,
+              // Emergency contact
+              emergencyContactName: input.emergencyContactName,
+              emergencyContactRelation: input.emergencyContactRelation,
+              emergencyContactPhone: input.emergencyContactPhone,
+              // Photo
+              passportPhotoUrl: input.passportPhotoUrl,
+              // Academic
+              courseEnrolled: courseName,
+              packageEnrolled: pkgName,
+              registrationDate,
+              status: 'In Progress',
+              completedStages: 1,
+              theoryExamScore: 0,
+              mockTestStatus: 'Scheduled',
+              courseId: input.courseId,
+              packageId: input.packageId,
+              transmission: input.transmission,
+              preferredTime: input.preferredTime,
+              paymentMethod: input.paymentMethod,
+              momoNumber: input.momoNumber,
+              nextLesson,
+            });
+            created = true;
+          } catch (dbErr: any) {
+            if (dbErr?.code === 11000 && attempts < 5) {
+              const currentYear = new Date().getFullYear();
+              const numMatch = newStudentId.match(/(\d+)$/);
+              const nextVal = (numMatch ? parseInt(numMatch[1], 10) : 52) + 1;
+              newStudentId = `REHO-${currentYear}-${String(nextVal).padStart(3, '0')}`;
+              console.warn(`[Enrollment] Duplicate key detected on attempt ${attempts}. Bumping ID to ${newStudentId}`);
+            } else {
+              throw dbErr;
+            }
+          }
+        }
 
         console.log(`[Enrollment] Student ${newStudentId} created in MongoDB Atlas for ${input.fullName}`);
 
@@ -249,9 +321,8 @@ export const resolvers = {
       }
 
       // ── In-memory Fallback Path ───────────────────────────────────────
-      memRegistrationSeq++;
-      const newStudentId = `REHO-2026-0${memRegistrationSeq}`;
-      const pkg = PACKAGES.find((p) => p.id === input.packageId) || PACKAGES[1];
+      const newStudentId = await getNextStudentId();
+      const pkg = PACKAGES.find((p) => p.id === input.packageId) || PACKAGES[0];
       const course = COURSES.find((c) => c.id === input.courseId) || COURSES[0];
 
       memStudents[newStudentId] = {
@@ -293,9 +364,8 @@ export const resolvers = {
 
     // ── Contact Enquiry ────────────────────────────────────────────────
     submitContactEnquiry: async (_: any, { input }: { input: any }) => {
+      const ticketId = await getNextTicketId();
       if (getIsConnected()) {
-        enquirySeq++;
-        const ticketId = `TICK-2026-${enquirySeq}`;
         await ContactEnquiry.create({
           ticketId,
           name: input.name,
@@ -314,8 +384,6 @@ export const resolvers = {
         };
       }
 
-      memEnquirySeq++;
-      const ticketId = `TICK-2026-${memEnquirySeq}`;
       return {
         success: true,
         message: `Thank you, ${input.name}. Your enquiry has been received.`,

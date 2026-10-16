@@ -27,7 +27,7 @@ export const PackagesPage: React.FC = () => {
             Transparent Driver Training Pricing
           </h1>
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            All prices include Zoom theory classes, in-car practical hours, eye test, and learning materials. No surprise charges or hidden fuel fees.
+            All prices include Theory ( Zoom / In person ), in-car practical hours, eye test, and learning materials. No surprise charges or hidden fuel fees.
           </p>
         </div>
       </section>
@@ -72,7 +72,7 @@ export const PackagesPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs text-gray-700">
             <div className="p-4 bg-gray-50 rounded border border-gray-100">
               <span className="font-bold text-blue-700 block mb-1">1. First Installment (50%)</span>
-              Payable upon registration before the start of Zoom theory lectures.
+              Payable upon registration before the start of theory lectures.
             </div>
             <div className="p-4 bg-gray-50 rounded border border-gray-100">
               <span className="font-bold text-blue-700 block mb-1">2. Second Installment (50%)</span>

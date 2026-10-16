@@ -22,19 +22,19 @@ export const DivisionHome: React.FC = () => {
   const heroSlides = [
     {
       image: '/images/hero-lesson.jpg',
-      tagline: 'DVLA Accredited Driver Training',
+      tagline: 'Rehotech — Your Journey, Our Commitment.',
       title: 'Learn to Drive Confidently & Get Your Driver’s License',
       subtitle:
-        'Professional in-car practical training, evening Zoom theory lectures, and certified eye testing in Accra and Kumasi.',
+        'Professional in-car practical training, Theory ( Zoom / In person ), and certified eye testing in Accra and Kumasi.',
       ctaText: 'Register Online',
       ctaLink: '/driving-school/register',
     },
     {
       image: '/images/parallax-fleet.jpg',
-      tagline: 'Modern Dual-Control Fleet',
-      title: 'State-of-the-Art Training Grounds & Dual-Control Cars',
+      tagline: 'Modern Training Fleet',
+      title: 'State-of-the-Art Training Grounds & Certified Vehicles',
       subtitle:
-        'Learn in air-conditioned manual or automatic vehicles with accredited, patient driving instructors committed to zero-stress road safety.',
+        'Learn in modern manual or automatic vehicles with accredited, patient driving instructors committed to zero-stress road safety.',
       ctaText: 'Explore Packages',
       ctaLink: '/driving-school/packages',
     },
@@ -75,15 +75,13 @@ export const DivisionHome: React.FC = () => {
           return (
             <div
               key={idx}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isCurrent ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
-              }`}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isCurrent ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+                }`}
             >
               {/* Background Image with Ken Burns Zoom Effect */}
               <div
-                className={`absolute inset-0 bg-cover bg-center ${
-                  isCurrent ? 'animate-kenburns' : ''
-                }`}
+                className={`absolute inset-0 bg-cover bg-center ${isCurrent ? 'animate-kenburns' : ''
+                  }`}
                 style={{ backgroundImage: `url(${slide.image})` }}
               />
 
@@ -130,9 +128,8 @@ export const DivisionHome: React.FC = () => {
 
                   <div className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 text-xs text-blue-200">
                     <span>✓ DVLA Certified Instructors</span>
-                    <span>✓ Evening Zoom Theory</span>
-                    <span>✓ Dual-Control Fleet</span>
-                    <span>✓ 98% Pass Rate</span>
+                    <span>✓ Modern Training Fleet</span>
+                    <span>✓ High First-Time Pass Rate</span>
                   </div>
                 </div>
               </div>
@@ -163,9 +160,8 @@ export const DivisionHome: React.FC = () => {
             <button
               key={i}
               onClick={() => setActiveSlide(i)}
-              className={`h-2.5 rounded-full transition-all ${
-                activeSlide === i ? 'w-8 bg-blue-500' : 'w-2.5 bg-white/50 hover:bg-white/80'
-              }`}
+              className={`h-2.5 rounded-full transition-all ${activeSlide === i ? 'w-8 bg-blue-500' : 'w-2.5 bg-white/50 hover:bg-white/80'
+                }`}
               aria-label={`Go to slide ${i + 1}`}
             />
           ))}
@@ -193,9 +189,9 @@ export const DivisionHome: React.FC = () => {
 
               <div className="space-y-3 pt-2">
                 {[
-                  'Live theory classes via Zoom so you can learn comfortably from home or work',
+                  'Theory ( Zoom / In person ) allowing flexible learning options',
                   'In-house certified eye test for DVLA medical clearance',
-                  'One-on-one practical driving sessions in air-conditioned dual-control vehicles',
+                  'One-on-one practical driving sessions in modern certified training vehicles',
                   'Mock DVLA computerized exams to ensure you pass on your first attempt',
                   'Flexible payment with Ghana Mobile Money in convenient installments',
                 ].map((item, idx) => (
@@ -240,7 +236,7 @@ export const DivisionHome: React.FC = () => {
                   ★
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-900 text-sm">Certified Dual-Control Fleet</h4>
+                  <h4 className="font-bold text-gray-900 text-sm">Certified Modern Training Fleet</h4>
                   <p className="text-xs text-gray-500">Manual & Automatic options in Accra & Kumasi</p>
                 </div>
               </div>
@@ -267,14 +263,14 @@ export const DivisionHome: React.FC = () => {
           </h2>
 
           <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
-            Our training fleet is maintained to international safety standards. With dual pedal controls, you learn with zero anxiety under the guidance of DVLA-certified senior instructors.
+            Our training fleet is maintained to high professional safety standards. You learn with confidence and zero anxiety under the guidance of DVLA-certified senior instructors.
           </p>
 
           {/* 4 Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-10">
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
-              <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">98%</div>
-              <div className="text-xs text-blue-200 font-medium">First-Time Pass Rate</div>
+              <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">Top Rated</div>
+              <div className="text-xs text-blue-200 font-medium">Proven Pass Rate</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
               <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">500+</div>
@@ -282,7 +278,7 @@ export const DivisionHome: React.FC = () => {
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
               <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">100%</div>
-              <div className="text-xs text-blue-200 font-medium">Dual-Control Safety</div>
+              <div className="text-xs text-blue-200 font-medium">Certified Training Fleet</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
               <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">2</div>
@@ -386,7 +382,7 @@ export const DivisionHome: React.FC = () => {
               Transparent Package Fees
             </h2>
             <p className="text-gray-600 text-sm">
-              All prices include Zoom theory classes, in-car practical hours, eye test, and study materials. No hidden charges.
+              All prices include Theory ( Zoom / In person ), in-car practical hours, eye test, and study materials. No hidden charges.
             </p>
           </div>
 

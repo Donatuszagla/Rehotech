@@ -120,7 +120,7 @@ const mockLink = new ApolloLink((operation: Operation) => {
           case 'SubmitEnrollment': {
             registrationCounter++;
             const newStudentId = `REHO-2026-0${registrationCounter}`;
-            const pkg = PACKAGES_DATA.find((p) => p.id === vars.input?.packageId) || PACKAGES_DATA[1];
+            const pkg = PACKAGES_DATA.find((p) => p.id === vars.input?.packageId) || PACKAGES_DATA[0];
             const course = COURSES_DATA.find((c) => c.id === vars.input?.courseId) || COURSES_DATA[0];
 
             const newProfile: StudentProfile = {

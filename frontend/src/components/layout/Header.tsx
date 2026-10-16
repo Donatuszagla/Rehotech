@@ -36,7 +36,7 @@ export const Header: React.FC = () => {
           <img src="/logo.jpeg" alt="Rehotech Logo" className="h-9 w-auto" />
           <div className="leading-tight">
             <div className="font-bold text-gray-900 text-sm">Rehotech Ghana Limited</div>
-            <div className="text-xs text-gray-500">Training · Construction · Claims · Fleet</div>
+            <div className="text-xs text-gray-500">From Your First Drive to Every Turn in Life</div>
           </div>
         </Link>
 

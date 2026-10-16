@@ -4,12 +4,12 @@ import { Course } from '../../graphql/mockData';
 import { FaClock, FaCheck, FaArrowRight } from 'react-icons/fa';
 
 const courseImages: Record<string, string> = {
-  'course-new-full': '/images/hero-lesson.jpg',
-  'course-new-license': '/images/license-success.jpg',
-  'course-training-only': '/images/in-car.jpg',
-  'course-polish-up': '/images/parallax-fleet.jpg',
-  'course-refresher': '/images/in-car.jpg',
-  'course-upgrading': '/images/hero-lesson.jpg',
+  'course-beginner-license': '/images/hero-lesson.jpg',
+  'course-beginner-no-license': '/images/in-car.jpg',
+  'course-polish-license': '/images/license-success.jpg',
+  'course-polish-no-license': '/images/parallax-fleet.jpg',
+  'course-executive': '/images/parallax-fleet.jpg',
+  'course-license-only': '/images/license-success.jpg',
 };
 
 export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
@@ -36,19 +36,26 @@ export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
 
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors">
-            {course.title}
-          </h3>
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <h3 className="text-lg font-bold text-gray-900 group-hover:text-blue-700 transition-colors">
+              {course.title}
+            </h3>
+            {course.price && (
+              <span className="text-sm font-extrabold text-blue-700 shrink-0 bg-blue-50 px-2.5 py-1 rounded">
+                GH₵ {course.price.toLocaleString()}
+              </span>
+            )}
+          </div>
           <p className="text-gray-600 text-xs sm:text-sm mb-4 leading-relaxed line-clamp-2">
             {course.summary}
           </p>
 
-          <div className="flex items-center gap-3 text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">
             <span className="flex items-center gap-1 font-semibold text-gray-700">
               <FaClock className="text-blue-700" /> {course.duration}
             </span>
-            <span>• Theory: {course.theoryHours}</span>
-            <span>• On-Wheel: {course.practicalHours}</span>
+            <span>• {course.theoryHours}</span>
+            <span>• {course.practicalHours}</span>
           </div>
 
           <div className="mb-6">

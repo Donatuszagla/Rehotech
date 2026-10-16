@@ -1,18 +1,21 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaCheckCircle, FaPhone, FaWhatsapp, FaArrowRight } from 'react-icons/fa';
+import { FaCheckCircle, FaPhone, FaWhatsapp, FaArrowRight, FaShieldAlt, FaCar, FaHandsHelping, FaTools, FaBuilding } from 'react-icons/fa';
 
 const divisions = [
   {
     name: 'Driving School & Consultancy',
-    desc: 'DVLA-accredited driver training for individuals and corporate organisations, dual-control practicals, defensive driving, and professional road safety consultancy.',
+    slogan: 'Rehotech — Your Journey, Our Commitment.',
+    desc: 'Specialised driver training for individuals and corporate organisations, DVLA licensing facilitation, practical in-car lessons, defensive driving, and professional road safety consultancy.',
     status: 'Actively Enrolling',
     path: '/driving-school',
     image: '/images/hero-lesson.jpg',
     active: true,
   },
   {
-    name: 'Motor Accident Claims Assistance',
+    name: 'Auto Klinick: Motor Accident Claims Assistance',
+    slogan: 'Rehotech — Beyond Driving, Beyond Expectations.',
+    subTagline: 'One Family, Multiple Solutions',
     desc: 'Expert guidance with accident incident documentation, insurer liaison, damage assessment, and prompt claims settlement.',
     status: 'Available',
     path: '/contact?service=accident-claims',
@@ -20,7 +23,27 @@ const divisions = [
     active: false,
   },
   {
+    name: 'Auto Klinick: Insurance Assessor & Vehicle Evaluation',
+    slogan: 'Rehotech — Beyond Driving, Beyond Expectations.',
+    subTagline: 'One Family, Multiple Solutions',
+    desc: 'Independent vehicle damage assessment, insurance loss adjustment, certified pre-purchase inspection, and market valuation reporting.',
+    status: 'Available',
+    path: '/contact?service=insurance-assessor',
+    image: '/images/parallax-fleet.jpg',
+    active: false,
+  },
+  {
+    name: 'Car Rental & Vehicle Towing',
+    slogan: 'Reliable Fleet Hire & 24/7 Towing Response',
+    desc: 'Executive sedans and SUVs for corporate lease and daily hire, vehicle repairs, restoration, plus 24/7 emergency breakdown towing.',
+    status: 'Available',
+    path: '/contact?service=car-rental-towing',
+    image: '/images/license-success.jpg',
+    active: false,
+  },
+  {
     name: 'Mining Support Services',
+    slogan: 'Operational Reliability & Safety Excellence',
     desc: 'Critical site logistics, heavy equipment deployment, personnel transit, and specialized contractor operations compliant with HSEQ standards.',
     status: 'Available',
     path: '/contact?service=mining-support',
@@ -29,45 +52,20 @@ const divisions = [
   },
   {
     name: 'Building Construction & Property Management',
-    desc: 'Residential, commercial, and institutional building construction plus comprehensive property management and facilities oversight.',
+    slogan: 'Quality Construction & Accommodation Solutions',
+    desc: 'Residential, commercial, and institutional building construction, property management, and accommodation solutions across Ghana.',
     status: 'Available',
     path: '/contact?service=building-construction',
     image: '/images/parallax-fleet.jpg',
     active: false,
   },
-  {
-    name: 'Car Rental & Vehicle Towing',
-    desc: 'Executive sedans and SUVs for corporate lease and daily hire, plus 24/7 emergency breakdown towing and roadside recovery.',
-    status: 'Available',
-    path: '/contact?service=car-rental-towing',
-    image: '/images/license-success.jpg',
-    active: false,
-  },
-  {
-    name: 'Insurance Assessor & Vehicle Evaluation',
-    desc: 'Independent vehicle damage assessment, insurance loss adjustment, certified pre-purchase inspection, and market valuation reporting.',
-    status: 'Available',
-    path: '/contact?service=insurance-assessor',
-    image: '/images/parallax-fleet.jpg',
-    active: false,
-  },
-];
-
-
-const whyUs = [
-  'Specialised driver training for individuals and corporate organisations',
-  'Professional motor accident claims assistance and insurer liaison',
-  'Dependable mining support logistics and heavy operations',
-  'Building construction and property management services',
-  'Reliable car rental fleet and 24/7 emergency vehicle towing',
-  'Certified insurance assessment and independent vehicle evaluation',
 ];
 
 export const HubHome: React.FC = () => {
   return (
     <div>
       {/* ── 1. HERO WITH ANIMATED BACKGROUND PHOTO ─────────────────────── */}
-      <section className="relative min-h-[500px] sm:min-h-[560px] overflow-hidden bg-gray-900 text-white flex items-center">
+      <section className="relative min-h-[520px] sm:min-h-[580px] overflow-hidden bg-gray-900 text-white flex items-center">
         {/* Background photo with Ken Burns motion */}
         <div
           className="absolute inset-0 bg-cover bg-center animate-kenburns"
@@ -79,13 +77,16 @@ export const HubHome: React.FC = () => {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="max-w-3xl">
             <span className="inline-block bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded mb-3 uppercase tracking-wider">
-              Rehotech Ghana Limited
+              From Your First Drive to Every Turn in Life
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-5 drop-shadow-sm">
-              Reliable Services.<br />Professional Standards.<br />Practical Solutions.
+            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-3 drop-shadow-sm">
+              One Partner. Multiple Solutions.<br />A Lifetime of Support.
             </h1>
+            <p className="text-xs sm:text-sm font-semibold text-blue-200 tracking-wide uppercase mb-4">
+              RehoTech: Since 2016, Your Trusted Partner Every Step of the Way
+            </p>
             <p className="text-blue-100 text-base sm:text-lg mb-8 leading-relaxed drop-shadow">
-              Rehotech Ghana Limited is a Ghanaian company committed to delivering reliable, professional, and customer-focused services across multiple industries. Our core services include specialised driver training, motor accident claims assistance, mining support, building construction and property management, car rental, vehicle towing, and insurance assessment.
+              Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses. From your first driving lesson to becoming a skilled and professional driver, RehoTech supports you every step of the way.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -150,7 +151,12 @@ export const HubHome: React.FC = () => {
 
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-2">{d.name}</h3>
+                    <h3 className="font-bold text-gray-900 text-base mb-1">{d.name}</h3>
+                    {d.slogan && (
+                      <p className="text-[11px] font-semibold text-blue-700 italic mb-2">
+                        {d.slogan}
+                      </p>
+                    )}
                     <p className="text-xs text-gray-500 leading-relaxed mb-4">{d.desc}</p>
                   </div>
 
@@ -186,11 +192,14 @@ export const HubHome: React.FC = () => {
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[2px]" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-300 block mb-2">
+            REHOTECH GHANA LIMITED
+          </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold mb-3">
-            Knowledge, Skills &amp; Service Excellence
+            Your Journey, Our Commitment. Your Needs, Our Priority.
           </h2>
           <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            At Rehotech Ghana Limited, we are committed to professionalism, safety, efficiency, and service excellence — delivering practical solutions that meet the diverse needs of individuals, corporate organisations, and institutional clients.
+            At RehoTech, we do more than provide services; we build lasting relationships, create opportunities, and stand by our clients when it matters most.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -209,43 +218,107 @@ export const HubHome: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 4. WHY CHOOSE REHOTECH & CTA ───────────────────────────────── */}
+      {/* ── 4. WHY CHOOSE REHOTECH & STAKEHOLDER PROFILE ────────────────── */}
       <section className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-              Why Choose Rehotech?
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded inline-block mb-2">
+              Why Choose Rehotech
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 mb-2">
+              One Partner. Multiple Solutions. A Lifetime of Support.
             </h2>
-            <p className="text-gray-500 text-sm mb-6">
-              We are committed to quality service, ethical communication, and professional execution.
+            <p className="text-xs sm:text-sm font-semibold text-gray-500 uppercase tracking-wider">
+              RehoTech: Since 2016, Your Trusted Partner Every Step of the Way
             </p>
-            <ul className="space-y-3">
-              {whyUs.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-gray-700">
-                  <FaCheckCircle className="text-blue-700 shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="bg-blue-700 text-white rounded-lg p-8 shadow-md">
-            <h3 className="text-xl font-bold mb-2">Ready to Start Driving?</h3>
-            <p className="text-blue-100 text-sm mb-6 leading-relaxed">
-              Our driving school is open in Accra and Kumasi. Register today and get your DVLA license the right way.
+          {/* Full Stakeholder Narrative */}
+          <div className="bg-white border border-gray-200 rounded-lg p-6 sm:p-10 shadow-sm mb-10 space-y-6 text-gray-700 leading-relaxed text-sm sm:text-base">
+            <p className="font-medium text-gray-900 text-base sm:text-lg border-l-4 border-blue-700 pl-4 py-1.5 bg-blue-50/50 rounded-r">
+              Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses.
             </p>
-            <Link
-              to="/driving-school/register"
-              className="inline-block bg-white text-blue-700 font-bold px-5 py-3 rounded hover:bg-blue-50 transition-colors w-full text-center text-sm shadow-sm"
-            >
-              Register Now
-            </Link>
-            <div className="mt-4 pt-4 border-t border-blue-600 flex flex-col gap-2 text-xs">
-              <a href="tel:+233243744631" className="flex items-center gap-2 text-blue-100 hover:text-white">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
+                <FaCar className="text-blue-700 text-xl shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                    Complete Driver &amp; Vehicle Support
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    From your first driving lesson to becoming a skilled and professional driver, RehoTech supports you every step of the way. Our services include driver training and recruitment, assistance with driver’s licence acquisition, vehicle acquisition, and the processing of essential vehicle documentation. We also provide assistance with motor insurance claims and related services.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
+                <FaHandsHelping className="text-blue-700 text-xl shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                    FREE Client Registration &amp; Standby Support
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    Through FREE registration with RehoTech, clients may access support when unforeseen circumstances arise, subject to the applicable terms and conditions.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
+                <FaTools className="text-blue-700 text-xl shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                    Automotive Support &amp; Mobility Continuity
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    Our automotive support services include competitively priced vehicle towing and recovery, car rental, vehicle repairs, and restoration. When a client’s vehicle is undergoing repairs following an accident, special car rental arrangements may be available to help maintain mobility while the insurance claim is being processed and the vehicle is restored.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
+                <FaBuilding className="text-blue-700 text-xl shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                    Beyond the Automotive Sector
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    Beyond the automotive sector, RehoTech provides mining support services, building construction, property management, and accommodation solutions.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="italic text-gray-800 pt-3 border-t border-gray-100 text-center font-medium">
+              "At RehoTech, we do more than provide services; we build lasting relationships, create opportunities, and stand by our clients when it matters most."
+            </p>
+
+            {/* Official Sign-off Banner */}
+            <div className="bg-blue-900 text-white rounded p-4 text-center font-bold text-xs sm:text-sm tracking-wide shadow-sm">
+              REHOTECH GHANA LIMITED — Your Journey, Our Commitment. Your Needs, Our Priority.
+            </div>
+          </div>
+
+          {/* Call to Action Grid */}
+          <div className="bg-blue-700 text-white rounded-lg p-8 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <h3 className="text-xl sm:text-2xl font-bold mb-2">Ready to Start Driving or Need Support?</h3>
+              <p className="text-blue-100 text-sm leading-relaxed">
+                Connect with our team in Accra or Kumasi. Free registration is available for drivers, car owners, and corporate fleets.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+              <Link
+                to="/driving-school/register"
+                className="bg-white text-blue-700 font-bold px-6 py-3 rounded hover:bg-blue-50 transition text-sm shadow-sm text-center w-full sm:w-auto"
+              >
+                Register Online
+              </Link>
+              <a
+                href="tel:+233243744631"
+                className="bg-blue-800 hover:bg-blue-900 text-white font-semibold px-5 py-3 rounded transition text-sm flex items-center justify-center gap-2 w-full sm:w-auto"
+              >
                 <FaPhone className="text-xs" /> 024 374 4631
-              </a>
-              <a href="https://wa.me/233243744631" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-100 hover:text-white">
-                <FaWhatsapp className="text-sm" /> Chat on WhatsApp (+233 24 374 4631)
               </a>
             </div>
           </div>

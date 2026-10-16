@@ -12,12 +12,12 @@ export const LicensingProcessSteps: React.FC = () => {
     {
       step: '02',
       title: 'Theory Classes',
-      desc: 'Join live evening Zoom lectures or physical classes on Ghana road signs, highway code, and driving safety.',
+      desc: 'Attend Theory ( Zoom / In person ) sessions covering Ghana road signs, highway code, and defensive driving.',
     },
     {
       step: '03',
       title: 'Practical Driving',
-      desc: 'Learn on dual-control automatic or manual vehicles with certified instructors at your scheduled time.',
+      desc: 'Master real-world driving on modern certified training vehicles with dedicated instructors at your scheduled time.',
     },
     {
       step: '04',

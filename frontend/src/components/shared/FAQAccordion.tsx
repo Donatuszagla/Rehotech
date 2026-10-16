@@ -4,10 +4,11 @@ import { GET_FAQS } from '../../graphql/queries';
 import { FAQ_DATA, FAQItem } from '../../graphql/mockData';
 import { FaChevronDown } from 'react-icons/fa';
 
-export const FAQAccordion: React.FC<{ limit?: number }> = ({ limit }) => {
+export const FAQAccordion: React.FC<{ limit?: number; items?: FAQItem[] }> = ({ limit, items: customItems }) => {
   const { data } = useQuery(GET_FAQS);
-  const items: FAQItem[] = (data?.faqs || FAQ_DATA).slice(0, limit || FAQ_DATA.length);
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({ 'faq-1': true });
+  const source = customItems || data?.faqs || FAQ_DATA;
+  const items: FAQItem[] = source.slice(0, limit || source.length);
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({ [items[0]?.id || 'faq-gen-1']: true });
 
   const toggle = (id: string) => {
     setOpenIds((prev) => ({

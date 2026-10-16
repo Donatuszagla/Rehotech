@@ -114,7 +114,7 @@ export const CoursesPage: React.FC = () => {
                 1
               </span>
               <h4 className="font-bold text-sm text-gray-900 mb-1">
-                Theory Classes (Zoom & In-Person)
+                Theory ( Zoom / In person )
               </h4>
               <p className="text-xs text-gray-600">
                 Covers road safety signs, highway code, and computerized DVLA mock test preparation.
@@ -141,7 +141,7 @@ export const CoursesPage: React.FC = () => {
                 In-Car Practical Training
               </h4>
               <p className="text-xs text-gray-600">
-                One-on-one sessions in air-conditioned dual-control vehicles with certified instructors.
+                One-on-one sessions in modern training fleet vehicles with certified instructors.
               </p>
             </div>
           </div>

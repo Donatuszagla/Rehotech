@@ -44,6 +44,7 @@ export const StudentPortal: React.FC = () => {
   const [askSuccess, setAskSuccess] = useState(false);
   const [certificateModalOpen, setCertificateModalOpen] = useState(false);
   const [zoomRsvp, setZoomRsvp] = useState(false);
+  const [loginFailMessage, setLoginFailMessage] = useState<string | null>(null);
 
   const { data, refetch } = useQuery(GET_STUDENT_PROFILE, {
     variables: { studentId: inputStudentId },
@@ -63,6 +64,7 @@ export const StudentPortal: React.FC = () => {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoginFailMessage(null);
     try {
       const res = await studentLogin({
         variables: {
@@ -72,6 +74,7 @@ export const StudentPortal: React.FC = () => {
       });
 
       if (res.data?.studentLogin?.success) {
+        setLoginFailMessage(null);
         setIsAuthenticated(true);
         if (res.data.studentLogin.student) {
           setCurrentStudent(res.data.studentLogin.student);
@@ -79,10 +82,11 @@ export const StudentPortal: React.FC = () => {
         }
         refetch({ studentId: inputStudentId });
       } else {
-        alert(res.data?.studentLogin?.message || 'Invalid credentials');
+        setLoginFailMessage(res.data?.studentLogin?.message || 'Invalid credentials. Please verify your Student ID and PIN.');
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      setLoginFailMessage(err?.message || 'Connection error. Please try again or contact support.');
     }
   };
 
@@ -93,7 +97,7 @@ export const StudentPortal: React.FC = () => {
   const stagesList = [
     { num: 1, title: 'Registration & Eye Test', subtitle: 'Documentation & Medical Assessment' },
     { num: 2, title: 'Theory & Highway Code', subtitle: '7 DVLA Theory Curriculum Modules' },
-    { num: 3, title: 'Practical In-Car Training', subtitle: '8 Dual-Control Practical Sessions' },
+    { num: 3, title: 'Practical In-Car Training', subtitle: '8 Practical In-Car Sessions' },
     { num: 4, title: 'Mock Road Exam', subtitle: 'Internal Evaluation & Competency Review' },
     { num: 5, title: 'DVLA License Issued', subtitle: 'Official Certification & Licensing' },
   ];
@@ -255,7 +259,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.1',
       title: 'Cockpit Drill & Vehicle Controls (DSSSM)',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Manual (Toyota Vitz)',
+      vehicle: 'Certified Training Manual (Toyota Vitz)',
       date: '14 Oct 2026',
       time: '08:30 AM - 10:00 AM',
       status: 'Completed',
@@ -266,7 +270,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.2',
       title: 'Starting Routine, Moving Off & Clutch Balance',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Manual (Toyota Vitz)',
+      vehicle: 'Certified Training Manual (Toyota Vitz)',
       date: '16 Oct 2026',
       time: '08:30 AM - 10:00 AM',
       status: 'Completed',
@@ -277,7 +281,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.3',
       title: 'Steering Method & Road Positioning',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Manual (Toyota Vitz)',
+      vehicle: 'Certified Training Manual (Toyota Vitz)',
       date: '18 Oct 2026',
       time: '09:00 AM - 10:30 AM',
       status: 'Completed',
@@ -288,7 +292,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.4',
       title: 'Junctions, Intersections & Roundabouts',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Manual (Toyota Vitz)',
+      vehicle: 'Certified Training Manual (Toyota Vitz)',
       date: '20 Oct 2026',
       time: '10:00 AM - 11:30 AM',
       status: 'Completed',
@@ -299,7 +303,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.5',
       title: 'Precision Maneuvers: 3-Point Turn & Bay Parking',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Manual (Toyota Vitz)',
+      vehicle: 'Certified Training Manual (Toyota Vitz)',
       date: 'Tomorrow, Thursday',
       time: '10:00 AM - 11:30 AM',
       status: 'Scheduled',
@@ -310,7 +314,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.6',
       title: 'Hill Starts & Gradient Handbrake Control',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Manual (Toyota Vitz)',
+      vehicle: 'Certified Training Manual (Toyota Vitz)',
       date: '24 Oct 2026',
       time: '09:00 AM - 10:30 AM',
       status: 'Upcoming',
@@ -321,7 +325,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.7',
       title: 'Dual Carriageway & Highway Merging',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Automatic (Toyota Corolla)',
+      vehicle: 'Certified Training Automatic (Toyota Corolla)',
       date: '26 Oct 2026',
       time: '08:00 AM - 10:00 AM',
       status: 'Upcoming',
@@ -332,7 +336,7 @@ export const StudentPortal: React.FC = () => {
       session: 'Session 3.8',
       title: 'Complex Urban Traffic Navigation',
       instructor: 'Mr. David Mensah',
-      vehicle: 'Dual-Control Automatic (Toyota Corolla)',
+      vehicle: 'Certified Training Automatic (Toyota Corolla)',
       date: '28 Oct 2026',
       time: '09:00 AM - 11:00 AM',
       status: 'Upcoming',
@@ -431,9 +435,9 @@ export const StudentPortal: React.FC = () => {
                 </span>
               </div>
 
-              {loginError && (
+              {(loginFailMessage || loginError) && (
                 <div className="text-xs text-red-600 bg-red-50 p-2.5 rounded border border-red-200">
-                  {loginError.message}
+                  {loginFailMessage || loginError?.message}
                 </div>
               )}
 
@@ -839,7 +843,7 @@ export const StudentPortal: React.FC = () => {
                     <h3 className="font-bold text-base text-gray-900">
                       Stage 3: Practical In-Car Training (8 Sessions)
                     </h3>
-                    <p className="text-xs text-gray-500">One-on-one on-wheel sessions in dual-control training vehicles.</p>
+                    <p className="text-xs text-gray-500">One-on-one on-wheel sessions in certified modern training vehicles.</p>
                   </div>
                   <button
                     onClick={() => setRescheduleModalOpen(true)}
@@ -967,7 +971,7 @@ export const StudentPortal: React.FC = () => {
                     <span className="text-gray-600">Friday, 31 October 2026 at 09:00 AM • DVLA Greater Accra Regional Center</span>
                   </div>
                   <button
-                    onClick={() => alert('Official DVLA Test Confirmation Code: DVLA-EXAM-2026-8819\nAssigned Vehicle: Rehotech Dual-Control Vitz\nInstructor Escort: Mr. David Mensah')}
+                    onClick={() => alert('Official DVLA Test Confirmation Code: DVLA-EXAM-2026-8819\nAssigned Vehicle: Rehotech Training Fleet Vitz\nInstructor Escort: Mr. David Mensah')}
                     className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded text-xs transition"
                   >
                     View Appointment Slip
@@ -1398,7 +1402,7 @@ export const StudentPortal: React.FC = () => {
             </div>
 
             <p className="text-xs text-gray-700 max-w-lg mx-auto leading-relaxed">
-              Has completed the prescribed coursework in Ghana Highway Code regulations, certified medical visual examination, and practical hands-on dual-control vehicle operations in full compliance with the <strong>Driver and Vehicle Licensing Authority (DVLA)</strong> standards for <strong>CLASS B</strong> driver qualification.
+              Has completed the prescribed coursework in Ghana Highway Code regulations, certified medical visual examination, and practical hands-on certified vehicle operations in full compliance with the <strong>Driver and Vehicle Licensing Authority (DVLA)</strong> standards for <strong>CLASS B</strong> driver qualification.
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-200 text-xs text-gray-600 text-left">

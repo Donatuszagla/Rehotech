@@ -44,40 +44,24 @@ export async function seedDatabase(): Promise<void> {
     }
 
     // ── Courses ───────────────────────────────────────────────────────
-    const courseCount = await Course.countDocuments();
-    if (courseCount === 0) {
-      await Course.insertMany(COURSES);
-      console.log(`  ✅ Seeded ${COURSES.length} courses`);
-    } else {
-      console.log(`  ⏭️  Courses already seeded (${courseCount} docs)`);
-    }
+    await Course.deleteMany({});
+    await Course.insertMany(COURSES);
+    console.log(`  ✅ Synced ${COURSES.length} courses to MongoDB Atlas`);
 
     // ── Packages ──────────────────────────────────────────────────────
-    const pkgCount = await Package.countDocuments();
-    if (pkgCount === 0) {
-      await Package.insertMany(PACKAGES);
-      console.log(`  ✅ Seeded ${PACKAGES.length} packages`);
-    } else {
-      console.log(`  ⏭️  Packages already seeded (${pkgCount} docs)`);
-    }
+    await Package.deleteMany({});
+    await Package.insertMany(PACKAGES);
+    console.log(`  ✅ Synced ${PACKAGES.length} packages to MongoDB Atlas`);
 
     // ── Testimonials ──────────────────────────────────────────────────
-    const testCount = await Testimonial.countDocuments();
-    if (testCount === 0) {
-      await Testimonial.insertMany(TESTIMONIALS);
-      console.log(`  ✅ Seeded ${TESTIMONIALS.length} testimonials`);
-    } else {
-      console.log(`  ⏭️  Testimonials already seeded (${testCount} docs)`);
-    }
+    await Testimonial.deleteMany({});
+    await Testimonial.insertMany(TESTIMONIALS);
+    console.log(`  ✅ Synced ${TESTIMONIALS.length} testimonials`);
 
     // ── FAQs ──────────────────────────────────────────────────────────
-    const faqCount = await FAQ.countDocuments();
-    if (faqCount === 0) {
-      await FAQ.insertMany(FAQS);
-      console.log(`  ✅ Seeded ${FAQS.length} FAQs`);
-    } else {
-      console.log(`  ⏭️  FAQs already seeded (${faqCount} docs)`);
-    }
+    await FAQ.deleteMany({});
+    await FAQ.insertMany(FAQS);
+    console.log(`  ✅ Synced ${FAQS.length} FAQs to MongoDB Atlas`);
 
     // ── Demo Student ──────────────────────────────────────────────────
     const demoExists = await Student.findOne({ studentId: INITIAL_STUDENT.studentId });

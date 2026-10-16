@@ -3,7 +3,15 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@apollo/client';
 import { SUBMIT_ENROLLMENT, CONFIRM_PAYMENT } from '../../graphql/mutations';
 import { GET_COURSES, GET_PACKAGES } from '../../graphql/queries';
-import { COURSES_DATA, PACKAGES_DATA, Course, PackageTier } from '../../graphql/mockData';
+import {
+  COURSES_DATA,
+  PACKAGES_DATA,
+  Course,
+  PackageTier,
+  CAMPUSES,
+  PRACTICAL_TIME_SLOTS,
+  DIGITAL_PAYMENT_METHODS,
+} from '../../graphql/mockData';
 import { usePaystackPayment } from 'react-paystack';
 import {
   FaCheckCircle,
@@ -33,8 +41,8 @@ export const RegisterPage: React.FC = () => {
   const coursesList = coursesData?.courses || COURSES_DATA;
   const packagesList = packagesData?.packages || PACKAGES_DATA;
 
-  const preSelectedCourse = searchParams.get('course') || (coursesList[0]?.id || 'course-new-full');
-  const preSelectedPkg = searchParams.get('package') || (packagesList[1]?.id || 'pkg-standard');
+  const preSelectedCourse = searchParams.get('course') || (coursesList[0]?.id || 'course-beginner-license');
+  const preSelectedPkg = searchParams.get('package') || (packagesList[0]?.id || 'pkg-beginner-license');
 
   // ── Form State ─────────────────────────────────────────────────────────
   const [formData, setFormData] = useState({
@@ -45,7 +53,7 @@ export const RegisterPage: React.FC = () => {
     whatsappNumber: '',
     dateOfBirth: '',
     gender: 'Male',
-    location: 'Accra (East Legon / UPSA)',
+    location: CAMPUSES[0] || 'Accra Campus',
 
     // 2. ID Information (Ghana Card / Passport)
     idType: 'Ghana Card',
@@ -61,10 +69,10 @@ export const RegisterPage: React.FC = () => {
     courseId: preSelectedCourse,
     packageId: preSelectedPkg,
     transmission: 'Automatic Transmission',
-    preferredTime: 'Weekend Cohort (Saturdays & Sundays)',
+    preferredTime: PRACTICAL_TIME_SLOTS[0] || 'Morning (7:00 AM – 10:00 AM)',
 
     // 5. Payment
-    paymentMethod: 'MTN Mobile Money',
+    paymentMethod: DIGITAL_PAYMENT_METHODS[0] || 'Mobile Money (MTN MoMo, Telecel Cash, AT Money)',
     momoNumber: '',
   });
 
@@ -89,13 +97,15 @@ export const RegisterPage: React.FC = () => {
   // ── Payment Step State ('form' | 'payment' | 'success') ────────────────
   const [paymentStep, setPaymentStep] = useState<'form' | 'payment' | 'success'>('form');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [paymentChannel, setPaymentChannel] = useState<'momo' | 'card'>('momo');
+  const [paymentChannel, setPaymentChannel] = useState<'momo' | 'card' | 'hubtel' | 'bank'>('momo');
   const [paymentConfirmation, setPaymentConfirmation] = useState<{
     paystackRef: string;
     tempPin: string;
     smsStatus: string;
     emailStatus: string;
   } | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const errorBannerRef = useRef<HTMLDivElement>(null);
 
   const selectedCourse = COURSES_DATA.find((c) => c.id === formData.courseId) || COURSES_DATA[0];
   const selectedPackage = PACKAGES_DATA.find((p) => p.id === formData.packageId) || PACKAGES_DATA[1];
@@ -292,9 +302,9 @@ export const RegisterPage: React.FC = () => {
       }
 
       case 'momoNumber': {
-        if (currentForm.paymentMethod === 'Cash / Pay at Office') return '';
+        if (currentForm.paymentMethod === 'Direct Bank Transfer / GHQR' || currentForm.paymentMethod?.includes('Paystack')) return '';
         const cleaned = value.replace(/[\s-]/g, '');
-        if (!cleaned) return 'Mobile Money number is required to receive payment prompt.';
+        if (!cleaned) return 'Mobile Money number is required to receive instant payment prompt.';
         if (!ghanaPhoneRegex.test(cleaned)) {
           return 'Enter a valid 10-digit Ghana Mobile Money number (e.g. 024 123 4567).';
         }
@@ -320,6 +330,31 @@ export const RegisterPage: React.FC = () => {
   ) => {
     const { name, value } = e.target;
     const updated = { ...formData, [name]: value };
+
+    // Synchronize Course and Package automatically
+    const COURSE_TO_PACKAGE: Record<string, string> = {
+      'course-beginner-license': 'pkg-beginner-license',
+      'course-beginner-no-license': 'pkg-beginner-no-license',
+      'course-polish-license': 'pkg-polish-license',
+      'course-polish-no-license': 'pkg-polish-no-license',
+      'course-executive': 'pkg-executive',
+      'course-license-only': 'pkg-license-only',
+    };
+    const PACKAGE_TO_COURSE: Record<string, string> = {
+      'pkg-beginner-license': 'course-beginner-license',
+      'pkg-beginner-no-license': 'course-beginner-no-license',
+      'pkg-polish-license': 'course-polish-license',
+      'pkg-polish-no-license': 'course-polish-no-license',
+      'pkg-executive': 'course-executive',
+      'pkg-license-only': 'course-license-only',
+    };
+
+    if (name === 'courseId' && COURSE_TO_PACKAGE[value]) {
+      updated.packageId = COURSE_TO_PACKAGE[value];
+    } else if (name === 'packageId' && PACKAGE_TO_COURSE[value]) {
+      updated.courseId = PACKAGE_TO_COURSE[value];
+    }
+
     setFormData(updated);
 
     // If user changes idType, re-validate idNumber against the new type
@@ -377,6 +412,7 @@ export const RegisterPage: React.FC = () => {
   // ── Form Submit Handler with Full Validation ───────────────────────────
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
 
     // Mark all fields as touched
     const allTouched: Record<string, boolean> = {
@@ -420,6 +456,7 @@ export const RegisterPage: React.FC = () => {
     const hasError = Object.values(newErrors).some((err) => !!err);
 
     if (hasError) {
+      setSubmitError('Please complete all required fields and correct the highlighted entries before proceeding.');
       // Find the first field with an error and scroll to it
       const firstErrorField = Object.keys(newErrors).find((k) => !!newErrors[k]);
       if (firstErrorField) {
@@ -471,10 +508,25 @@ export const RegisterPage: React.FC = () => {
         });
         setPaymentStep('payment');
         window.scrollTo({ top: 80, behavior: 'smooth' });
+      } else {
+        const failureMessage =
+          res.data?.submitEnrollment?.message ||
+          'Enrolment could not be processed. Please check your information or call our desk at 024 374 4631.';
+        setSubmitError(failureMessage);
+        errorBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     } catch (err: any) {
-      console.error(err);
-      alert('An error occurred during submission. Please try again or call 024 374 4631.');
+      console.error('Enrolment submission error:', err);
+      let message = 'An error occurred during submission. Please try again or call our admissions hotline at 024 374 4631.';
+      if (err?.graphQLErrors && err.graphQLErrors.length > 0) {
+        message = err.graphQLErrors[0].message;
+      } else if (err?.networkError?.message) {
+        message = `Server connection error: ${err.networkError.message}. Please verify the backend service.`;
+      } else if (err?.message) {
+        message = err.message;
+      }
+      setSubmitError(message);
+      errorBannerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
@@ -594,7 +646,7 @@ export const RegisterPage: React.FC = () => {
                   onClick={() => setPaymentChannel('momo')}
                   className={`p-3.5 rounded border text-left transition cursor-pointer ${
                     paymentChannel === 'momo'
-                      ? 'border-blue-700 bg-blue-50/40 text-blue-900'
+                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
                       : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
                   }`}
                 >
@@ -607,12 +659,38 @@ export const RegisterPage: React.FC = () => {
                   onClick={() => setPaymentChannel('card')}
                   className={`p-3.5 rounded border text-left transition cursor-pointer ${
                     paymentChannel === 'card'
-                      ? 'border-blue-700 bg-blue-50/40 text-blue-900'
+                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
                       : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
                   }`}
                 >
-                  <h4 className="font-semibold text-xs text-gray-900">Debit / Credit Card</h4>
+                  <h4 className="font-semibold text-xs text-gray-900">Debit / Credit Card (Paystack)</h4>
                   <p className="text-[11px] text-gray-500 mt-0.5">Visa, Mastercard, GH-Link</p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPaymentChannel('hubtel')}
+                  className={`p-3.5 rounded border text-left transition cursor-pointer ${
+                    paymentChannel === 'hubtel'
+                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
+                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
+                  }`}
+                >
+                  <h4 className="font-semibold text-xs text-gray-900">Hubtel Digital Gateway</h4>
+                  <p className="text-[11px] text-gray-500 mt-0.5">Instant Mobile Money & Card Checkout</p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPaymentChannel('bank')}
+                  className={`p-3.5 rounded border text-left transition cursor-pointer ${
+                    paymentChannel === 'bank'
+                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
+                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
+                  }`}
+                >
+                  <h4 className="font-semibold text-xs text-gray-900">Bank Direct / GHQR</h4>
+                  <p className="text-[11px] text-gray-500 mt-0.5">Instant Interbank Transfer & QR Pay</p>
                 </button>
               </div>
             </div>
@@ -732,6 +810,40 @@ export const RegisterPage: React.FC = () => {
             noValidate
             className="bg-white border border-gray-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-8"
           >
+            {/* Inline Error Banner */}
+            {submitError && (
+              <div
+                ref={errorBannerRef}
+                className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-900 shadow-sm"
+                role="alert"
+              >
+                <div className="flex items-start gap-3">
+                  <FaExclamationCircle className="text-red-600 text-lg mt-0.5 shrink-0" />
+                  <div className="flex-1 text-sm">
+                    <h3 className="font-bold text-red-800 mb-1">Application Submission Notice</h3>
+                    <p className="text-red-700 leading-relaxed text-xs sm:text-sm">{submitError}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-semibold">
+                      <button
+                        type="button"
+                        onClick={() => setSubmitError(null)}
+                        className="text-red-700 hover:text-red-900 underline"
+                      >
+                        Dismiss Notice
+                      </button>
+                      <span className="text-red-300">|</span>
+                      <a
+                        href="tel:0243744631"
+                        className="text-red-700 hover:text-red-900 flex items-center gap-1.5"
+                      >
+                        <FaPhoneAlt className="text-[10px]" />
+                        Admissions Desk: 024 374 4631
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* 1. Personal Details */}
             <div>
               <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-4">
@@ -878,8 +990,11 @@ export const RegisterPage: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                   >
-                    <option value="Accra (East Legon / UPSA)">Accra (East Legon / UPSA)</option>
-                    <option value="Kumasi (Ahodwo / Danyame HQ)">Kumasi (Ahodwo / Danyame HQ)</option>
+                    {CAMPUSES.map((camp) => (
+                      <option key={camp} value={camp}>
+                        {camp}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -1156,15 +1271,11 @@ export const RegisterPage: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                   >
-                    <option value="Weekend Cohort (Saturdays & Sundays)">
-                      Weekend Cohort (Saturdays & Sundays)
-                    </option>
-                    <option value="Weekday Morning (7:00 AM – 11:00 AM)">
-                      Weekday Morning (7:00 AM – 11:00 AM)
-                    </option>
-                    <option value="Weekday Afternoon (2:00 PM – 5:00 PM)">
-                      Weekday Afternoon (2:00 PM – 5:00 PM)
-                    </option>
+                    {PRACTICAL_TIME_SLOTS.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -1173,12 +1284,12 @@ export const RegisterPage: React.FC = () => {
             {/* 6. Payment Method */}
             <div>
               <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-4">
-                6. Payment Method
+                6. Payment Method (Solely Digital Payment)
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Preferred Payment Option
+                    Preferred Digital Payment Option
                   </label>
                   <select
                     name="paymentMethod"
@@ -1186,14 +1297,15 @@ export const RegisterPage: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                   >
-                    <option value="MTN Mobile Money">MTN Mobile Money</option>
-                    <option value="Telecel Cash">Telecel Cash</option>
-                    <option value="AT Money">AT Money</option>
-                    <option value="Cash / Pay at Office">Cash / Pay at Office</option>
+                    {DIGITAL_PAYMENT_METHODS.map((method) => (
+                      <option key={method} value={method}>
+                        {method}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
-                {formData.paymentMethod !== 'Cash / Pay at Office' && (
+                {!formData.paymentMethod.includes('Bank') && !formData.paymentMethod.includes('Paystack') && (
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
                       Mobile Money Number *
@@ -1219,26 +1331,40 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             {/* Price Summary & Submit */}
-            <div className="bg-gray-50 border border-gray-200 rounded p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider block">
-                  Package Tuition:
-                </span>
-                <div className="text-2xl font-bold text-gray-900">
-                  GH₵ {selectedPackage.price.toLocaleString()}
+            <div className="bg-gray-50 border border-gray-200 rounded p-5 space-y-4">
+              {submitError && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded text-xs text-red-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <FaExclamationCircle className="text-red-600 shrink-0" />
+                    {submitError}
+                  </span>
+                  <a href="tel:0243744631" className="font-bold text-red-700 hover:underline shrink-0 flex items-center gap-1">
+                    <FaPhoneAlt className="text-[10px]" /> Call 024 374 4631
+                  </a>
                 </div>
-                <span className="text-xs text-gray-600">
-                  {selectedCourse.title} • {formData.transmission}
-                </span>
-              </div>
+              )}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold px-8 py-2.5 rounded text-sm transition disabled:opacity-50"
-              >
-                {loading ? 'Submitting Application...' : 'Proceed to Payment'}
-              </button>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider block">
+                    Package Tuition:
+                  </span>
+                  <div className="text-2xl font-bold text-gray-900">
+                    GH₵ {selectedPackage.price.toLocaleString()}
+                  </div>
+                  <span className="text-xs text-gray-600">
+                    {selectedCourse.title} • {formData.transmission}
+                  </span>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold px-8 py-2.5 rounded text-sm transition disabled:opacity-50"
+                >
+                  {loading ? 'Submitting Application...' : 'Proceed to Payment'}
+                </button>
+              </div>
             </div>
           </form>
         )}

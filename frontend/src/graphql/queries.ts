@@ -61,6 +61,7 @@ export const GET_COURSES = gql`
       duration
       theoryHours
       practicalHours
+      price
       isPopular
       summary
       description

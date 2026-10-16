@@ -13,8 +13,11 @@ export const Footer: React.FC = () => {
             <img src="/logo.jpeg" alt="Rehotech Logo" className="h-8 w-auto brightness-0 invert" />
             <span className="font-bold text-white text-sm">Rehotech Ghana Ltd</span>
           </div>
-          <p className="text-sm text-gray-400 leading-relaxed mb-4">
-            A Ghanaian company delivering specialised driver training, accident claims assistance, mining support, building construction, car rental, vehicle towing, and insurance assessment.
+          <p className="text-xs text-blue-400 font-semibold mb-1">
+            From Your First Drive to Every Turn in Life
+          </p>
+          <p className="text-xs text-gray-400 leading-relaxed mb-4">
+            Established in 2016. One Partner. Multiple Solutions. A Lifetime of Support — delivering specialised driver training, automotive care, accident claims assistance, mining support, and building construction.
           </p>
           <div className="space-y-2 text-sm">
             <a href="tel:+233243744631" className="flex items-center gap-2 hover:text-white transition-colors">

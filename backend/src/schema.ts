@@ -35,6 +35,7 @@ export const typeDefs = `#graphql
     duration: String!
     theoryHours: String!
     practicalHours: String!
+    price: Float
     isPopular: Boolean
     summary: String!
     description: String!

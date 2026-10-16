@@ -11,15 +11,15 @@ export const TrustCardsStrip: React.FC = () => {
     },
     {
       icon: Car,
-      title: 'Dual-Control Training Vehicles',
+      title: 'Modern Training Fleet',
       description:
-        'Modern, air-conditioned cars with dual safety pedals. Choose between Manual or Automatic transmission.',
+        'Modern, certified training vehicles with instructor safety controls. Choose between Manual or Automatic transmission.',
     },
     {
       icon: Clock,
       title: 'Flexible Learning Hours',
       description:
-        'Live interactive Zoom theory classes in the evening, with weekday or weekend in-car practical sessions.',
+        'Theory ( Zoom / In person ) classes with flexible weekday or weekend in-car practical sessions.',
     },
   ];
 

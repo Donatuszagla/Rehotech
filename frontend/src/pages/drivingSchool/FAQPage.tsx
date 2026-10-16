@@ -10,7 +10,8 @@ export const FAQPage: React.FC = () => {
   const faqs: FAQItem[] = data?.faqs || FAQ_DATA;
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = ['All', 'Licensing', 'Lessons', 'Enrolment', 'Payment'];
+  const categories = ['All', ...Array.from(new Set(faqs.map((f) => f.category)))];
+  const filteredFaqs = selectedCategory === 'All' ? faqs : faqs.filter((f) => f.category === selectedCategory);
 
   return (
     <div className="py-12 bg-gray-50 min-h-screen">
@@ -23,7 +24,7 @@ export const FAQPage: React.FC = () => {
             Frequently Asked Questions
           </h1>
           <p className="text-gray-600 text-sm">
-            Find quick answers to common questions about driver licensing in Ghana, classes, exams, and payments.
+            Find complete answers to all your questions regarding digital portal access, lesson booking, licensing requirements, and tuition payments.
           </p>
         </div>
 
@@ -33,9 +34,9 @@ export const FAQPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-1.5 rounded text-xs font-semibold transition ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                 selectedCategory === cat
-                  ? 'bg-blue-700 text-white'
+                  ? 'bg-blue-700 text-white shadow-sm'
                   : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
               }`}
             >
@@ -46,16 +47,16 @@ export const FAQPage: React.FC = () => {
 
         {/* FAQs */}
         <div className="mb-14">
-          <FAQAccordion />
+          <FAQAccordion items={filteredFaqs} />
         </div>
 
         {/* Contact Strip */}
-        <div className="bg-white border border-gray-200 rounded-lg p-8 text-center max-w-xl mx-auto">
+        <div className="bg-white border border-gray-200 rounded-lg p-8 text-center max-w-xl mx-auto shadow-sm">
           <h3 className="text-lg font-bold text-gray-900 mb-2">
             Still Have Questions?
           </h3>
           <p className="text-xs text-gray-600 mb-6">
-            Speak directly with our friendly admissions desk in Accra or Kumasi.
+            Speak directly with our friendly admissions desk in Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
