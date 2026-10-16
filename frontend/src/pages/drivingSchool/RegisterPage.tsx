@@ -11,6 +11,7 @@ import {
   CAMPUSES,
   PRACTICAL_TIME_SLOTS,
   DIGITAL_PAYMENT_METHODS,
+  TRANSMISSION_TYPES,
 } from '../../graphql/mockData';
 import { usePaystackPayment } from 'react-paystack';
 import {
@@ -55,7 +56,7 @@ export const RegisterPage: React.FC = () => {
     gender: 'Male',
     location: CAMPUSES[0] || 'Accra Campus',
 
-    // 2. ID Information (Ghana Card / Passport)
+    // 2. ID Information (Strictly Ghana Card)
     idType: 'Ghana Card',
     idNumber: '',
     idExpiry: '',
@@ -68,8 +69,8 @@ export const RegisterPage: React.FC = () => {
     // 4. Course & Schedule
     courseId: preSelectedCourse,
     packageId: preSelectedPkg,
-    transmission: 'Automatic Transmission',
-    preferredTime: PRACTICAL_TIME_SLOTS[0] || 'Morning (7:00 AM – 10:00 AM)',
+    transmission: TRANSMISSION_TYPES[0] || 'Both (Manual & Automatic)',
+    preferredTime: PRACTICAL_TIME_SLOTS[0] || 'Morning Slot (08:30 AM – 11:30 AM)',
 
     // 5. Payment
     paymentMethod: DIGITAL_PAYMENT_METHODS[0] || 'Mobile Money (MTN MoMo, Telecel Cash, AT Money)',
@@ -185,7 +186,6 @@ export const RegisterPage: React.FC = () => {
   const ghanaPhoneRegex = /^(?:\+233|0)[235][0-9]{8}$/;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const ghanaCardRegex = /^GHA-\d{9}-\d$/i;
-  const passportRegex = /^[A-Za-z][0-9]{7,8}$/;
 
   // ── Single Field Custom Validator ──────────────────────────────────────
   const validateField = (name: string, value: string, currentForm = formData): string => {
@@ -249,15 +249,9 @@ export const RegisterPage: React.FC = () => {
 
       case 'idNumber': {
         const trimmed = value.trim().toUpperCase();
-        if (!trimmed) return 'ID number is required for DVLA biometric clearance.';
-        if (currentForm.idType === 'Ghana Card') {
-          if (!ghanaCardRegex.test(trimmed)) {
-            return 'Ghana Card format must be GHA-XXXXXXXXX-X (e.g. GHA-712345678-9).';
-          }
-        } else if (currentForm.idType === 'Passport') {
-          if (!passportRegex.test(trimmed)) {
-            return 'Passport number must start with a letter followed by 7-8 digits (e.g. G1234567).';
-          }
+        if (!trimmed) return 'Ghana Card PIN is required for official DVLA biometric clearance.';
+        if (!ghanaCardRegex.test(trimmed)) {
+          return 'Ghana Card PIN must match format GHA-XXXXXXXXX-X (e.g. GHA-712345678-9).';
         }
         return '';
       }
@@ -1010,7 +1004,7 @@ export const RegisterPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {/* ID Type */}
+                {/* ID Type (Strictly Ghana Card) */}
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
                     ID Type *
@@ -1018,18 +1012,21 @@ export const RegisterPage: React.FC = () => {
                   <select
                     name="idType"
                     value={formData.idType}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                    disabled
+                    aria-readonly="true"
+                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm bg-gray-100 text-gray-800 font-medium cursor-not-allowed"
                   >
-                    <option value="Ghana Card">Ghana Card (National ID)</option>
-                    <option value="Passport">Valid Ghanaian Passport</option>
+                    <option value="Ghana Card">Ghana Card (National ID Only)</option>
                   </select>
+                  <p className="text-[11px] text-gray-500 mt-1">
+                    Strictly required by DVLA for biometric clearance
+                  </p>
                 </div>
 
                 {/* ID Number */}
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    {formData.idType === 'Ghana Card' ? 'Ghana Card Pin *' : 'Passport Number *'}
+                    Ghana Card PIN *
                   </label>
                   <input
                     type="text"
@@ -1037,7 +1034,7 @@ export const RegisterPage: React.FC = () => {
                     value={formData.idNumber}
                     onChange={handleInputChange}
                     onBlur={handleBlur}
-                    placeholder={formData.idType === 'Ghana Card' ? 'GHA-712345678-9' : 'e.g. G1234567'}
+                    placeholder="GHA-712345678-9"
                     className={`${getInputClass('idNumber')} font-mono uppercase`}
                   />
                   {touched.idNumber && errors.idNumber && (
@@ -1248,16 +1245,19 @@ export const RegisterPage: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Transmission Type
+                    Transmission Type *
                   </label>
                   <select
                     name="transmission"
                     value={formData.transmission}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
                   >
-                    <option value="Automatic Transmission">Automatic Transmission</option>
-                    <option value="Manual Transmission">Manual Transmission</option>
+                    {TRANSMISSION_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type === 'Both (Manual & Automatic)' ? `${type} — Default` : type}
+                      </option>
+                    ))}
                   </select>
                 </div>
 

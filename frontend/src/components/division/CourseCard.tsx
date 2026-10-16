@@ -16,7 +16,7 @@ export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
   const image = courseImages[course.id] || '/images/hero-lesson.jpg';
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col justify-between hover:border-blue-700 hover:shadow-md transition group">
+    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden flex flex-col justify-between pro-card-hover hover:border-blue-700/80 group">
       {/* Photo Header */}
       <div className="h-44 overflow-hidden relative">
         <img

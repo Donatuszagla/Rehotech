@@ -84,6 +84,12 @@ export const DIGITAL_PAYMENT_METHODS = [
   'Direct Bank Transfer / GHQR',
 ];
 
+export const TRANSMISSION_TYPES = [
+  'Both (Manual & Automatic)',
+  'Automatic Transmission',
+  'Manual Transmission',
+];
+
 export interface NextLesson {
   title: string;
   date: string;
@@ -540,7 +546,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-reg-1',
     category: 'Registration & Account Management',
     question: 'How do I register as a student?',
-    answer: 'Registration is done online in four simple steps: (1) Fill in your personal information on our portal, (2) Choose your training course and preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), (3) Upload a passport photo and valid Ghana Card or Passport, and (4) Complete tuition payment via our digital checkout.'
+    answer: 'Registration is done online in four simple steps: (1) Fill in your personal information on our portal, (2) Choose your training course and preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), (3) Upload a passport photo and valid Ghana Card, and (4) Complete tuition payment via our digital checkout.'
   },
   {
     id: 'faq-reg-2',
@@ -558,7 +564,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-reg-4',
     category: 'Registration & Account Management',
     question: 'What are the requirements for enrolling in a driving course?',
-    answer: 'Applicants must: (1) Be at least 18 years old for driver licensing (16+ with guardian consent for practical training), (2) Possess a valid Ghana Card or National Passport, (3) Undergo a certified medical eye screening, and (4) Provide one clear passport-sized photo.'
+    answer: 'Applicants must: (1) Be at least 18 years old for driver licensing (16+ with guardian consent for practical training), (2) Possess a valid Ghana Card (solely required for official DVLA biometric clearance), (3) Undergo a certified medical eye screening, and (4) Provide one clear passport-sized photo.'
   },
   {
     id: 'faq-reg-5',
@@ -572,7 +578,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-sched-1',
     category: 'Lesson Booking & Scheduling',
     question: 'How do I book driving lessons?',
-    answer: 'Lessons are booked through the digital platform or with your dedicated training coordinator by selecting: (1) Your available dates and practical time slot (Morning, Midday, Afternoon, Evening, or Weekend Cohort), (2) Preferred campus location, and (3) Transmission type (Manual or Automatic).'
+    answer: 'Lessons are booked through the digital platform or with your dedicated training coordinator by selecting: (1) Your available dates and practical time slot (Morning, Midday, Afternoon, Evening, or Weekend Cohort), (2) Preferred campus location, and (3) Transmission type (Both Manual & Automatic default, or single mode preference).'
   },
   {
     id: 'faq-sched-2',

@@ -3,10 +3,12 @@ import { useQuery } from '@apollo/client';
 import { GET_FAQS } from '../../graphql/queries';
 import { FAQ_DATA, FAQItem } from '../../graphql/mockData';
 import { FAQAccordion } from '../../components/shared/FAQAccordion';
+import { FAQItemSkeleton } from '../../components/shared/SkeletonLoaders';
+import { ScrollReveal } from '../../components/shared/ScrollReveal';
 import { FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
 
 export const FAQPage: React.FC = () => {
-  const { data } = useQuery(GET_FAQS);
+  const { data, loading } = useQuery(GET_FAQS);
   const faqs: FAQItem[] = data?.faqs || FAQ_DATA;
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
@@ -45,9 +47,19 @@ export const FAQPage: React.FC = () => {
           ))}
         </div>
 
-        {/* FAQs */}
+        {/* FAQs / Skeleton wireframes */}
         <div className="mb-14">
-          <FAQAccordion items={filteredFaqs} />
+          {loading ? (
+            <div className="space-y-3">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <FAQItemSkeleton key={i} />
+              ))}
+            </div>
+          ) : (
+            <ScrollReveal direction="up">
+              <FAQAccordion items={filteredFaqs} />
+            </ScrollReveal>
+          )}
         </div>
 
         {/* Contact Strip */}

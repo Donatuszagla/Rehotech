@@ -46,9 +46,9 @@ export const Header: React.FC = () => {
             <Link
               key={l.path}
               to={l.path}
-              className={`text-sm font-medium transition-colors ${
+              className={`text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                 isActive(l.path)
-                  ? 'text-blue-700 border-b-2 border-blue-700 pb-0.5'
+                  ? 'text-blue-700 border-b-2 border-blue-700 pb-0.5 font-bold'
                   : 'text-gray-600 hover:text-blue-700'
               }`}
             >
@@ -57,13 +57,13 @@ export const Header: React.FC = () => {
           ))}
           <a
             href="tel:+233243744631"
-            className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-blue-700"
+            className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-blue-700 transition-all duration-200 hover:-translate-y-0.5"
           >
             <FaPhone className="text-xs" /> 024 374 4631
           </a>
           <Link
             to="/driving-school/register"
-            className="bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded transition-colors"
+            className="bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
           >
             Enroll Now
           </Link>

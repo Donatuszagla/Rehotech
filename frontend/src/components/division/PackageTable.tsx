@@ -11,7 +11,7 @@ export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }
         return (
           <div
             key={pkg.id}
-            className={`rounded-lg border p-6 flex flex-col justify-between transition ${
+            className={`rounded-lg border p-6 flex flex-col justify-between transition-all duration-300 pro-card-hover group ${
               isFeatured
                 ? 'border-blue-700 ring-2 ring-blue-700/20 bg-white shadow-sm'
                 : 'border-gray-200 bg-white hover:border-gray-300'

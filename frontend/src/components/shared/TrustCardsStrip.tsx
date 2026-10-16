@@ -31,12 +31,12 @@ export const TrustCardsStrip: React.FC = () => {
           return (
             <div
               key={idx}
-              className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:border-blue-700 transition"
+              className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm pro-card-hover hover:border-blue-400/80 cursor-default group"
             >
-              <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-105 transition-all duration-300 shadow-sm">
                 <Icon className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{card.title}</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors duration-200">{card.title}</h3>
               <p className="text-sm text-gray-600 leading-relaxed">{card.description}</p>
             </div>
           );

@@ -4,9 +4,11 @@ import { useQuery } from '@apollo/client';
 import { GET_PACKAGES } from '../../graphql/queries';
 import { PACKAGES_DATA } from '../../graphql/mockData';
 import { PackageTable } from '../../components/division/PackageTable';
+import { PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
+import { ScrollReveal } from '../../components/shared/ScrollReveal';
 
 export const PackagesPage: React.FC = () => {
-  const { data } = useQuery(GET_PACKAGES);
+  const { data, loading } = useQuery(GET_PACKAGES);
   const packages = data?.packages || PACKAGES_DATA;
 
   return (
@@ -35,7 +37,17 @@ export const PackagesPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12">
         {/* Pricing Cards */}
         <div className="mb-14">
-          <PackageTable packages={packages} />
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <PackageCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : (
+            <ScrollReveal direction="up">
+              <PackageTable packages={packages} />
+            </ScrollReveal>
+          )}
         </div>
 
         {/* ── Parallax Break (Step Ahead Style) ─────────────────────────── */}

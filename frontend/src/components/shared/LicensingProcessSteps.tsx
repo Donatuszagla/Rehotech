@@ -50,13 +50,13 @@ export const LicensingProcessSteps: React.FC = () => {
           {steps.map((item, idx) => (
             <div
               key={idx}
-              className="bg-white border border-gray-200 rounded-lg p-5 relative flex flex-col justify-between"
+              className="bg-white border border-gray-200 rounded-lg p-5 relative flex flex-col justify-between pro-card-hover hover:border-blue-400 group cursor-default"
             >
               <div>
-                <span className="text-2xl font-extrabold text-blue-700 mb-2 block font-mono">
+                <span className="text-2xl font-extrabold text-blue-700 mb-2 block font-mono group-hover:translate-x-1 transition-transform duration-200">
                   {item.step}
                 </span>
-                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
+                <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors duration-200">{item.title}</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
               </div>
             </div>

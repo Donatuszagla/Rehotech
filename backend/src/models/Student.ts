@@ -76,7 +76,7 @@ const StudentSchema = new Schema<IStudent>(
     gender: { type: String },
     location: { type: String },
     // Identity Document
-    idType: { type: String },
+    idType: { type: String, default: 'Ghana Card' },
     idNumber: { type: String },
     idExpiry: { type: String },
     // Emergency Contact
@@ -102,7 +102,7 @@ const StudentSchema = new Schema<IStudent>(
     // Registration details
     courseId: { type: String },
     packageId: { type: String },
-    transmission: { type: String },
+    transmission: { type: String, default: 'Both (Manual & Automatic)' },
     preferredTime: { type: String },
     paymentMethod: { type: String },
     momoNumber: { type: String },

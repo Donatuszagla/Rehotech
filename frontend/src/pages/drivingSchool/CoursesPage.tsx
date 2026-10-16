@@ -4,13 +4,15 @@ import { useQuery } from '@apollo/client';
 import { GET_COURSES } from '../../graphql/queries';
 import { COURSES_DATA, Course } from '../../graphql/mockData';
 import { CourseCard } from '../../components/division/CourseCard';
+import { CourseCardSkeleton } from '../../components/shared/SkeletonLoaders';
+import { ScrollReveal } from '../../components/shared/ScrollReveal';
 
 export const CoursesPage: React.FC = () => {
-  const { data } = useQuery(GET_COURSES);
+  const { data, loading } = useQuery(GET_COURSES);
   const courses: Course[] = data?.courses || COURSES_DATA;
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = ['All', 'Beginner', 'Advanced', 'Specialized', 'Commercial'];
+  const categories = ['All', 'Beginner', 'Advanced', 'Specialized', 'Executive', 'Commercial'];
 
   const filteredCourses =
     selectedCategory === 'All'
@@ -58,12 +60,22 @@ export const CoursesPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Courses Grid with Photos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {filteredCourses.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
+        {/* Courses Grid with Photos / Skeletons */}
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <CourseCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : (
+          <ScrollReveal direction="up">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+              {filteredCourses.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))}
+            </div>
+          </ScrollReveal>
+        )}
 
         {/* ── Parallax Break (Step Ahead Style) ─────────────────────────── */}
         <section

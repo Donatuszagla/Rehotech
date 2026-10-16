@@ -268,8 +268,8 @@ export const resolvers = {
               dateOfBirth: input.dateOfBirth,
               gender: input.gender,
               location: input.location,
-              // Identity
-              idType: input.idType,
+              // Identity (Strictly Ghana Card per DVLA biometric clearance)
+              idType: 'Ghana Card',
               idNumber: input.idNumber,
               idExpiry: input.idExpiry,
               // Emergency contact
@@ -288,7 +288,7 @@ export const resolvers = {
               mockTestStatus: 'Scheduled',
               courseId: input.courseId,
               packageId: input.packageId,
-              transmission: input.transmission,
+              transmission: input.transmission || 'Both (Manual & Automatic)',
               preferredTime: input.preferredTime,
               paymentMethod: input.paymentMethod,
               momoNumber: input.momoNumber,
@@ -335,7 +335,7 @@ export const resolvers = {
         dateOfBirth: input.dateOfBirth,
         gender: input.gender,
         location: input.location,
-        idType: input.idType,
+        idType: 'Ghana Card',
         idNumber: input.idNumber,
         idExpiry: input.idExpiry,
         emergencyContactName: input.emergencyContactName,
@@ -344,6 +344,7 @@ export const resolvers = {
         passportPhotoUrl: input.passportPhotoUrl,
         courseEnrolled: course.title,
         packageEnrolled: pkg.name,
+        transmission: input.transmission || 'Both (Manual & Automatic)',
         registrationDate,
         status: 'In Progress',
         completedStages: 1,

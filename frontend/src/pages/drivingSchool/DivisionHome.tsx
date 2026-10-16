@@ -9,11 +9,14 @@ import { TestimonialCarousel } from '../../components/shared/TestimonialCarousel
 import { FAQAccordion } from '../../components/shared/FAQAccordion';
 import { CourseCard } from '../../components/division/CourseCard';
 import { PackageTable } from '../../components/division/PackageTable';
+import { AnimatedRoadwayCar } from '../../components/division/AnimatedRoadwayCar';
+import { ScrollReveal } from '../../components/shared/ScrollReveal';
+import { CourseCardSkeleton, PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
 import { FaPhoneAlt, FaWhatsapp, FaArrowRight, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 export const DivisionHome: React.FC = () => {
-  const { data: coursesData } = useQuery(GET_COURSES);
-  const { data: packagesData } = useQuery(GET_PACKAGES);
+  const { data: coursesData, loading: coursesLoading } = useQuery(GET_COURSES);
+  const { data: packagesData, loading: packagesLoading } = useQuery(GET_PACKAGES);
 
   const courses: Course[] = coursesData?.courses || COURSES_DATA;
   const packages: PackageTier[] = packagesData?.packages || PACKAGES_DATA;
@@ -171,6 +174,9 @@ export const DivisionHome: React.FC = () => {
       {/* ── 2. TRUST CARDS STRIP ────────────────────────────────────────── */}
       <TrustCardsStrip />
 
+      {/* ── 2B. INTERACTIVE ANIMATED ROADWAY CAR OVERVIEW ──────────────── */}
+      <AnimatedRoadwayCar />
+
       {/* ── 3. ABOUT / PHOTO HIGHLIGHT SECTION ──────────────────────────── */}
       <section className="py-16 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -268,21 +274,21 @@ export const DivisionHome: React.FC = () => {
 
           {/* 4 Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-10">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg pro-subtle-lift hover:bg-white/20 transition-all cursor-default">
               <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">Top Rated</div>
               <div className="text-xs text-blue-200 font-medium">Proven Pass Rate</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg pro-subtle-lift hover:bg-white/20 transition-all cursor-default">
               <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">500+</div>
               <div className="text-xs text-blue-200 font-medium">Licensed Drivers</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg pro-subtle-lift hover:bg-white/20 transition-all cursor-default">
               <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">100%</div>
               <div className="text-xs text-blue-200 font-medium">Certified Training Fleet</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg">
-              <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">2</div>
-              <div className="text-xs text-blue-200 font-medium">Campuses (Accra & Kumasi)</div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-lg pro-subtle-lift hover:bg-white/20 transition-all cursor-default">
+              <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">4</div>
+              <div className="text-xs text-blue-200 font-medium">Campuses Across Ghana</div>
             </div>
           </div>
 
@@ -323,11 +329,21 @@ export const DivisionHome: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {courses.slice(0, 3).map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
+          {coursesLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[1, 2, 3].map((i) => (
+                <CourseCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : (
+            <ScrollReveal direction="up">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {courses.slice(0, 3).map((course) => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+            </ScrollReveal>
+          )}
         </div>
       </section>
 
@@ -386,7 +402,17 @@ export const DivisionHome: React.FC = () => {
             </p>
           </div>
 
-          <PackageTable packages={packages} />
+          {packagesLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <PackageCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : (
+            <ScrollReveal direction="up">
+              <PackageTable packages={packages} />
+            </ScrollReveal>
+          )}
         </div>
       </section>
 

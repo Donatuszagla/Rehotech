@@ -129,9 +129,8 @@ export const HubHome: React.FC = () => {
             {divisions.map((d) => (
               <div
                 key={d.name}
-                className={`border rounded-lg overflow-hidden flex flex-col justify-between transition hover:shadow-md ${
-                  d.active ? 'border-blue-700 ring-2 ring-blue-700/10' : 'border-gray-200'
-                }`}
+                className={`border rounded-lg overflow-hidden flex flex-col justify-between transition-all duration-300 pro-card-hover group bg-white ${d.active ? 'border-blue-700 ring-2 ring-blue-700/10 shadow-sm' : 'border-gray-200'
+                  }`}
               >
                 {/* Photo Header */}
                 <div className="h-40 overflow-hidden relative">
@@ -141,9 +140,8 @@ export const HubHome: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <span
-                    className={`absolute top-3 left-3 text-[11px] font-bold px-2 py-0.5 rounded shadow-sm ${
-                      d.active ? 'bg-blue-700 text-white' : 'bg-gray-900/80 text-white'
-                    }`}
+                    className={`absolute top-3 left-3 text-[11px] font-bold px-2 py-0.5 rounded shadow-sm ${d.active ? 'bg-blue-700 text-white' : 'bg-gray-900/80 text-white'
+                      }`}
                   >
                     {d.status}
                   </span>
@@ -235,15 +233,15 @@ export const HubHome: React.FC = () => {
 
           {/* Full Stakeholder Narrative */}
           <div className="bg-white border border-gray-200 rounded-lg p-6 sm:p-10 shadow-sm mb-10 space-y-6 text-gray-700 leading-relaxed text-sm sm:text-base">
-            <p className="font-medium text-gray-900 text-base sm:text-lg border-l-4 border-blue-700 pl-4 py-1.5 bg-blue-50/50 rounded-r">
+            <p className="font-medium text-gray-900 text-base sm:text-lg border-blue-700 pl-4 py-1.5 bg-blue-50/50 rounded-r">
               Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
-                <FaCar className="text-blue-700 text-xl shrink-0 mt-1" />
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
+                <FaCar className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
                 <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
                     Complete Driver &amp; Vehicle Support
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -252,10 +250,10 @@ export const HubHome: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
-                <FaHandsHelping className="text-blue-700 text-xl shrink-0 mt-1" />
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
+                <FaHandsHelping className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
                 <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
                     FREE Client Registration &amp; Standby Support
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -264,10 +262,10 @@ export const HubHome: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
-                <FaTools className="text-blue-700 text-xl shrink-0 mt-1" />
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
+                <FaTools className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
                 <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
                     Automotive Support &amp; Mobility Continuity
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -276,10 +274,10 @@ export const HubHome: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5">
-                <FaBuilding className="text-blue-700 text-xl shrink-0 mt-1" />
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
+                <FaBuilding className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
                 <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5">
+                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
                     Beyond the Automotive Sector
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
