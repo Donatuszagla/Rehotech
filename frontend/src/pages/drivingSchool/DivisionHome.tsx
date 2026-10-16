@@ -264,7 +264,7 @@ export const DivisionHome: React.FC = () => {
             Trusted by Learners Across Ghana
           </span>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 max-w-3xl mx-auto leading-tight">
+          <h2 className=" text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 max-w-3xl mx-auto leading-tight">
             Saving Lives Through Quality Driver Education
           </h2>
 
@@ -458,7 +458,7 @@ export const DivisionHome: React.FC = () => {
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[2px]" />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3">
+          <h2 className=" text-3xl sm:text-4xl font-bold mb-3">
             Ready to Get Behind the Wheel?
           </h2>
           <p className="text-blue-100 text-sm sm:text-base mb-6 max-w-xl mx-auto">

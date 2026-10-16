@@ -105,6 +105,7 @@ export const RegisterPage: React.FC = () => {
     smsStatus: string;
     emailStatus: string;
   } | null>(null);
+  const [copiedPin, setCopiedPin] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const errorBannerRef = useRef<HTMLDivElement>(null);
 
@@ -794,36 +795,69 @@ export const RegisterPage: React.FC = () => {
 
             {/* Notification Dispatch Summary */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-xs">
-              <div className="p-3 rounded border border-gray-200 bg-gray-50 space-y-1">
-                <div className="font-semibold text-gray-800">SMS Credentials Dispatched</div>
+              <div className="p-3.5 rounded border border-gray-200 bg-gray-50 space-y-1">
+                <div className="flex items-center gap-1.5 font-semibold text-gray-800">
+                  <FaSms className="text-blue-700 text-sm" /> SMS Credentials
+                </div>
                 <p className="text-gray-600">
-                  Student ID and access PIN transmitted to <strong>{formData.phone}</strong>.
+                  Student ID & PIN sent to <strong>{formData.phone}</strong>.
                 </p>
+                {paymentConfirmation?.smsStatus && (
+                  <p className="text-[11px] text-blue-700 font-medium pt-0.5">
+                    Status: {paymentConfirmation.smsStatus}
+                  </p>
+                )}
               </div>
 
-              <div className="p-3 rounded border border-gray-200 bg-gray-50 space-y-1">
-                <div className="font-semibold text-gray-800">Email Confirmation Dispatched</div>
+              <div className="p-3.5 rounded border border-gray-200 bg-gray-50 space-y-1">
+                <div className="flex items-center gap-1.5 font-semibold text-gray-800">
+                  <FaEnvelope className="text-blue-700 text-sm" /> Email Confirmation
+                </div>
                 <p className="text-gray-600">
-                  Official payment receipt and portal guide transmitted to <strong>{formData.email}</strong>.
+                  Payment receipt & portal guide sent to <strong>{formData.email}</strong>.
                 </p>
+                {paymentConfirmation?.emailStatus && (
+                  <p className="text-[11px] text-blue-700 font-medium pt-0.5">
+                    Status: {paymentConfirmation.emailStatus}
+                  </p>
+                )}
               </div>
             </div>
 
             {/* Credentials Card */}
-            <div className="bg-gray-50 border border-gray-200 rounded p-4 text-left space-y-2.5 text-xs">
-              <div className="flex justify-between border-b border-gray-200 pb-2">
+            <div className="bg-blue-50/40 border border-blue-200 rounded p-4 text-left space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-blue-100 pb-2">
+                <span className="font-bold text-gray-800 uppercase tracking-wider text-[11px]">
+                  Student Portal Access Credentials
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const pin = paymentConfirmation?.tempPin || formData.phone.slice(-4) || '1234';
+                    navigator.clipboard.writeText(`Rehotech Driving School Credentials\nStudent ID: ${submissionResult.studentId}\nAccess PIN: ${pin}\nPortal Link: https://rehotechghana.netlify.app/driving-school/portal`);
+                    setCopiedPin(true);
+                    setTimeout(() => setCopiedPin(false), 3000);
+                  }}
+                  className="flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-2.5 py-1 rounded shadow-xs cursor-pointer transition"
+                >
+                  <FaCopy className="text-[10px]" />
+                  {copiedPin ? 'Copied to Clipboard!' : 'Copy Credentials'}
+                </button>
+              </div>
+
+              <div className="flex justify-between border-b border-blue-100 pb-2">
                 <span className="text-gray-500">Student ID:</span>
                 <span className="font-bold text-blue-700 font-mono text-sm">
                   {submissionResult.studentId}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-gray-200 pb-2">
+              <div className="flex justify-between border-b border-blue-100 pb-2">
                 <span className="text-gray-500">Temporary Access PIN:</span>
                 <span className="font-bold text-gray-900 font-mono text-sm">
                   {paymentConfirmation?.tempPin || formData.phone.slice(-4) || '1234'}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-gray-200 pb-2">
+              <div className="flex justify-between border-b border-blue-100 pb-2">
                 <span className="text-gray-500">Payment Reference:</span>
                 <span className="font-mono text-gray-600 text-[11px]">
                   {paymentConfirmation?.paystackRef || 'PSTK-GH-AUTHORIZED'}

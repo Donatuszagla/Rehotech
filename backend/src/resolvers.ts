@@ -16,6 +16,7 @@ import { Testimonial } from './models/Testimonial.js';
 import { FAQ } from './models/FAQ.js';
 import { Student } from './models/Student.js';
 import { ContactEnquiry } from './models/ContactEnquiry.js';
+import { sendArkeselSms, sendConfirmationEmail } from './services/notificationService.js';
 
 // ── In-memory fallback store (only used if MongoDB Atlas is completely unreachable) ──
 const memStudents: Record<string, any> = {
@@ -538,16 +539,33 @@ export const resolvers = {
       const phoneDigits = studentPhone?.replace(/\D/g, '') || '';
       const tempPin = phoneDigits.length >= 4 ? phoneDigits.slice(-4) : '1234';
 
-      console.log(`[SMS & Email Dispatch] SMS and Email dispatched to ${studentPhone} / ${studentEmail}:`);
-      console.log(`"Welcome to Rehotech Driving School, ${studentName}! Your payment (${paystackRef}) has been confirmed. Student ID: ${normalized}, Portal PIN: ${tempPin}. Login at: https://rehotechghana.netlify.app/driving-school/portal"`);
+      // ── Dispatch Arkesel Ghana SMS ──────────────────────────────────
+      const smsMessage = `Welcome to Rehotech Driving School, ${studentName}! Your tuition payment (${paystackRef}) has been confirmed. Student ID: ${normalized}, Access PIN: ${tempPin}. Login: https://rehotechghana.netlify.app/driving-school/portal Help: 024 374 4631`;
+
+      const smsResult = await sendArkeselSms({
+        recipientPhone: studentPhone,
+        message: smsMessage,
+      });
+
+      // ── Dispatch Confirmation Email ─────────────────────────────────
+      const emailResult = await sendConfirmationEmail({
+        recipientEmail: studentEmail,
+        studentName,
+        studentId: normalized,
+        tempPin,
+        referenceCode,
+        paystackRef,
+      });
+
+      console.log(`[Notification Dispatch Summary for ${normalized}]: SMS: ${smsResult.message} | Email: ${emailResult.message}`);
 
       return {
         success: true,
         studentId: normalized,
         referenceCode,
         message: `Payment verified successfully! Welcome to Rehotech Driving School, ${studentName}.`,
-        smsStatus: `Dispatched to ${studentPhone || 'registered phone'}`,
-        emailStatus: `Dispatched to ${studentEmail || 'registered email'}`,
+        smsStatus: smsResult.success ? `Dispatched via Arkesel to ${studentPhone}` : smsResult.message,
+        emailStatus: emailResult.success ? `Dispatched to ${studentEmail}` : emailResult.message,
         tempPin,
       };
     },

@@ -19,9 +19,11 @@
     "express": "^4.22.3",
     "graphql": "^16.14.2",
     "mongoose": "^9.11.2",
+    "nodemailer": "^10.1.2",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@types/nodemailer": "^8.0.2",
     "tsx": "^4.19.3"
   }
 }
