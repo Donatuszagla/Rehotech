@@ -50,7 +50,8 @@ const allowedOrigins = [
 app.use(
   '/graphql',
   cors<cors.CorsRequest>({ origin: allowedOrigins, credentials: true }),
-  express.json(),
+  express.json({ limit: '25mb' }),
+  express.urlencoded({ extended: true, limit: '25mb' }),
   expressMiddleware(server)
 );
 

@@ -73,7 +73,7 @@ export const RegisterPage: React.FC = () => {
     preferredTime: PRACTICAL_TIME_SLOTS[0] || 'Morning Slot (08:30 AM – 11:30 AM)',
 
     // 5. Payment
-    paymentMethod: DIGITAL_PAYMENT_METHODS[0] || 'Mobile Money (MTN MoMo, Telecel Cash, AT Money)',
+    paymentMethod: DIGITAL_PAYMENT_METHODS[0] || 'Mobile Money (via Paystack)',
     momoNumber: '',
   });
 
@@ -98,7 +98,7 @@ export const RegisterPage: React.FC = () => {
   // ── Payment Step State ('form' | 'payment' | 'success') ────────────────
   const [paymentStep, setPaymentStep] = useState<'form' | 'payment' | 'success'>('form');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [paymentChannel, setPaymentChannel] = useState<'momo' | 'card' | 'hubtel' | 'bank'>('momo');
+  const [paymentChannel, setPaymentChannel] = useState<'momo' | 'card'>('momo');
   const [paymentConfirmation, setPaymentConfirmation] = useState<{
     paystackRef: string;
     tempPin: string;
@@ -111,13 +111,21 @@ export const RegisterPage: React.FC = () => {
   const selectedCourse = COURSES_DATA.find((c) => c.id === formData.courseId) || COURSES_DATA[0];
   const selectedPackage = PACKAGES_DATA.find((p) => p.id === formData.packageId) || PACKAGES_DATA[1];
 
+  // Paystack Merchant Public Key (Ghana Test Key)
+  const envKey = (import.meta.env.VITE_PAYSTACK_PUBLIC_KEY as string)?.trim();
+  const PAYSTACK_PUBLIC_KEY =
+    envKey && !envKey.includes('REPLACE')
+      ? envKey
+      : 'pk_test_4dbda5b5206fff60af22cfc7b3e8cafe2f8c9779';
+
   // Paystack Hook Config
   const paystackConfig = {
-    reference: submissionResult?.referenceCode || `REF-REHO-${Date.now()}`,
-    email: formData.email || 'student@rehotechgh.com',
-    amount: (submissionResult?.amountDue || selectedPackage.price) * 100, // Paystack uses pesewas
-    publicKey: (import.meta.env.VITE_PAYSTACK_PUBLIC_KEY as string) || 'pk_test_d3a8bbfa10c01d9f4567890abcdef12345678',
+    reference: `${submissionResult?.referenceCode || 'REF-REHO'}-${Date.now().toString().slice(-6)}`,
+    email: (formData.email && formData.email.includes('@')) ? formData.email.trim() : 'student@rehotechgh.com',
+    amount: Math.round((submissionResult?.amountDue || selectedPackage.price) * 100), // In pesewas
+    publicKey: PAYSTACK_PUBLIC_KEY,
     currency: 'GHS',
+    channels: (paymentChannel === 'momo' ? ['mobile_money'] : ['card', 'bank_transfer']) as ('mobile_money' | 'card' | 'bank_transfer')[],
   };
 
   const initializePaystack = usePaystackPayment(paystackConfig);
@@ -167,8 +175,18 @@ export const RegisterPage: React.FC = () => {
 
   const handleTriggerPaystack = () => {
     setIsProcessingPayment(true);
+    setSubmitError(null);
     try {
+      const dynamicConfig = {
+        reference: `${submissionResult?.referenceCode || 'REF-REHO'}-${Date.now().toString().slice(-6)}`,
+        email: (formData.email && formData.email.includes('@')) ? formData.email.trim() : 'student@rehotechgh.com',
+        amount: Math.round((submissionResult?.amountDue || selectedPackage.price) * 100),
+        currency: 'GHS',
+        channels: (paymentChannel === 'momo' ? ['mobile_money'] : ['card', 'bank_transfer']) as ('mobile_money' | 'card' | 'bank_transfer')[],
+      };
+
       initializePaystack({
+        config: dynamicConfig,
         onSuccess: (reference: any) => {
           handlePaymentSuccess(reference?.reference || `PSTK-GH-${Math.floor(100000000 + Math.random() * 900000000)}`);
         },
@@ -176,9 +194,10 @@ export const RegisterPage: React.FC = () => {
           setIsProcessingPayment(false);
         },
       });
-    } catch (err) {
-      console.warn('Direct Paystack simulation mode:', err);
-      handlePaymentSuccess(`PSTK-GH-${Math.floor(100000000 + Math.random() * 900000000)}`);
+    } catch (err: any) {
+      console.warn('Paystack trigger note:', err);
+      setIsProcessingPayment(false);
+      setSubmitError('Unable to open Paystack popup. Please verify your connection or use the Test Mode link below.');
     }
   };
 
@@ -296,9 +315,8 @@ export const RegisterPage: React.FC = () => {
       }
 
       case 'momoNumber': {
-        if (currentForm.paymentMethod === 'Direct Bank Transfer / GHQR' || currentForm.paymentMethod?.includes('Paystack')) return '';
         const cleaned = value.replace(/[\s-]/g, '');
-        if (!cleaned) return 'Mobile Money number is required to receive instant payment prompt.';
+        if (!cleaned) return ''; // Optional — defaults to primary phone number
         if (!ghanaPhoneRegex.test(cleaned)) {
           return 'Enter a valid 10-digit Ghana Mobile Money number (e.g. 024 123 4567).';
         }
@@ -364,7 +382,7 @@ export const RegisterPage: React.FC = () => {
     }
   };
 
-  // ── Photo Upload Handler ───────────────────────────────────────────────
+  // ── Photo Upload Handler with Client-Side Canvas Downsampling ──────────
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -372,14 +390,51 @@ export const RegisterPage: React.FC = () => {
       setErrors((prev) => ({ ...prev, photo: 'Please upload an image file (JPG or PNG).' }));
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setErrors((prev) => ({ ...prev, photo: 'Passport photograph must be less than 5 MB.' }));
+    if (file.size > 10 * 1024 * 1024) {
+      setErrors((prev) => ({ ...prev, photo: 'Passport photograph must be less than 10 MB.' }));
       return;
     }
     setPassportPhoto(file);
     setErrors((prev) => ({ ...prev, photo: '' }));
+
     const reader = new FileReader();
-    reader.onload = () => setPhotoPreview(reader.result as string);
+    reader.onload = (loadEvent) => {
+      const rawDataUrl = loadEvent.target?.result as string;
+      const img = new Image();
+      img.onload = () => {
+        // Downsample passport photo to max 480x480 px to optimize payload and eliminate 413 errors
+        const maxDim = 480;
+        let width = img.width;
+        let height = img.height;
+        if (width > height) {
+          if (width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          }
+        } else {
+          if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          setPhotoPreview(compressedDataUrl);
+        } else {
+          setPhotoPreview(rawDataUrl);
+        }
+      };
+      img.onerror = () => {
+        setPhotoPreview(rawDataUrl);
+      };
+      img.src = rawDataUrl;
+    };
     reader.readAsDataURL(file);
   };
 
@@ -514,6 +569,8 @@ export const RegisterPage: React.FC = () => {
       let message = 'An error occurred during submission. Please try again or call our admissions hotline at 024 374 4631.';
       if (err?.graphQLErrors && err.graphQLErrors.length > 0) {
         message = err.graphQLErrors[0].message;
+      } else if (err?.networkError?.statusCode === 413 || err?.message?.includes('413')) {
+        message = 'The photo payload was too large. It has been automatically resized. Please click "Proceed to Payment" again.';
       } else if (err?.networkError?.message) {
         message = `Server connection error: ${err.networkError.message}. Please verify the backend service.`;
       } else if (err?.message) {
@@ -631,61 +688,60 @@ export const RegisterPage: React.FC = () => {
             {/* Payment Method Selector */}
             <div className="space-y-3">
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                Select Payment Channel
+                Select Payment Channel (Paystack Ghana)
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setPaymentChannel('momo')}
-                  className={`p-3.5 rounded border text-left transition cursor-pointer ${
+                  className={`p-4 rounded-lg border-2 text-left transition cursor-pointer ${
                     paymentChannel === 'momo'
-                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
+                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-sm ring-1 ring-blue-700'
                       : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
                   }`}
                 >
-                  <h4 className="font-semibold text-xs text-gray-900">Mobile Money (Ghana)</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">MTN MoMo, Telecel Cash, AT Money</p>
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-2">
+                      <FaMobileAlt className="text-blue-700 text-lg" />
+                      <h4 className="font-bold text-sm text-gray-900">Mobile Money</h4>
+                    </div>
+                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                      Paystack
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-600">MTN MoMo, Telecel Cash, AT Money</p>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setPaymentChannel('card')}
-                  className={`p-3.5 rounded border text-left transition cursor-pointer ${
+                  className={`p-4 rounded-lg border-2 text-left transition cursor-pointer ${
                     paymentChannel === 'card'
-                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
+                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-sm ring-1 ring-blue-700'
                       : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
                   }`}
                 >
-                  <h4 className="font-semibold text-xs text-gray-900">Debit / Credit Card (Paystack)</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Visa, Mastercard, GH-Link</p>
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-2">
+                      <FaCreditCard className="text-blue-700 text-lg" />
+                      <h4 className="font-bold text-sm text-gray-900">Bank / Card</h4>
+                    </div>
+                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                      Paystack
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-600">Visa, Mastercard, GH-Link, Direct Bank</p>
                 </button>
+              </div>
 
-                <button
-                  type="button"
-                  onClick={() => setPaymentChannel('hubtel')}
-                  className={`p-3.5 rounded border text-left transition cursor-pointer ${
-                    paymentChannel === 'hubtel'
-                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
-                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
-                  }`}
-                >
-                  <h4 className="font-semibold text-xs text-gray-900">Hubtel Digital Gateway</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Instant Mobile Money & Card Checkout</p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentChannel('bank')}
-                  className={`p-3.5 rounded border text-left transition cursor-pointer ${
-                    paymentChannel === 'bank'
-                      ? 'border-blue-700 bg-blue-50/40 text-blue-900 ring-1 ring-blue-700'
-                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
-                  }`}
-                >
-                  <h4 className="font-semibold text-xs text-gray-900">Bank Direct / GHQR</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Instant Interbank Transfer & QR Pay</p>
-                </button>
+              {/* Trusted Third Party Notice */}
+              <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950 mt-2">
+                <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
+                <div>
+                  <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
+                  This payment authorization is securely handled outside Rehotech by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect or store your card details, banking credentials, or Mobile Money PIN.
+                </div>
               </div>
             </div>
 
@@ -1283,32 +1339,100 @@ export const RegisterPage: React.FC = () => {
 
             {/* 6. Payment Method */}
             <div>
-              <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-4">
-                6. Payment Method (Solely Digital Payment)
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
+                <FaCreditCard className="text-blue-700 text-sm" />
+                <h2 className="text-lg font-bold text-gray-900">
+                  6. Payment Method (Solely Digital Payment)
+                </h2>
+              </div>
+
+              <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Preferred Digital Payment Option
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                    Payment Method (Select Option) *
                   </label>
-                  <select
-                    name="paymentMethod"
-                    value={formData.paymentMethod}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
-                  >
-                    {DIGITAL_PAYMENT_METHODS.map((method) => (
-                      <option key={method} value={method}>
-                        {method}
-                      </option>
-                    ))}
-                  </select>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Radio Option 1: Mobile Money via Paystack */}
+                    <label
+                      className={`relative flex items-start p-4 rounded-lg border-2 cursor-pointer transition ${
+                        formData.paymentMethod === 'Mobile Money (via Paystack)'
+                          ? 'border-blue-700 bg-blue-50/40 shadow-sm'
+                          : 'border-gray-200 bg-white hover:border-gray-300'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Mobile Money (via Paystack)"
+                        checked={formData.paymentMethod === 'Mobile Money (via Paystack)'}
+                        onChange={handleInputChange}
+                        className="mt-1 h-4 w-4 text-blue-700 border-gray-300 focus:ring-blue-600 cursor-pointer"
+                      />
+                      <div className="ml-3 flex-1">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <FaMobileAlt className="text-blue-700 text-sm" />
+                            <span className="font-bold text-sm text-gray-900">Mobile Money</span>
+                          </div>
+                          <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                            via Paystack
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500 mt-1">
+                          MTN MoMo, Telecel Cash, AT Money
+                        </p>
+                      </div>
+                    </label>
+
+                    {/* Radio Option 2: Bank / Card via Paystack */}
+                    <label
+                      className={`relative flex items-start p-4 rounded-lg border-2 cursor-pointer transition ${
+                        formData.paymentMethod === 'Bank / Card (via Paystack)'
+                          ? 'border-blue-700 bg-blue-50/40 shadow-sm'
+                          : 'border-gray-200 bg-white hover:border-gray-300'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Bank / Card (via Paystack)"
+                        checked={formData.paymentMethod === 'Bank / Card (via Paystack)'}
+                        onChange={handleInputChange}
+                        className="mt-1 h-4 w-4 text-blue-700 border-gray-300 focus:ring-blue-600 cursor-pointer"
+                      />
+                      <div className="ml-3 flex-1">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <FaCreditCard className="text-blue-700 text-sm" />
+                            <span className="font-bold text-sm text-gray-900">Bank / Card</span>
+                          </div>
+                          <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                            via Paystack
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500 mt-1">
+                          Debit / Credit Card (Visa, Mastercard, GH-Link) or Bank
+                        </p>
+                      </div>
+                    </label>
+                  </div>
                 </div>
 
-                {!formData.paymentMethod.includes('Bank') && !formData.paymentMethod.includes('Paystack') && (
+                {/* Third Party Notice */}
+                <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950">
+                  <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
                   <div>
+                    <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
+                    All payments are handled outside Rehotech and securely processed by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect, receive, or store your credit/debit card numbers, banking credentials, or Mobile Money PINs.
+                  </div>
+                </div>
+
+                {/* Optional Mobile Money Number */}
+                {formData.paymentMethod === 'Mobile Money (via Paystack)' && (
+                  <div className="max-w-sm pt-1">
                     <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                      Mobile Money Number *
+                      Mobile Money Number (Optional — defaults to Primary Phone)
                     </label>
                     <input
                       type="tel"
@@ -1316,7 +1440,7 @@ export const RegisterPage: React.FC = () => {
                       value={formData.momoNumber}
                       onChange={handleInputChange}
                       onBlur={handleBlur}
-                      placeholder="e.g. 024 123 4567"
+                      placeholder={formData.phone || 'e.g. 024 123 4567'}
                       className={getInputClass('momoNumber')}
                     />
                     {touched.momoNumber && errors.momoNumber && (
@@ -1325,6 +1449,9 @@ export const RegisterPage: React.FC = () => {
                         {errors.momoNumber}
                       </p>
                     )}
+                    <p className="text-[11px] text-gray-400 mt-1">
+                      Leave blank to use your primary phone number ({formData.phone || '024 ...'}) for payment prompts.
+                    </p>
                   </div>
                 )}
               </div>

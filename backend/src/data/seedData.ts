@@ -498,7 +498,7 @@ export const FAQS = [
     id: 'faq-pay-1',
     category: 'Digital Payments & Receipts',
     question: 'What payment methods are accepted?',
-    answer: 'Rehotech operates a strictly digital payment policy for transparency, prompt accounting, and safety. We accept: Mobile Money (MTN MoMo, Telecel Cash, AT Money), Hubtel Instant Digital Checkout, Paystack, Visa/Mastercard debit cards, and direct bank transfers / GHQR. Cash payments are not accepted.'
+    answer: 'Rehotech operates a strictly digital payment policy for transparency, prompt accounting, and learner security. All payments are handled outside Rehotech through Paystack, our trusted licensed third-party payment partner, accepting: Mobile Money (MTN MoMo, Telecel Cash, AT Money) and Bank / Card (Visa, Mastercard, GH-Link). Cash payments are not accepted.'
   },
   {
     id: 'faq-pay-2',
