@@ -20,7 +20,6 @@ import {
   DIVISIONS,
   TESTIMONIALS,
   FAQS,
-  INITIAL_STUDENT,
   DEFAULT_ADMINS,
 } from './seedData.js';
 
@@ -66,14 +65,13 @@ export async function seedDatabase(): Promise<void> {
     await FAQ.insertMany(FAQS);
     console.log(`  ✅ Synced ${FAQS.length} FAQs to MongoDB Atlas`);
 
-    // ── Demo Student ──────────────────────────────────────────────────
-    const demoExists = await Student.findOne({ studentId: INITIAL_STUDENT.studentId });
-    if (!demoExists) {
-      await Student.create(INITIAL_STUDENT);
-      console.log(`  ✅ Seeded demo student: ${INITIAL_STUDENT.studentId}`);
-    } else {
-      console.log(`  ⏭️  Demo student already exists`);
-    }
+    // ── Clean up Any Legacy Demo Students ─────────────────────────────
+    await Student.deleteMany({
+      $or: [
+        { studentId: 'REHO-2026-049' },
+        { email: 'kofi.boateng@example.com' },
+      ],
+    });
 
     // ── Admin Staff & Instructors ──────────────────────────────────────
     for (const adm of DEFAULT_ADMINS) {

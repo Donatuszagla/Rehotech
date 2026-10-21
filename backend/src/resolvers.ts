@@ -7,7 +7,6 @@ import {
   DIVISIONS,
   TESTIMONIALS,
   FAQS,
-  INITIAL_STUDENT,
   DEFAULT_ADMINS,
 } from './data/seedData.js';
 import { Company } from './models/Company.js';
@@ -24,9 +23,7 @@ import { hashPassword, verifyPassword, generateAdminToken } from './services/aut
 import { sendArkeselSms, sendConfirmationEmail } from './services/notificationService.js';
 
 // ── In-memory fallback store (only used if MongoDB Atlas is completely unreachable) ──
-const memStudents: Record<string, any> = {
-  'REHO-2026-049': INITIAL_STUDENT,
-};
+const memStudents: Record<string, any> = {};
 
 const memInstitutionApplications: Record<string, any> = {};
 

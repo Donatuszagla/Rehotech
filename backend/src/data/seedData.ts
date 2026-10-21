@@ -608,31 +608,6 @@ export const FAQS = [
   }
 ];
 
-export const INITIAL_STUDENT = {
-  id: 'stu-8849',
-  studentId: 'REHO-2026-049',
-  fullName: 'Kofi Boateng',
-  email: 'kofi.boateng@example.com',
-  phone: '024 374 4631',
-  courseEnrolled: 'Beginner Driver with License',
-  packageEnrolled: 'Executive All-Inclusive',
-  registrationDate: '12th Oct 2026',
-  status: 'In Progress',
-  completedStages: 3,
-  nextLesson: {
-    title: 'Roundabout Navigation & Highway Merging',
-    date: 'Tomorrow, Thursday',
-    time: '10:00 AM - 11:30 AM',
-    instructor: 'Mr. David Mensah (Certified Senior Instructor)',
-    type: 'Practical Wheel',
-    linkOrLocation: 'Accra Depot / East Legon bypass',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    hasLiveQA: true,
-  },
-  paymentStatus: 'Paid',
-  theoryExamScore: 92,
-  mockTestStatus: 'Passed (94%)'
-};
 
 export const DEFAULT_ADMINS = [
   {
