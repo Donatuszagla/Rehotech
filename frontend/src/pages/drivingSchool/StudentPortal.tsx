@@ -450,11 +450,19 @@ export const StudentPortal: React.FC = () => {
               </button>
             </form>
 
-            <div className="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500">
-              Not yet registered?{' '}
-              <Link to="/driving-school/register" className="text-blue-700 font-semibold hover:underline">
-                Course Registration
-              </Link>
+            <div className="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500 space-y-2">
+              <div>
+                Not yet registered?{' '}
+                <Link to="/driving-school/register" className="text-blue-700 font-semibold hover:underline">
+                  Course Registration
+                </Link>
+              </div>
+              <div className="pt-2 border-t border-gray-100 text-[11px]">
+                Instructor or Staff Member?{' '}
+                <Link to="/admin" className="text-blue-700 font-bold hover:underline">
+                  Staff Control Center →
+                </Link>
+              </div>
             </div>
           </div>
         ) : (

@@ -24,7 +24,7 @@ export const CoursesPage: React.FC = () => {
       {/* ── Hero Banner with Photo ─────────────────────────────────────── */}
       <section className="relative py-20 bg-gray-900 text-white overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center animate-kenburns"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/hero-lesson.jpg')" }}
         />
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[1px]" />
@@ -33,7 +33,7 @@ export const CoursesPage: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-900/60 border border-blue-400/30 px-3.5 py-1 rounded-full inline-block mb-3">
             Accredited Driving Curriculum
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-3">
+          <h1 className="text-3xl sm:text-5xl font-extrabold mb-3">
             Professional Driver Training Courses
           </h1>
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
@@ -49,11 +49,10 @@ export const CoursesPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded text-xs font-semibold transition ${
-                selectedCategory === cat
+              className={`px-4 py-2 rounded text-xs font-semibold transition ${selectedCategory === cat
                   ? 'bg-blue-700 text-white shadow-sm'
                   : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
-              }`}
+                }`}
             >
               {cat}
             </button>

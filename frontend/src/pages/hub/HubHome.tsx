@@ -19,7 +19,7 @@ const divisions = [
     desc: 'Expert guidance with accident incident documentation, insurer liaison, damage assessment, and prompt claims settlement.',
     status: 'Available',
     path: '/contact?service=accident-claims',
-    image: '/images/in-car.jpg',
+    image: '/images/auto-klinick.jpg',
     active: false,
   },
   {
@@ -29,7 +29,7 @@ const divisions = [
     desc: 'Independent vehicle damage assessment, insurance loss adjustment, certified pre-purchase inspection, and market valuation reporting.',
     status: 'Available',
     path: '/contact?service=insurance-assessor',
-    image: '/images/parallax-fleet.jpg',
+    image: '/images/tyre-maintenance.jpg',
     active: false,
   },
   {
@@ -38,7 +38,7 @@ const divisions = [
     desc: 'Executive sedans and SUVs for corporate lease and daily hire, vehicle repairs, restoration, plus 24/7 emergency breakdown towing.',
     status: 'Available',
     path: '/contact?service=car-rental-towing',
-    image: '/images/license-success.jpg',
+    image: '/images/rental-towing.jpg',
     active: false,
   },
   {
@@ -47,7 +47,7 @@ const divisions = [
     desc: 'Critical site logistics, heavy equipment deployment, personnel transit, and specialized contractor operations compliant with HSEQ standards.',
     status: 'Available',
     path: '/contact?service=mining-support',
-    image: '/images/construction.jpg',
+    image: '/images/mining-support.jpg',
     active: false,
   },
   {
@@ -56,7 +56,7 @@ const divisions = [
     desc: 'Residential, commercial, and institutional building construction, property management, and accommodation solutions across Ghana.',
     status: 'Available',
     path: '/contact?service=building-construction',
-    image: '/images/parallax-fleet.jpg',
+    image: '/images/construction.jpg',
     active: false,
   },
 ];
@@ -66,20 +66,20 @@ export const HubHome: React.FC = () => {
     <div>
       {/* ── 1. HERO WITH ANIMATED BACKGROUND PHOTO ─────────────────────── */}
       <section className="relative min-h-[520px] sm:min-h-[580px] overflow-hidden bg-gray-900 text-white flex items-center">
-        {/* Background photo with Ken Burns motion */}
+        {/* Background photo */}
         <div
-          className="absolute inset-0 bg-cover bg-center animate-kenburns"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/parallax-fleet.jpg')" }}
         />
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-950/85 to-blue-900/70" />
+        {/* Clean Dark Overlay for Legibility */}
+        <div className="absolute inset-0 bg-slate-900/80" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
           <div className="max-w-3xl">
             <span className="inline-block bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded mb-3 uppercase tracking-wider">
               From Your First Drive to Every Turn in Life
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-3 drop-shadow-sm">
+            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
               One Partner. Multiple Solutions.<br />A Lifetime of Support.
             </h1>
             <p className="text-xs sm:text-sm font-semibold text-blue-200 tracking-wide uppercase mb-4">

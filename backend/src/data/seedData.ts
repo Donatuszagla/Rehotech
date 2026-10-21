@@ -633,3 +633,31 @@ export const INITIAL_STUDENT = {
   theoryExamScore: 92,
   mockTestStatus: 'Passed (94%)'
 };
+
+export const DEFAULT_ADMINS = [
+  {
+    name: 'Stephen Otoo (Director)',
+    email: 'admin@rehotech.com',
+    role: 'SUPER_ADMIN' as const,
+    phone: '024 374 4631',
+    password: 'RehoAdmin2026!',
+    isActive: true,
+  },
+  {
+    name: 'David Mensah (Head Instructor)',
+    email: 'instructor@rehotech.com',
+    role: 'INSTRUCTOR' as const,
+    phone: '024 555 8899',
+    password: 'Instructor2026!',
+    isActive: true,
+  },
+  {
+    name: 'Admissions Desk',
+    email: 'frontdesk@rehotech.com',
+    role: 'FRONT_DESK' as const,
+    phone: '024 374 4631',
+    password: 'Desk2026!',
+    isActive: true,
+  },
+];
+

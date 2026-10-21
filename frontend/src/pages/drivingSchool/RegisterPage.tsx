@@ -32,10 +32,19 @@ import {
   FaFileInvoiceDollar,
   FaSms,
   FaCopy,
+  FaUser,
+  FaBuilding,
 } from 'react-icons/fa';
+import { CorporateRegistrationFlow } from '../../components/division/CorporateRegistrationFlow';
 
 export const RegisterPage: React.FC = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialType =
+    searchParams.get('type') === 'institution' || searchParams.get('type') === 'corporate'
+      ? 'institution'
+      : 'individual';
+  const [applicantType, setApplicantType] = useState<'individual' | 'institution'>(initialType);
+
   const { data: coursesData } = useQuery(GET_COURSES);
   const { data: packagesData } = useQuery(GET_PACKAGES);
 
@@ -601,8 +610,65 @@ export const RegisterPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Enrollment Step Indicator */}
-        <div className="mb-8">
+        {/* Application Category Toggle */}
+        <div className="flex justify-center mb-8">
+          <div className="bg-gray-200/90 p-1 rounded-xl flex gap-1 shadow-inner max-w-md w-full border border-gray-300/70">
+            <button
+              type="button"
+              onClick={() => {
+                setApplicantType('individual');
+                searchParams.delete('type');
+                setSearchParams(searchParams);
+              }}
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${
+                applicantType === 'individual'
+                  ? 'bg-white text-blue-900 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <FaUser className="text-xs sm:text-sm" />
+              <span>Individual Trainee</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setApplicantType('institution');
+                searchParams.set('type', 'institution');
+                setSearchParams(searchParams);
+              }}
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${
+                applicantType === 'institution'
+                  ? 'bg-blue-900 text-white shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <FaBuilding className="text-xs sm:text-sm" />
+              <span>Institution / Corporate</span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded font-semibold transition-colors ${
+                  applicantType === 'institution'
+                    ? 'bg-blue-800 text-blue-100 border border-blue-700'
+                    : 'bg-white text-gray-700 border border-gray-300'
+                }`}
+              >
+                Tiered Rates
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {applicantType === 'institution' ? (
+          <CorporateRegistrationFlow
+            onSwitchToIndividual={() => {
+              setApplicantType('individual');
+              searchParams.delete('type');
+              setSearchParams(searchParams);
+            }}
+          />
+        ) : (
+          <>
+            {/* Enrollment Step Indicator */}
+            <div className="mb-8">
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
             <div
               className={`p-2.5 rounded border font-semibold transition ${
@@ -1528,6 +1594,8 @@ export const RegisterPage: React.FC = () => {
               </div>
             </div>
           </form>
+        )}
+          </>
         )}
       </div>
     </div>

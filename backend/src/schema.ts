@@ -116,6 +116,9 @@ export const typeDefs = `#graphql
     theoryExamScore: Int
     mockTestStatus: String
     paymentStatus: String
+    sponsorType: String
+    companyName: String
+    institutionApplicationId: String
     nextLesson: NextLesson!
   }
 
@@ -156,6 +159,94 @@ export const typeDefs = `#graphql
     currency: String!
   }
 
+  type InstitutionTrainee {
+    fullName: String!
+    email: String
+    phone: String
+    packageId: String!
+    packageName: String!
+    courseId: String!
+    courseName: String!
+    transmission: String
+    basePrice: Float!
+    studentId: String
+  }
+
+  input InstitutionTraineeInput {
+    fullName: String!
+    email: String
+    phone: String
+    packageId: String!
+    packageName: String
+    courseId: String
+    courseName: String
+    transmission: String
+  }
+
+  type InstitutionApplication {
+    id: ID!
+    applicationNumber: String!
+    companyName: String!
+    contactPerson: String!
+    email: String!
+    phone: String!
+    whatsappNumber: String
+    tinNumber: String
+    campus: String!
+    trainingLocationPreference: String
+    trainees: [InstitutionTrainee!]!
+    traineeCount: Int!
+    subtotal: Float!
+    discountPercentage: Float!
+    discountAmount: Float!
+    totalAmountDue: Float!
+    currency: String!
+    paymentMethod: String!
+    paymentStatus: String!
+    paystackReference: String
+    notes: String
+    registrationDate: String!
+    createdAt: String
+  }
+
+  input InstitutionEnrollmentInput {
+    companyName: String!
+    contactPerson: String!
+    email: String!
+    phone: String!
+    whatsappNumber: String
+    tinNumber: String
+    campus: String!
+    trainingLocationPreference: String
+    paymentMethod: String
+    notes: String
+    trainees: [InstitutionTraineeInput!]!
+  }
+
+  type InstitutionEnrollmentResponse {
+    success: Boolean!
+    applicationNumber: String!
+    referenceCode: String!
+    message: String!
+    traineeCount: Int!
+    subtotal: Float!
+    discountPercentage: Float!
+    discountAmount: Float!
+    totalAmountDue: Float!
+    currency: String!
+    createdStudentIds: [String!]
+  }
+
+  type InstitutionPaymentConfirmation {
+    success: Boolean!
+    applicationNumber: String!
+    referenceCode: String!
+    message: String!
+    paymentStatus: String!
+    smsStatus: String!
+    emailStatus: String!
+  }
+
   input ContactInput {
     name: String!
     email: String!
@@ -191,6 +282,48 @@ export const typeDefs = `#graphql
     createdAt: String
   }
 
+  enum AdminRole {
+    SUPER_ADMIN
+    INSTRUCTOR
+    FRONT_DESK
+  }
+
+  type AdminUser {
+    id: ID!
+    name: String!
+    email: String!
+    role: AdminRole!
+    phone: String
+    avatarUrl: String
+    isActive: Boolean!
+  }
+
+  type AdminAuthPayload {
+    success: Boolean!
+    token: String
+    admin: AdminUser
+    message: String!
+  }
+
+  type StageBreakdown {
+    stage1: Int!
+    stage2: Int!
+    stage3: Int!
+    stage4: Int!
+    stage5: Int!
+  }
+
+  type AdminDashboardStats {
+    totalStudents: Int!
+    activeStudents: Int!
+    completedStudents: Int!
+    paidStudents: Int!
+    pendingPayments: Int!
+    openEnquiries: Int!
+    totalCourses: Int!
+    stageBreakdown: StageBreakdown!
+  }
+
   type Query {
     company: CompanyInfo!
     divisions: [Division!]!
@@ -203,6 +336,12 @@ export const typeDefs = `#graphql
     studentProfile(studentId: String!): StudentProfile
     students: [StudentProfile!]!
     contactEnquiries: [ContactEnquiryItem!]!
+    adminDashboardStats: AdminDashboardStats!
+    adminListStudents(search: String, stage: Int, status: String, paymentStatus: String): [StudentProfile!]!
+    adminGetStudent(studentId: String!): StudentProfile
+    adminListAdmins: [AdminUser!]!
+    institutionApplication(applicationNumber: String!): InstitutionApplication
+    adminListInstitutionApplications(search: String, status: String): [InstitutionApplication!]!
   }
 
   type PaymentConfirmation {
@@ -217,10 +356,37 @@ export const typeDefs = `#graphql
 
   type Mutation {
     submitEnrollment(input: EnrollmentInput!): EnrollmentResponse!
+    submitInstitutionEnrollment(input: InstitutionEnrollmentInput!): InstitutionEnrollmentResponse!
     submitContactEnquiry(input: ContactInput!): ContactResponse!
     studentLogin(studentId: String!, phoneOrPin: String!): LoginResponse!
     updateStudentStage(studentId: String!, stage: Int!): StudentProfile
     rescheduleLesson(studentId: String!, date: String!, time: String!): StudentProfile
     confirmPayment(studentId: String!, referenceCode: String!, paystackRef: String!): PaymentConfirmation!
+    confirmInstitutionPayment(applicationNumber: String!, referenceCode: String!, paystackRef: String!): InstitutionPaymentConfirmation!
+    
+    # Admin Back-Office Operations
+    adminLogin(email: String!, password: String!): AdminAuthPayload!
+    adminUpdateStudentProgress(
+      studentId: String!
+      stage: Int
+      status: String
+      theoryExamScore: Int
+      mockTestStatus: String
+      paymentStatus: String
+    ): StudentProfile!
+    adminUpdateLesson(
+      studentId: String!
+      title: String!
+      date: String!
+      time: String!
+      instructor: String!
+      type: String!
+      linkOrLocation: String!
+      videoUrl: String
+      hasLiveQA: Boolean
+    ): StudentProfile!
+    adminUpdateEnquiryStatus(ticketId: String!, status: String!): ContactEnquiryItem!
+    adminUpdateCoursePrice(courseId: String!, price: Float!): Course!
+    adminUpdatePackagePrice(packageId: String!, price: Float!): PackageTier!
   }
 `;

@@ -6,8 +6,8 @@ import { FaClock, FaCheck, FaArrowRight } from 'react-icons/fa';
 const courseImages: Record<string, string> = {
   'course-beginner-license': '/images/hero-lesson.jpg',
   'course-beginner-no-license': '/images/in-car.jpg',
-  'course-polish-license': '/images/license-success.jpg',
-  'course-polish-no-license': '/images/parallax-fleet.jpg',
+  'course-polish-license': '/images/tyre-maintenance.jpg',
+  'course-polish-no-license': '/images/classroom-theory.jpg',
   'course-executive': '/images/parallax-fleet.jpg',
   'course-license-only': '/images/license-success.jpg',
 };

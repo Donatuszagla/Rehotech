@@ -6,6 +6,7 @@ import { PACKAGES_DATA } from '../../graphql/mockData';
 import { PackageTable } from '../../components/division/PackageTable';
 import { PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
 import { ScrollReveal } from '../../components/shared/ScrollReveal';
+import { FaArrowRight, FaBuilding } from 'react-icons/fa';
 
 export const PackagesPage: React.FC = () => {
   const { data, loading } = useQuery(GET_PACKAGES);
@@ -16,7 +17,7 @@ export const PackagesPage: React.FC = () => {
       {/* ── Hero Banner with Photo ─────────────────────────────────────── */}
       <section className="relative py-20 bg-gray-900 text-white overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center animate-kenburns"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/parallax-fleet.jpg')" }}
         />
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[1px]" />
@@ -25,7 +26,7 @@ export const PackagesPage: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-900/60 border border-blue-400/30 px-3.5 py-1 rounded-full inline-block mb-3">
             Accredited Tuition & Packages
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-3">
+          <h1 className="text-3xl sm:text-5xl font-extrabold mb-3">
             Transparent Driver Training Pricing
           </h1>
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
@@ -48,6 +49,29 @@ export const PackagesPage: React.FC = () => {
               <PackageTable packages={packages} />
             </ScrollReveal>
           )}
+
+          {/* ── Corporate & Institutional Callout ─────────────────────────── */}
+          <div className="mt-10 bg-blue-900 text-white rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 shadow-sm border border-blue-800">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200 bg-blue-800 px-2.5 py-0.5 rounded border border-blue-700 inline-flex items-center gap-1.5 mb-2">
+                <FaBuilding className="text-blue-300" />
+                For Companies, NGOs & Government Fleets
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">
+                Corporate & Institutional Fleet Training
+              </h3>
+              <p className="text-blue-100 text-xs sm:text-sm mt-1 max-w-xl leading-relaxed">
+                Need to train multiple personnel across different packages? Take advantage of customized package selection per trainee, tiered volume discounts up to 20%, and instant official Proforma Invoices.
+              </p>
+            </div>
+            <Link
+              to="/driving-school/register?type=institution"
+              className="px-6 py-3 bg-white hover:bg-blue-50 text-blue-900 font-bold text-xs sm:text-sm rounded-lg transition whitespace-nowrap shadow-sm flex items-center gap-2 shrink-0"
+            >
+              <span>Enroll Organization</span>
+              <FaArrowRight className="text-xs" />
+            </Link>
+          </div>
         </div>
 
         {/* ── Parallax Break (Step Ahead Style) ─────────────────────────── */}

@@ -49,6 +49,10 @@ export interface IStudent extends Document {
   // Payment tracking
   paymentStatus?: string;
   paystackReference?: string;
+  // Sponsorship (Individual vs Institution)
+  sponsorType?: 'Individual' | 'Institution';
+  companyName?: string;
+  institutionApplicationId?: string;
 }
 
 const NextLessonSchema = new Schema<INextLesson>(
@@ -108,6 +112,14 @@ const StudentSchema = new Schema<IStudent>(
     momoNumber: { type: String },
     paymentStatus: { type: String, default: 'Pending' },
     paystackReference: { type: String },
+    // Corporate / Institutional Sponsorship
+    sponsorType: {
+      type: String,
+      enum: ['Individual', 'Institution'],
+      default: 'Individual',
+    },
+    companyName: { type: String },
+    institutionApplicationId: { type: String },
   },
   { timestamps: true }
 );

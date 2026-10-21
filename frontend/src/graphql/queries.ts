@@ -151,3 +151,72 @@ export const GET_STUDENT_PROFILE = gql`
     }
   }
 `;
+
+export const GET_INSTITUTION_APPLICATION = gql`
+  query GetInstitutionApplication($applicationNumber: String!) {
+    institutionApplication(applicationNumber: $applicationNumber) {
+      id
+      applicationNumber
+      companyName
+      contactPerson
+      email
+      phone
+      whatsappNumber
+      tinNumber
+      campus
+      trainingLocationPreference
+      trainees {
+        fullName
+        email
+        phone
+        packageId
+        packageName
+        courseId
+        courseName
+        transmission
+        basePrice
+        studentId
+      }
+      traineeCount
+      subtotal
+      discountPercentage
+      discountAmount
+      totalAmountDue
+      currency
+      paymentMethod
+      paymentStatus
+      paystackReference
+      notes
+      registrationDate
+      createdAt
+    }
+  }
+`;
+
+export const ADMIN_GET_INSTITUTION_APPLICATIONS = gql`
+  query AdminGetInstitutionApplications($search: String, $status: String) {
+    adminListInstitutionApplications(search: $search, status: $status) {
+      id
+      applicationNumber
+      companyName
+      contactPerson
+      email
+      phone
+      campus
+      traineeCount
+      subtotal
+      discountPercentage
+      discountAmount
+      totalAmountDue
+      paymentStatus
+      paymentMethod
+      registrationDate
+      trainees {
+        fullName
+        packageName
+        studentId
+      }
+    }
+  }
+`;
+

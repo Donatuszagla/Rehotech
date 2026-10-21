@@ -11,6 +11,8 @@ import { Division } from '../models/Division.js';
 import { Testimonial } from '../models/Testimonial.js';
 import { FAQ } from '../models/FAQ.js';
 import { Student } from '../models/Student.js';
+import { AdminUser } from '../models/AdminUser.js';
+import { hashPassword } from '../services/authService.js';
 import {
   COMPANY_INFO,
   COURSES,
@@ -19,6 +21,7 @@ import {
   TESTIMONIALS,
   FAQS,
   INITIAL_STUDENT,
+  DEFAULT_ADMINS,
 } from './seedData.js';
 
 export async function seedDatabase(): Promise<void> {
@@ -70,6 +73,24 @@ export async function seedDatabase(): Promise<void> {
       console.log(`  ✅ Seeded demo student: ${INITIAL_STUDENT.studentId}`);
     } else {
       console.log(`  ⏭️  Demo student already exists`);
+    }
+
+    // ── Admin Staff & Instructors ──────────────────────────────────────
+    for (const adm of DEFAULT_ADMINS) {
+      const existingAdm = await AdminUser.findOne({ email: adm.email.toLowerCase() });
+      if (!existingAdm) {
+        await AdminUser.create({
+          name: adm.name,
+          email: adm.email.toLowerCase(),
+          passwordHash: hashPassword(adm.password),
+          role: adm.role,
+          phone: adm.phone,
+          isActive: true,
+        });
+        console.log(`  ✅ Seeded admin user: ${adm.email} (${adm.role})`);
+      } else {
+        console.log(`  ⏭️  Admin user already exists: ${adm.email}`);
+      }
     }
 
     console.log('🎉 MongoDB Atlas seed complete.\n');

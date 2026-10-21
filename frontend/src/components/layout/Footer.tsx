@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
               <img src="/logo.jpeg" alt="Rehotech Logo" className="h-9 w-auto object-contain rounded" />
             </div>
             <div>
-              <span className="font-extrabold text-white text-base tracking-tight block">Rehotech Ghana Ltd</span>
+              <h4 className="font-extrabold text-base tracking-tight block">Rehotech Ghana Ltd</h4>
               <span className="text-[11px] text-gray-400 font-medium">One Partner • Multiple Solutions</span>
             </div>
           </div>
@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
 
         {/* Column 2: Driving School */}
         <div>
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-gray-800 pb-2">
+          <h4 className="font-bold text-sm uppercase tracking-wider mb-4 border-b border-gray-800 pb-2">
             Driving School
           </h4>
           <ul className="space-y-2.5 text-sm">
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
 
         {/* Column 3: Company Links + Campuses */}
         <div>
-          <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-gray-800 pb-2">
+          <h4 className="font-bold text-sm uppercase tracking-wider mb-4 border-b border-gray-800 pb-2">
             Company
           </h4>
           <ul className="space-y-2.5 text-sm mb-6">
@@ -108,7 +108,7 @@ export const Footer: React.FC = () => {
             ))}
           </ul>
 
-          <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-2.5 text-gray-400">
+          <h4 className="font-bold text-xs uppercase tracking-wider mb-2.5 ">
             Active Campuses
           </h4>
           <div className="space-y-2 text-xs text-gray-400">
@@ -144,6 +144,10 @@ export const Footer: React.FC = () => {
           <span>•</span>
           <Link to="/driving-school/faq" className="hover:text-blue-400 transition-colors">
             Privacy &amp; Security Policy
+          </Link>
+          <span>•</span>
+          <Link to="/admin" className="text-gray-400 hover:text-blue-400 font-semibold transition-colors flex items-center gap-1">
+            Staff Portal
           </Link>
           <span>•</span>
           <span className="text-gray-600">Reg: DVLA-GH-RDS-049</span>

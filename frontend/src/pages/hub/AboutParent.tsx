@@ -50,16 +50,16 @@ export const AboutParent: React.FC = () => {
       {/* ── Hero Banner with Photo Background ─────────────────────────── */}
       <section className="relative py-20 bg-gray-900 text-white overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center animate-kenburns"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/parallax-fleet.jpg')" }}
         />
-        <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-slate-900/80" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-900/60 border border-blue-400/30 px-3.5 py-1 rounded-full inline-block mb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-200 bg-blue-900/60 border border-blue-400/30 px-3.5 py-1 rounded-full inline-block mb-3">
             REHOTECH — FROM YOUR FIRST DRIVE TO EVERY TURN IN LIFE
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-2">
+          <h1 className="text-3xl sm:text-5xl font-extrabold mb-2">
             One Partner. Multiple Solutions.<br />A Lifetime of Support.
           </h1>
           <p className="text-xs sm:text-sm font-semibold text-blue-200 tracking-wide uppercase mb-4">
@@ -83,7 +83,7 @@ export const AboutParent: React.FC = () => {
             </h2>
           </div>
 
-          <p className="font-medium text-gray-900 text-base sm:text-lg border-l-4 border-blue-700 pl-4 py-1.5 bg-blue-50/50 rounded-r">
+          <p className="font-medium text-gray-900 text-base sm:text-lg  border-blue-700 pl-4 py-1.5 bg-blue-50/50 rounded-r">
             Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses.
           </p>
 

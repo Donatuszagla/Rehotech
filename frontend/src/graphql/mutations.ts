@@ -78,3 +78,44 @@ export const CONFIRM_PAYMENT = gql`
   }
 `;
 
+export const SUBMIT_INSTITUTION_ENROLLMENT = gql`
+  mutation SubmitInstitutionEnrollment($input: InstitutionEnrollmentInput!) {
+    submitInstitutionEnrollment(input: $input) {
+      success
+      applicationNumber
+      referenceCode
+      message
+      traineeCount
+      subtotal
+      discountPercentage
+      discountAmount
+      totalAmountDue
+      currency
+      createdStudentIds
+    }
+  }
+`;
+
+export const CONFIRM_INSTITUTION_PAYMENT = gql`
+  mutation ConfirmInstitutionPayment(
+    $applicationNumber: String!
+    $referenceCode: String!
+    $paystackRef: String!
+  ) {
+    confirmInstitutionPayment(
+      applicationNumber: $applicationNumber
+      referenceCode: $referenceCode
+      paystackRef: $paystackRef
+    ) {
+      success
+      applicationNumber
+      referenceCode
+      message
+      paymentStatus
+      smsStatus
+      emailStatus
+    }
+  }
+`;
+
+

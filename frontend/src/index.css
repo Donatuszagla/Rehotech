@@ -20,10 +20,6 @@
     @apply font-bold;
     color: #FBBF24;
   }
-
-  .text-accent {
-    color: #FBBF24;
-  }
 }
 
 @layer utilities {
@@ -52,49 +48,21 @@
   background-size: cover;
 }
 
-@keyframes kenburns {
-  0% {
-    transform: scale(1) translate(0, 0);
-  }
-
-  50% {
-    transform: scale(1.06) translate(-1%, -1%);
-  }
-
-  100% {
-    transform: scale(1) translate(0, 0);
-  }
-}
-
-.animate-kenburns {
-  animation: kenburns 16s ease-in-out infinite alternate;
-}
-
-/* ── Professional Micro-Interactions (Clickable & Unclickable) ──── */
+/* ── Clean Card Interactions ──── */
 .pro-card-hover {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .pro-card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.09), 0 6px 12px -4px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .pro-subtle-lift {
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .pro-subtle-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.07);
-}
-
-.pro-badge-hover {
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease;
-}
-
-.pro-badge-hover:hover {
-  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* ── Shimmer Wireframe Skeleton Loading ─────────────────────────── */
@@ -118,7 +86,7 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
 
   to {
@@ -128,68 +96,7 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* ── Roadway & Car Animations ───────────────────────────────────── */
-@keyframes roadScroll {
-  0% {
-    background-position: 0 0;
-  }
-
-  100% {
-    background-position: -80px 0;
-  }
-}
-
-.animate-road-scroll {
-  animation: roadScroll 1.2s linear infinite;
-}
-
-@keyframes carSuspension {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-1.5px);
-  }
-}
-
-.animate-car-suspension {
-  animation: carSuspension 0.8s ease-in-out infinite;
-}
-
-@keyframes wheelSpin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-wheel-spin {
-  animation: wheelSpin 0.5s linear infinite;
-}
-
-@keyframes carHeadlightGlow {
-
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-
-  50% {
-    opacity: 0.95;
-  }
-}
-
-.animate-headlight-glow {
-  animation: carHeadlightGlow 2s ease-in-out infinite;
+  animation: fadeInUp 0.4s ease-out both;
 }
 
 /* Scrollbar */

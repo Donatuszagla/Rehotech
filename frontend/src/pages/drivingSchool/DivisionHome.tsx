@@ -9,7 +9,6 @@ import { TestimonialCarousel } from '../../components/shared/TestimonialCarousel
 import { FAQAccordion } from '../../components/shared/FAQAccordion';
 import { CourseCard } from '../../components/division/CourseCard';
 import { PackageTable } from '../../components/division/PackageTable';
-import { AnimatedRoadwayCar } from '../../components/division/AnimatedRoadwayCar';
 import { ScrollReveal } from '../../components/shared/ScrollReveal';
 import { CourseCardSkeleton, PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
 import { FaPhoneAlt, FaWhatsapp, FaArrowRight, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
@@ -42,7 +41,7 @@ export const DivisionHome: React.FC = () => {
       ctaLink: '/driving-school/packages',
     },
     {
-      image: '/images/in-car.jpg',
+      image: '/images/classroom-theory.jpg',
       tagline: 'Step-by-Step Patient Instruction',
       title: 'Master Road Safety, Defensive Driving & Parking Skills',
       subtitle:
@@ -57,7 +56,7 @@ export const DivisionHome: React.FC = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
+    }, 10000);
     return () => clearInterval(interval);
   }, [heroSlides.length]);
 
@@ -71,51 +70,50 @@ export const DivisionHome: React.FC = () => {
 
   return (
     <div className="bg-white">
-      {/* ── 1. ANIMATED HERO SLIDER WITH KEN-BURNS ZOOM ─────────────────── */}
+      {/* ── 1. HERO SLIDER ────────────────────────────────────────────── */}
       <section className="relative h-[560px] sm:h-[620px] lg:h-[660px] overflow-hidden bg-gray-900 text-white">
         {heroSlides.map((slide, idx) => {
           const isCurrent = idx === activeSlide;
           return (
             <div
               key={idx}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isCurrent ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${isCurrent ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
                 }`}
             >
-              {/* Background Image with Ken Burns Zoom Effect */}
+              {/* Background Image */}
               <div
-                className={`absolute inset-0 bg-cover bg-center ${isCurrent ? 'animate-kenburns' : ''
-                  }`}
+                className="absolute inset-0 bg-cover bg-center"
                 style={{ backgroundImage: `url(${slide.image})` }}
               />
 
-              {/* Dark Gradient Overlay for Maximum Text Legibility */}
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-950/80 to-slate-900/60" />
+              {/* Clean Dark Overlay for Text Legibility */}
+              <div className="absolute inset-0 bg-slate-900/80" />
 
               {/* Slide Content */}
               <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-8 flex flex-col justify-center">
                 <div className="max-w-2xl space-y-4">
-                  <span className="inline-block bg-blue-700 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded shadow-sm">
+                  <span className="inline-block bg-blue-700 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded">
                     {slide.tagline}
                   </span>
 
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-white drop-shadow-sm">
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
                     {slide.title}
                   </h1>
 
-                  <p className="text-blue-100 text-sm sm:text-base sm:leading-relaxed max-w-xl drop-shadow">
+                  <p className="text-gray-200 text-sm sm:text-base sm:leading-relaxed max-w-xl">
                     {slide.subtitle}
                   </p>
 
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <Link
                       to={slide.ctaLink}
-                      className="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3.5 rounded text-sm transition shadow-md"
+                      className="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3.5 rounded text-sm transition"
                     >
                       {slide.ctaText}
                     </Link>
                     <Link
                       to="/driving-school/courses"
-                      className="bg-white/10 hover:bg-white/20 text-white border border-white/40 font-semibold px-6 py-3.5 rounded text-sm transition backdrop-blur-sm"
+                      className="bg-white/10 hover:bg-white/20 text-white border border-white/40 font-semibold px-6 py-3.5 rounded text-sm transition"
                     >
                       Courses & Fees
                     </Link>
@@ -123,13 +121,13 @@ export const DivisionHome: React.FC = () => {
                       href="https://wa.me/233243744631"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3.5 rounded text-sm transition shadow-md"
+                      className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3.5 rounded text-sm transition"
                     >
                       <FaWhatsapp className="text-base" /> WhatsApp
                     </a>
                   </div>
 
-                  <div className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 text-xs text-blue-200">
+                  <div className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 text-xs text-gray-300">
                     <span>✓ DVLA Certified Instructors</span>
                     <span>✓ Modern Training Fleet</span>
                     <span>✓ High First-Time Pass Rate</span>
@@ -163,7 +161,7 @@ export const DivisionHome: React.FC = () => {
             <button
               key={i}
               onClick={() => setActiveSlide(i)}
-              className={`h-2.5 rounded-full transition-all ${activeSlide === i ? 'w-8 bg-blue-500' : 'w-2.5 bg-white/50 hover:bg-white/80'
+              className={`h-2 rounded-full transition-all ${activeSlide === i ? 'w-6 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
                 }`}
               aria-label={`Go to slide ${i + 1}`}
             />
@@ -173,9 +171,6 @@ export const DivisionHome: React.FC = () => {
 
       {/* ── 2. TRUST CARDS STRIP ────────────────────────────────────────── */}
       <TrustCardsStrip />
-
-      {/* ── 2B. INTERACTIVE ANIMATED ROADWAY CAR OVERVIEW ──────────────── */}
-      <AnimatedRoadwayCar />
 
       {/* ── 3. ABOUT / PHOTO HIGHLIGHT SECTION ──────────────────────────── */}
       <section className="py-16 bg-white border-t border-gray-100">
@@ -264,7 +259,7 @@ export const DivisionHome: React.FC = () => {
             Trusted by Learners Across Ghana
           </span>
 
-          <h2 className=" text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 max-w-3xl mx-auto leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 max-w-3xl mx-auto leading-tight">
             Saving Lives Through Quality Driver Education
           </h2>
 
@@ -458,7 +453,7 @@ export const DivisionHome: React.FC = () => {
         <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[2px]" />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-8">
-          <h2 className=" text-3xl sm:text-4xl font-bold mb-3">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3">
             Ready to Get Behind the Wheel?
           </h2>
           <p className="text-blue-100 text-sm sm:text-base mb-6 max-w-xl mx-auto">
