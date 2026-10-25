@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LicensingProcessSteps } from '../../components/shared/LicensingProcessSteps';
-import { FaIdCard, FaCheckCircle, FaEye, FaFileAlt } from 'react-icons/fa';
+import { FaIdCard, FaUser, FaEye, FaFileAlt } from 'react-icons/fa';
 
 export const EnrollmentGuide: React.FC = () => {
   const requirements = [
@@ -14,7 +14,7 @@ export const EnrollmentGuide: React.FC = () => {
     {
       title: 'Age Requirement',
       desc: 'At least 18 years old for a Class B private driver’s license.',
-      icon: FaCheckCircle,
+      icon: FaUser,
     },
     {
       title: 'Certified Eye Test',

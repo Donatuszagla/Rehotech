@@ -92,11 +92,20 @@ export const HubHome: React.FC = () => {
                 </Link>
               </div>
 
-              {/* Minimal Trust Checks */}
+              {/* Minimal Trust Indicators */}
               <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-5 text-xs text-gray-500">
-                <span>✓ DVLA-Accredited Curriculum</span>
-                <span>✓ Accra &amp; Kumasi Campuses</span>
-                <span>✓ Complete Licensing Support</span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  DVLA-Accredited Curriculum
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  Accra &amp; Kumasi Campuses
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  Complete Licensing Support
+                </span>
               </div>
             </motion.div>
 
@@ -153,8 +162,8 @@ export const HubHome: React.FC = () => {
             </p>
           </div>
 
-          {/* Square Center-Aligned Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+          {/* Left-Aligned Divisions Grid with Full-Width Images */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {divisions.map((d, idx) => (
               <motion.div
                 key={d.name}
@@ -163,46 +172,53 @@ export const HubHome: React.FC = () => {
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -6 }}
-                className="aspect-square flex flex-col items-center justify-between text-center p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
+                className="flex flex-col justify-between text-left items-start bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-700 hover:shadow-md transition-all duration-300 group w-full"
               >
-                {/* Centered Image (Square/Circular Frame) */}
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gray-200 mx-auto shrink-0 group-hover:scale-105 transition-transform duration-500">
+                {/* Full Width Image */}
+                <div className="w-full h-48 sm:h-52 overflow-hidden relative shrink-0">
                   <img
                     src={d.image}
                     alt={d.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute top-3 left-3">
+                    <span className="text-[10px] font-semibold text-white bg-gray-900/80 backdrop-blur-sm px-2.5 py-1 rounded">
+                      Division 0{idx + 1}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Centered Title & Text */}
-                <div className="w-full my-2">
-                  <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1 group-hover:text-blue-700 transition-colors line-clamp-1">
-                    {d.name}
-                  </h3>
-                  <p className="text-xs text-gray-500 leading-relaxed max-w-[240px] mx-auto line-clamp-2">
-                    {d.desc}
-                  </p>
-                </div>
+                {/* Left-Aligned Information */}
+                <div className="p-5 sm:p-6 w-full flex-1 flex flex-col justify-between items-start text-left">
+                  <div className="w-full">
+                    <h3 className="font-bold text-gray-900 text-base sm:text-lg mb-1.5 group-hover:text-blue-700 transition-colors line-clamp-1">
+                      {d.name}
+                    </h3>
+                    <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
+                      {d.desc}
+                    </p>
+                  </div>
 
-                {/* Centered Action Link */}
-                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center">
-                  {d.active ? (
-                    <Link
-                      to={d.path}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
-                    >
-                      <span>Enter Driving School</span>
-                      <FaArrowRight className="text-[9px]" />
-                    </Link>
-                  ) : (
-                    <Link
-                      to={d.path}
-                      className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-blue-700 font-medium"
-                    >
-                      <span>Inquire About Service</span>
-                      <FaArrowRight className="text-[9px]" />
-                    </Link>
-                  )}
+                  {/* Left-Aligned Action Link */}
+                  <div className="w-full pt-3 border-t border-gray-100 flex items-center justify-start">
+                    {d.active ? (
+                      <Link
+                        to={d.path}
+                        className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold py-2 px-4 rounded transition shadow-sm"
+                      >
+                        <span>Enter Driving School</span>
+                        <FaArrowRight className="text-[9px]" />
+                      </Link>
+                    ) : (
+                      <Link
+                        to={d.path}
+                        className="inline-flex items-center gap-1.5 text-xs text-blue-700 hover:text-blue-800 font-semibold hover:underline"
+                      >
+                        <span>Inquire About Service</span>
+                        <FaArrowRight className="text-[9px]" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -237,8 +253,8 @@ export const HubHome: React.FC = () => {
 
               {/* Stevens-Inspired 70% Deposit Floating Badge */}
               <div className="absolute -bottom-4 right-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-2.5 z-10">
-                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs">
-                  ✓
+                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+                  ★
                 </div>
                 <div>
                   <div className="text-xs font-bold text-gray-900">70% Down Payment</div>
@@ -273,7 +289,7 @@ export const HubHome: React.FC = () => {
                   'Assistance with medical eye exams and official licensing',
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2.5 text-xs text-gray-700">
-                    <span className="text-blue-700 font-bold">✓</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}

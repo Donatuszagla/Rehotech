@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PackageTier } from '../../graphql/mockData';
-import { FaCheck, FaTimes, FaArrowRight } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 
 export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }) => {
   const [activeTab, setActiveTab] = useState<'standard' | 'student' | 'license-only'>('standard');
@@ -113,7 +113,7 @@ export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }
                   <div className="space-y-1.5 my-4 text-xs text-gray-600 max-w-[240px] text-left">
                     {pkg.inclusions.slice(0, 3).map((inc, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <FaCheck className="text-blue-700 mt-1 text-[9px] shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1.5 shrink-0" />
                         <span className="line-clamp-1">{inc}</span>
                       </div>
                     ))}

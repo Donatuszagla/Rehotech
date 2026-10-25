@@ -7,6 +7,7 @@ import {
   FaEnvelope,
   FaSync,
 } from 'react-icons/fa';
+import { motion } from 'framer-motion';
 
 export const AdminEnquiries: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<string>('All');
@@ -39,23 +40,31 @@ export const AdminEnquiries: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs"
+      >
         <div>
-          <h1 className="text-xl font-bold text-gray-900">
-            Customer Inquiries &amp; Admission Tickets
+          <span className="text-[10px] font-semibold text-blue-700 uppercase tracking-wider block mb-1">
+            Support Desk
+          </span>
+          <h1 className="text-xl font-bold text-gray-900 tracking-tight">
+            Inquiries &amp; Tickets
           </h1>
-          <p className="text-xs text-gray-500">
-            Review and respond to messages submitted through the public website contact forms.
+          <p className="text-xs text-gray-500 mt-0.5">
+            Website inquiries and admission request tickets.
           </p>
         </div>
 
         <button
           onClick={() => refetch()}
-          className="self-start sm:self-auto px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded text-xs font-medium transition inline-flex items-center gap-1.5"
+          className="self-start sm:self-auto px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg text-xs font-medium transition inline-flex items-center gap-1.5"
         >
-          <FaSync className={loading ? 'animate-spin' : ''} /> Refresh Tickets
+          <FaSync className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
-      </div>
+      </motion.div>
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-1.5">
@@ -63,9 +72,9 @@ export const AdminEnquiries: React.FC = () => {
           <button
             key={st}
             onClick={() => setStatusFilter(st)}
-            className={`px-3 py-1.5 rounded text-xs transition ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
               statusFilter === st
-                ? 'bg-blue-700 text-white font-semibold'
+                ? 'bg-blue-700 text-white font-semibold shadow-2xs'
                 : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
             }`}
           >
@@ -75,7 +84,7 @@ export const AdminEnquiries: React.FC = () => {
       </div>
 
       {/* Inquiries Table / List */}
-      <div className="bg-white rounded border border-gray-200 divide-y divide-gray-100">
+      <div className="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100 shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-8 text-center text-gray-500 text-xs">
             Loading inquiries...

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useQuery } from '@apollo/client';
 import { GET_DIVISIONS } from '../../graphql/queries';
 import { DIVISIONS_DATA, Division } from '../../graphql/mockData';
-import { FaArrowRight, FaCheck } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 
 const divisionImages: Record<string, string> = {
   'driving-school': '/images/ghana-driver-training.jpg',
@@ -34,8 +34,8 @@ export const Businesses: React.FC = () => {
           </p>
         </div>
 
-        {/* Square Center-Aligned Division Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14 justify-center">
+        {/* Left-Aligned Division Cards Grid with Full-Width Images */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           {divisions.map((div, idx) => {
             const isDrivingSchool = div.slug === 'driving-school';
             const image = divisionImages[div.slug] || '/images/ghana-fleet-facility.jpg';
@@ -49,51 +49,54 @@ export const Businesses: React.FC = () => {
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -6 }}
-                className="aspect-square flex flex-col items-center justify-between text-center p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
+                className="flex flex-col justify-between text-left items-start bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-700 hover:shadow-md transition-all duration-300 group w-full"
               >
-                {/* Centered Image (Square/Circular Frame) */}
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gray-200 mx-auto shrink-0 group-hover:scale-105 transition-transform duration-500">
+                {/* Full Width Image */}
+                <div className="w-full h-48 sm:h-52 overflow-hidden relative shrink-0">
                   <img
                     src={image}
                     alt={div.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute top-3 left-3">
+                    <span className="text-[10px] font-semibold text-white bg-gray-900/80 backdrop-blur-sm px-2.5 py-1 rounded">
+                      Division 0{idx + 1}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Centered Content */}
-                <div className="w-full my-2">
-                  <span className="text-[10px] font-semibold text-blue-700 uppercase tracking-wider block mb-1">
-                    Division 0{idx + 1}
-                  </span>
+                {/* Left-Aligned Content */}
+                <div className="p-5 sm:p-6 w-full flex-1 flex flex-col justify-between items-start text-left">
+                  <div className="w-full">
+                    <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-blue-700 transition-colors line-clamp-1 mb-1.5">
+                      {div.name}
+                    </h3>
 
-                  <h3 className="text-sm sm:text-base font-bold text-gray-900 group-hover:text-blue-700 transition-colors line-clamp-1 mb-1">
-                    {div.name}
-                  </h3>
+                    <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
+                      {div.fullDescription}
+                    </p>
+                  </div>
 
-                  <p className="text-xs text-gray-500 leading-relaxed max-w-[240px] mx-auto line-clamp-2">
-                    {div.fullDescription}
-                  </p>
-                </div>
-
-                {/* Centered Action Link */}
-                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center">
-                  {isDrivingSchool ? (
-                    <Link
-                      to="/driving-school"
-                      className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-4 py-2 rounded transition shadow-sm"
-                    >
-                      <span>Visit Driving School</span>
-                      <FaArrowRight className="text-[9px]" />
-                    </Link>
-                  ) : (
-                    <Link
-                      to={`/contact?service=${div.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs text-blue-700 font-semibold hover:underline"
-                    >
-                      <span>Inquire About Service</span>
-                      <FaArrowRight className="text-[9px]" />
-                    </Link>
-                  )}
+                  {/* Left-Aligned Action Link */}
+                  <div className="w-full pt-3 border-t border-gray-100 flex items-center justify-start">
+                    {isDrivingSchool ? (
+                      <Link
+                        to="/driving-school"
+                        className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-4 py-2 rounded transition shadow-sm"
+                      >
+                        <span>Visit Driving School</span>
+                        <FaArrowRight className="text-[9px]" />
+                      </Link>
+                    ) : (
+                      <Link
+                        to={`/contact?service=${div.slug}`}
+                        className="inline-flex items-center gap-1.5 text-xs text-blue-700 font-semibold hover:underline"
+                      >
+                        <span>Inquire About Service</span>
+                        <FaArrowRight className="text-[9px]" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             );

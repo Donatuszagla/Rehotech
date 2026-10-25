@@ -10,6 +10,7 @@ import {
   FaSync,
   FaTimes,
 } from 'react-icons/fa';
+import { motion } from 'framer-motion';
 
 export const AdminContent: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'courses' | 'packages' | 'faqs'>('courses');
@@ -75,23 +76,31 @@ export const AdminContent: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs"
+      >
         <div>
-          <h1 className="text-xl font-bold text-gray-900">
-            Course Catalog &amp; Package Pricing Manager
+          <span className="text-[10px] font-semibold text-blue-700 uppercase tracking-wider block mb-1">
+            Catalog Manager
+          </span>
+          <h1 className="text-xl font-bold text-gray-900 tracking-tight">
+            Pricing &amp; Course Catalog
           </h1>
-          <p className="text-xs text-gray-500">
-            Directly update driving course fees and package rates published on the student portal and enrollment forms.
+          <p className="text-xs text-gray-500 mt-0.5">
+            Manage published tuition fees and package rates.
           </p>
         </div>
 
         <button
           onClick={() => refetch()}
-          className="self-start sm:self-auto px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded text-xs font-medium transition inline-flex items-center gap-1.5"
+          className="self-start sm:self-auto px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg text-xs font-medium transition inline-flex items-center gap-1.5"
         >
           <FaSync className={loading ? 'animate-spin' : ''} /> Refresh Catalog
         </button>
-      </div>
+      </motion.div>
 
       {notification && (
         <div className="p-2.5 bg-green-50 border border-green-200 text-green-700 rounded text-xs font-medium">

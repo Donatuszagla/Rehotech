@@ -4,6 +4,7 @@ import { useMutation } from '@apollo/client';
 import { ADMIN_LOGIN } from '../../graphql/adminQueries';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { FaLock, FaEnvelope, FaShieldAlt } from 'react-icons/fa';
+import { motion } from 'framer-motion';
 
 export const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -50,24 +51,29 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 font-sans text-gray-800">
+    <div className="min-h-screen bg-white flex flex-col justify-center py-12 px-4 sm:px-6 font-sans text-gray-800">
       <div className="max-w-md w-full mx-auto">
         {/* Institutional Branding */}
-        <div className="bg-white border border-gray-200 rounded p-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="bg-white border border-gray-200 rounded-2xl p-8 text-center shadow-xs"
+        >
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded">
-              Rehotech Ghana Limited
+              Rehotech Ghana Ltd
             </span>
-            <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
+            <span className="text-xs font-medium text-gray-500 bg-gray-50 px-2 py-0.5 rounded border border-gray-200">
               Staff Portal
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">
+          <h1 className="text-2xl font-extrabold text-gray-900 mb-1 tracking-tight">
             Administrative Sign In
           </h1>
           <p className="text-xs text-gray-500 mb-6">
-            Authorized access for driving school instructors, administrators, and admissions staff.
+            Authorized staff portal for operations and instructors.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4 text-left">
@@ -158,7 +164,7 @@ export const AdminLogin: React.FC = () => {
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div className="mt-4 text-center text-xs text-gray-500">
           <Link to="/" className="text-gray-600 hover:text-blue-700 transition">

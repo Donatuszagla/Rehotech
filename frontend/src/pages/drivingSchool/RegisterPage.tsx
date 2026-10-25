@@ -15,12 +15,10 @@ import {
 } from '../../graphql/mockData';
 import { usePaystackPayment } from 'react-paystack';
 import {
-  FaCheckCircle,
   FaUpload,
   FaTrash,
   FaPhoneAlt,
   FaExclamationCircle,
-  FaCheck,
   FaIdCard,
   FaUserShield,
   FaCreditCard,
@@ -36,6 +34,7 @@ import {
   FaBuilding,
 } from 'react-icons/fa';
 import { CorporateRegistrationFlow } from '../../components/division/CorporateRegistrationFlow';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export const RegisterPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -592,27 +591,37 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="py-12 bg-gray-50 min-h-screen">
+    <div className="py-12 bg-white min-h-screen">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Page Header */}
-        <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="text-center mb-8"
+        >
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
             Student Admissions
           </span>
-          <h1 className="text-3xl font-bold text-gray-900 mt-3 mb-2">
-            Online Registration Form
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-2.5 mb-1.5 tracking-tight">
+            Online Registration
           </h1>
-          <p className="text-gray-600 text-sm">
-            Please fill in your details accurately to register for classes. Need help? Call{' '}
-            <a href="tel:0243744631" className="text-blue-700 font-bold hover:underline">
+          <p className="text-gray-500 text-xs sm:text-sm">
+            Complete your enrollment details below. Need help? Call{' '}
+            <a href="tel:0243744631" className="text-blue-700 font-semibold hover:underline">
               024 374 4631
             </a>
           </p>
-        </div>
+        </motion.div>
 
         {/* Application Category Toggle */}
-        <div className="flex justify-center mb-8">
-          <div className="bg-gray-200/90 p-1 rounded-xl flex gap-1 shadow-inner max-w-md w-full border border-gray-300/70">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.05 }}
+          className="flex justify-center mb-8"
+        >
+          <div className="bg-gray-100 p-1 rounded-xl flex gap-1 shadow-inner max-w-md w-full border border-gray-200">
             <button
               type="button"
               onClick={() => {
@@ -655,7 +664,7 @@ export const RegisterPage: React.FC = () => {
               </span>
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {applicantType === 'institution' ? (
           <CorporateRegistrationFlow
@@ -668,48 +677,58 @@ export const RegisterPage: React.FC = () => {
         ) : (
           <>
             {/* Enrollment Step Indicator */}
-            <div className="mb-8">
-          <div className="grid grid-cols-3 gap-2 text-center text-xs">
-            <div
-              className={`p-2.5 rounded border font-semibold transition ${
-                paymentStep === 'form'
-                  ? 'border-blue-700 bg-blue-50/50 text-blue-900'
-                  : 'border-gray-200 bg-gray-50 text-gray-700'
-              }`}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.1 }}
+              className="mb-8"
             >
-              <span className="block text-[10px] text-gray-400">Step 1</span>
-              <span>1. Application Details</span>
-            </div>
+              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div
+                  className={`p-2.5 rounded-xl border font-semibold transition ${
+                    paymentStep === 'form'
+                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
+                      : 'border-gray-200 bg-white text-gray-700'
+                  }`}
+                >
+                  <span className="block text-[10px] text-gray-400">Step 1</span>
+                  <span>1. Details</span>
+                </div>
 
-            <div
-              className={`p-2.5 rounded border font-semibold transition ${
-                paymentStep === 'payment'
-                  ? 'border-blue-700 bg-blue-50/50 text-blue-900'
-                  : paymentStep === 'success'
-                  ? 'border-gray-200 bg-gray-50 text-gray-700'
-                  : 'border-gray-200 bg-white text-gray-400'
-              }`}
-            >
-              <span className="block text-[10px] text-gray-400">Step 2</span>
-              <span>2. Online Payment</span>
-            </div>
+                <div
+                  className={`p-2.5 rounded-xl border font-semibold transition ${
+                    paymentStep === 'payment'
+                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
+                      : paymentStep === 'success'
+                      ? 'border-gray-200 bg-white text-gray-700'
+                      : 'border-gray-200 bg-white text-gray-400'
+                  }`}
+                >
+                  <span className="block text-[10px] text-gray-400">Step 2</span>
+                  <span>2. Payment</span>
+                </div>
 
-            <div
-              className={`p-2.5 rounded border font-semibold transition ${
-                paymentStep === 'success'
-                  ? 'border-blue-700 bg-blue-50/50 text-blue-900'
-                  : 'border-gray-200 bg-white text-gray-400'
-              }`}
-            >
-              <span className="block text-[10px] text-gray-400">Step 3</span>
-              <span>3. Confirmation & Logins</span>
-            </div>
-          </div>
-        </div>
+                <div
+                  className={`p-2.5 rounded-xl border font-semibold transition ${
+                    paymentStep === 'success'
+                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
+                      : 'border-gray-200 bg-white text-gray-400'
+                  }`}
+                >
+                  <span className="block text-[10px] text-gray-400">Step 3</span>
+                  <span>3. Portal Access</span>
+                </div>
+              </div>
+            </motion.div>
 
         {/* Step 2: Paystack Online Payment Screen */}
         {paymentStep === 'payment' && submissionResult && (
-          <div className="bg-white border border-gray-200 rounded p-6 sm:p-8 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35 }}
+            className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs"
+          >
             <div className="border-b border-gray-200 pb-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 block mb-1">
                 Step 2: Tuition Payment
@@ -841,12 +860,17 @@ export const RegisterPage: React.FC = () => {
             <div className="text-center text-xs text-gray-400 pt-2 border-t border-gray-100">
               Secured through Paystack payment gateway. Official DVLA receipt generated upon confirmation.
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Step 3: Success & Credentials Dispatched Screen */}
         {paymentStep === 'success' && submissionResult && (
-          <div className="bg-white border border-gray-200 rounded p-6 sm:p-8 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35 }}
+            className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6 text-center shadow-xs"
+          >
             <div className="border-b border-gray-200 pb-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 block mb-1">
                 Step 3: Registration Confirmed
@@ -950,15 +974,18 @@ export const RegisterPage: React.FC = () => {
                 Return to Driving School
               </Link>
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Step 1: Main Registration Form with Custom Validation */}
         {paymentStep === 'form' && (
-          <form
+          <motion.form
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
             onSubmit={handleSubmit}
             noValidate
-            className="bg-white border border-gray-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-8"
+            className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-8"
           >
             {/* Inline Error Banner */}
             {submitError && (
@@ -1593,7 +1620,7 @@ export const RegisterPage: React.FC = () => {
                 </button>
               </div>
             </div>
-          </form>
+          </motion.form>
         )}
           </>
         )}

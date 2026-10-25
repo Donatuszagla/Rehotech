@@ -64,8 +64,8 @@ export const AboutParent: React.FC = () => {
 
               {/* Floating Badge */}
               <div className="absolute -bottom-4 -left-4 sm:left-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-2.5 z-10">
-                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs">
-                  ✓
+                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+                  ★
                 </div>
                 <div>
                   <div className="text-xs font-bold text-gray-900">Operating Since 2016</div>
@@ -185,10 +185,19 @@ export const AboutParent: React.FC = () => {
                 We empower learners of all experience levels with patient instruction, modern dual-control training vehicles, and comprehensive DVLA test guidance.
               </p>
 
-              <div className="space-y-2 pt-2 text-xs text-gray-600">
-                <p>✓ 98% first-time pass rate on statutory DVLA computerized exams</p>
-                <p>✓ 70% initial deposit option to begin classes immediately</p>
-                <p>✓ Active centers in Kumasi, Accra, Takoradi, and Nkawkaw</p>
+              <div className="space-y-2.5 pt-2 text-xs text-gray-600">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <span>98% first-time pass rate on statutory DVLA computerized exams</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <span>70% initial deposit option to begin classes immediately</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <span>Active centers in Kumasi, Accra, Takoradi, and Nkawkaw</span>
+                </div>
               </div>
 
               <div className="pt-3">

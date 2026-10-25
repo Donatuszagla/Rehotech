@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FaCheckCircle,
   FaArrowRight,
   FaCar,
   FaGraduationCap,
@@ -241,8 +240,8 @@ export const AnimatedRoadwayCar: React.FC = () => {
                 <span className="text-xs text-gray-500 font-medium">
                   Timeline: <strong>{activeStage.duration}</strong>
                 </span>
-                <span className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded font-semibold flex items-center gap-1">
-                  <FaCheckCircle className="text-[10px]" />
+                <span className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded font-semibold flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
                   {activeStage.keyHighlight}
                 </span>
               </div>
@@ -267,7 +266,7 @@ export const AnimatedRoadwayCar: React.FC = () => {
                       key={idx}
                       className="flex items-start gap-2 text-gray-700 font-medium bg-slate-50 border border-gray-100 rounded-lg p-2.5"
                     >
-                      <FaCheckCircle className="text-blue-700 shrink-0 mt-0.5 text-xs" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0 mt-1" />
                       <span>{comp}</span>
                     </div>
                   ))}

@@ -12,7 +12,7 @@ import { CourseCard } from '../../components/division/CourseCard';
 import { PackageTable } from '../../components/division/PackageTable';
 import { ScrollReveal } from '../../components/shared/ScrollReveal';
 import { CourseCardSkeleton, PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
-import { FaPhoneAlt, FaWhatsapp, FaArrowRight, FaShieldAlt, FaCar, FaClock, FaCheckCircle } from 'react-icons/fa';
+import { FaPhoneAlt, FaWhatsapp, FaArrowRight, FaShieldAlt, FaCar, FaClock } from 'react-icons/fa';
 
 export const DivisionHome: React.FC = () => {
   const { data: coursesData, loading: coursesLoading } = useQuery(GET_COURSES);
@@ -69,11 +69,20 @@ export const DivisionHome: React.FC = () => {
                 </a>
               </div>
 
-              {/* Minimal Trust Checks */}
-              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-5 text-xs text-gray-500">
-                <span>✓ DVLA Certified Instructors</span>
-                <span>✓ 70% Initial Deposit Available</span>
-                <span>✓ High First-Time Pass Rate</span>
+              {/* Minimal Trust Indicators */}
+              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-3 text-xs text-gray-500">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <span>DVLA Certified Instructors</span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <span>70% Initial Deposit Available</span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <span>High First-Time Pass Rate</span>
+                </span>
               </div>
             </motion.div>
 
@@ -149,7 +158,7 @@ export const DivisionHome: React.FC = () => {
                   'Campus pickup and flexible morning, afternoon, and weekend slots',
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2.5 text-xs text-gray-700">
-                    <span className="text-blue-700 font-bold">✓</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}

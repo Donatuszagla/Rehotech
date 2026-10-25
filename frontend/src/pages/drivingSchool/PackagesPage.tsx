@@ -6,7 +6,7 @@ import { GET_PACKAGES } from '../../graphql/queries';
 import { PACKAGES_DATA } from '../../graphql/mockData';
 import { PackageTable } from '../../components/division/PackageTable';
 import { PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
-import { FaArrowRight, FaCheck } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 
 export const PackagesPage: React.FC = () => {
   const { data, loading } = useQuery(GET_PACKAGES);
@@ -72,8 +72,8 @@ export const PackagesPage: React.FC = () => {
 
               {/* Floating Badge (Stevens-Style 70% Down Payment) */}
               <div className="absolute -bottom-4 -left-4 sm:left-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-2.5 z-10">
-                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs">
-                  ✓
+                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+                  ★
                 </div>
                 <div>
                   <div className="text-xs font-bold text-gray-900">70% Initial Deposit</div>
@@ -127,16 +127,16 @@ export const PackagesPage: React.FC = () => {
             Payment Options &amp; Transparency
           </h3>
           <div className="space-y-2 text-xs text-gray-600 max-w-xl mx-auto">
-            <div className="flex items-center gap-2">
-              <FaCheck className="text-blue-700 text-[10px] shrink-0" />
+            <div className="flex items-center gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
               <span>Flexible installment payments available via Ghana Mobile Money (MTN, Telecel, AT) or cash.</span>
             </div>
-            <div className="flex items-center gap-2">
-              <FaCheck className="text-blue-700 text-[10px] shrink-0" />
+            <div className="flex items-center gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
               <span>Full fee covers study materials, theory lectures, in-car fuel, and practical instructor time.</span>
             </div>
-            <div className="flex items-center gap-2">
-              <FaCheck className="text-blue-700 text-[10px] shrink-0" />
+            <div className="flex items-center gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
               <span>Official payment receipts issued instantly for personal or company records.</span>
             </div>
           </div>

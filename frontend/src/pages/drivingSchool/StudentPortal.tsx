@@ -15,7 +15,6 @@ import {
   FaClock,
   FaFileDownload,
   FaTimes,
-  FaCheck
 } from 'react-icons/fa';
 
 export const StudentPortal: React.FC = () => {

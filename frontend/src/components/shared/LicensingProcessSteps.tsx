@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaIdCard, FaBook, FaCar, FaAward, FaCheckCircle } from 'react-icons/fa';
+import { FaArrowRight, FaIdCard, FaBook, FaCar, FaAward, FaDesktop } from 'react-icons/fa';
 
 export const LicensingProcessSteps: React.FC = () => {
   const steps = [
@@ -25,7 +25,7 @@ export const LicensingProcessSteps: React.FC = () => {
     },
     {
       step: '04',
-      icon: FaCheckCircle,
+      icon: FaDesktop,
       title: 'Mock & DVLA Exam',
       desc: 'Computerized practice test followed by official DVLA road evaluation.',
     },

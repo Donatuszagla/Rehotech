@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useMutation, useQuery } from '@apollo/client';
 import { SUBMIT_INSTITUTION_ENROLLMENT, CONFIRM_INSTITUTION_PAYMENT } from '../../graphql/mutations';
 import { GET_PACKAGES, GET_COURSES } from '../../graphql/queries';
@@ -330,7 +331,12 @@ export const CorporateRegistrationFlow: React.FC<{
   // 1. Success Screen (Online Payment Completed)
   if (currentStep === 'success' && submissionResult) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-6 sm:p-10 text-center max-w-2xl mx-auto space-y-6 shadow-sm">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35 }}
+        className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto space-y-6 shadow-xs"
+      >
         <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
           <FaCheckCircle />
         </div>
@@ -380,14 +386,19 @@ export const CorporateRegistrationFlow: React.FC<{
             Return to Academy Home
           </a>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
   // 2. Proforma Invoice & Bank Transfer Screen
   if (currentStep === 'invoice_view' && submissionResult) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-6 sm:p-10 max-w-3xl mx-auto space-y-8 shadow-sm">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35 }}
+        className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto space-y-8 shadow-xs"
+      >
         {/* Printable Letterhead Header */}
         <div className="border-b border-gray-200 pb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
@@ -551,14 +562,19 @@ export const CorporateRegistrationFlow: React.FC<{
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
   // 3. Online Payment Step (Paystack Modal Prompt)
   if (currentStep === 'payment' && submissionResult) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-6 sm:p-10 max-w-2xl mx-auto space-y-6 shadow-sm">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35 }}
+        className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 max-w-2xl mx-auto space-y-6 shadow-xs"
+      >
         <div className="border-b border-gray-200 pb-4">
           <span className="text-xs font-bold uppercase tracking-wider text-blue-700 block mb-1">
             Corporate Checkout
@@ -663,24 +679,30 @@ export const CorporateRegistrationFlow: React.FC<{
             <FaFileInvoiceDollar /> Switch to Proforma Invoice / Bank Transfer
           </button>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
   // 4. Main Corporate Application Form
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <motion.form
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35 }}
+      onSubmit={handleSubmit}
+      className="space-y-6"
+    >
       {/* Top Notice */}
-      <div className="bg-white border border-gray-200 p-5 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-white border border-gray-200 p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-2xs">
         <div>
-          <span className="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-wider">
+          <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-wider">
             Corporate & Fleet Admissions
           </span>
-          <h2 className="text-lg font-bold text-gray-900 mt-1">
+          <h2 className="text-base sm:text-lg font-bold text-gray-900 mt-1">
             Institutional Driving & Staff Certification
           </h2>
-          <p className="text-gray-600 text-xs mt-0.5 max-w-xl">
-            Enroll corporate drivers, employees, or institutional trainees. Pricing automatically adjusts according to the specific package chosen for each trainee and volume discount tier.
+          <p className="text-gray-500 text-xs mt-0.5 max-w-xl">
+            Bulk driver enrollment with automated tiered volume discounts.
           </p>
         </div>
 
@@ -1165,10 +1187,10 @@ export const CorporateRegistrationFlow: React.FC<{
           )}
         </button>
 
-        <p className="text-center text-[11px] text-gray-500 mt-2">
-          By submitting, you confirm authorization on behalf of {orgData.companyName || 'your organization'}. Rehotech Driving School is accredited by the DVLA Ghana.
+        <p className="text-center text-[11px] text-gray-400 mt-2">
+          Authorized on behalf of {orgData.companyName || 'your organization'}. DVLA Ghana accredited.
         </p>
       </div>
-    </form>
+    </motion.form>
   );
 };

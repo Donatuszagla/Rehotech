@@ -8,6 +8,7 @@ import {
 } from '../../graphql/adminQueries';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { FaSync, FaArrowRight } from 'react-icons/fa';
+import { motion } from 'framer-motion';
 
 export const AdminDashboard: React.FC = () => {
   const { admin } = useAdminAuth();
@@ -52,16 +53,21 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* ── Page Header ── */}
-      <div className="bg-white border border-gray-200 rounded p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs"
+      >
         <div>
-          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-            Rehotech Operations Control
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            Operations Dashboard
+          <span className="text-[10px] font-semibold text-blue-700 uppercase tracking-wider block mb-1">
+            Operations Console
+          </span>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">
+            Dashboard Overview
           </h1>
-          <p className="text-xs text-gray-500 mt-1">
-            Logged in as <strong>{admin?.name}</strong>. Summary of student registrations, DVLA licensing stages, and pending tasks.
+          <p className="text-xs text-gray-500 mt-0.5">
+            Real-time candidate metrics and licensing milestones.
           </p>
         </div>
 
@@ -71,74 +77,59 @@ export const AdminDashboard: React.FC = () => {
               refetchStats();
               refetchStudents();
             }}
-            className="px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded text-xs font-medium transition inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg text-xs font-medium transition inline-flex items-center gap-1.5"
           >
-            <FaSync className={statsLoading ? 'animate-spin' : ''} /> Refresh Data
+            <FaSync className={statsLoading ? 'animate-spin' : ''} /> Refresh
           </button>
           <Link
             to="/admin/students"
-            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded text-xs font-semibold transition inline-flex items-center gap-1.5"
+            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-2xs"
           >
-            Student Directory →
+            Candidate Roster →
           </Link>
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Metric Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white p-4 rounded border border-gray-200">
-          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Enrolled</div>
-          <div className="text-2xl font-bold text-gray-900 mt-1">
-            {statsLoading ? '...' : stats?.totalStudents ?? 0}
-          </div>
-          <div className="text-[11px] text-gray-500 mt-0.5">
-            {stats?.activeStudents ?? 0} active in training
-          </div>
-        </div>
-
-        <div className="bg-white p-4 rounded border border-gray-200">
-          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Licensed Drivers</div>
-          <div className="text-2xl font-bold text-gray-900 mt-1">
-            {statsLoading ? '...' : stats?.completedStudents ?? 0}
-          </div>
-          <div className="text-[11px] text-gray-500 mt-0.5">
-            Stage 5 DVLA Certified
-          </div>
-        </div>
-
-        <div className="bg-white p-4 rounded border border-gray-200">
-          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Tuition Fees</div>
-          <div className="text-2xl font-bold text-gray-900 mt-1">
-            {statsLoading ? '...' : `${stats?.paidStudents ?? 0} Paid`}
-          </div>
-          <div className="text-[11px] text-gray-500 mt-0.5">
-            {stats?.pendingPayments ?? 0} pending settlement
-          </div>
-        </div>
-
-        <div className="bg-white p-4 rounded border border-gray-200">
-          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Enquiries &amp; Leads</div>
-          <div className="text-2xl font-bold text-gray-900 mt-1">
-            {statsLoading ? '...' : stats?.openEnquiries ?? 0}
-          </div>
-          <Link
-            to="/admin/enquiries"
-            className="text-[11px] text-blue-700 hover:underline font-medium mt-0.5 inline-block"
+        {[
+          { label: 'Total Enrolled', value: stats?.totalStudents ?? 0, sub: `${stats?.activeStudents ?? 0} active in training` },
+          { label: 'Licensed Drivers', value: stats?.completedStudents ?? 0, sub: 'Stage 5 DVLA Certified' },
+          { label: 'Tuition Fees', value: `${stats?.paidStudents ?? 0} Paid`, sub: `${stats?.pendingPayments ?? 0} pending settlement` },
+          { label: 'Open Inquiries', value: stats?.openEnquiries ?? 0, sub: 'Pending tickets', isLink: true },
+        ].map((m, i) => (
+          <motion.div
+            key={m.label}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: i * 0.06 }}
+            whileHover={{ y: -3 }}
+            className="bg-white p-4 rounded-xl border border-gray-200 hover:border-blue-700 transition shadow-2xs"
           >
-            View pending tickets →
-          </Link>
-        </div>
+            <div className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">{m.label}</div>
+            <div className="text-2xl font-bold text-gray-900 mt-1">
+              {statsLoading ? '...' : m.value}
+            </div>
+            {m.isLink ? (
+              <Link to="/admin/enquiries" className="text-[11px] text-blue-700 hover:underline font-medium mt-0.5 inline-block">
+                {m.sub} →
+              </Link>
+            ) : (
+              <div className="text-[11px] text-gray-400 mt-0.5">{m.sub}</div>
+            )}
+          </motion.div>
+        ))}
       </div>
 
       {/* ── 5-Stage DVLA Pipeline ── */}
-      <div className="bg-white border border-gray-200 rounded p-6">
+      <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-sm font-bold text-gray-900">
-              DVLA 5-Stage Licensing Progression
+              5-Stage Candidate Progression
             </h2>
             <p className="text-xs text-gray-500">
-              Distribution of enrolled candidates across statutory training milestones.
+              Candidate distribution across the 5 DVLA training milestones.
             </p>
           </div>
           <Link
@@ -149,7 +140,7 @@ export const AdminDashboard: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
           {stages.map((stg) => {
             const total = stats?.totalStudents || 1;
             const percent = Math.round((stg.count / total) * 100);
@@ -158,15 +149,17 @@ export const AdminDashboard: React.FC = () => {
               <Link
                 key={stg.num}
                 to={`/admin/students?stage=${stg.num}`}
-                className="p-3 bg-gray-50 border border-gray-200 rounded text-left hover:border-gray-300 transition"
+                className="p-3 bg-white border border-gray-200 rounded-xl text-left hover:border-blue-700 hover:shadow-2xs transition group"
               >
-                <div className="text-[11px] text-gray-400 mb-1">Step 0{stg.num}</div>
-                <div className="text-lg font-bold text-gray-900">{stg.count} <span className="text-xs font-normal text-gray-500">students</span></div>
+                <div className="text-[10px] text-gray-400 mb-0.5">Stage 0{stg.num}</div>
+                <div className="text-lg font-extrabold text-gray-900 group-hover:text-blue-700 transition-colors">
+                  {stg.count} <span className="text-xs font-normal text-gray-400">candidates</span>
+                </div>
                 <div className="text-xs font-semibold text-gray-800 line-clamp-1 mt-0.5">
                   {stg.title}
                 </div>
-                <div className="mt-2 text-[10px] text-gray-500 font-medium">
-                  {percent}% of candidate roster
+                <div className="mt-2 text-[10px] text-gray-400">
+                  {percent}% of roster
                 </div>
               </Link>
             );
@@ -175,19 +168,19 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* ── Recent Student Registrations Table ── */}
-      <div className="bg-white border border-gray-200 rounded">
+      <div className="bg-white border border-gray-200 rounded-2xl shadow-2xs overflow-hidden">
         <div className="p-4 border-b border-gray-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-gray-900">
-              Recent Registrations &amp; Stage Promotion
+              Recent Registrations
             </h2>
             <p className="text-xs text-gray-500">
-              Instructors can promote a student's milestone directly or open their detailed file.
+              Candidate status and quick milestone promotion.
             </p>
           </div>
           <Link
             to="/admin/students"
-            className="px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded text-xs font-medium transition"
+            className="px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg text-xs font-medium transition"
           >
             View All ({stats?.totalStudents || 0})
           </Link>
@@ -196,7 +189,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold">
+              <tr className="bg-white border-b border-gray-200 text-gray-500 font-semibold uppercase text-[10px] tracking-wider">
                 <th className="py-2.5 px-4">Student ID / Name</th>
                 <th className="py-2.5 px-4">Course Enrolled</th>
                 <th className="py-2.5 px-4">Current Stage</th>

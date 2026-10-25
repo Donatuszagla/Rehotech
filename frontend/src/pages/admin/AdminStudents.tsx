@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@apollo/client';
 import {
@@ -187,52 +188,60 @@ export const AdminStudents: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs"
+      >
         <div>
-          <h1 className="text-xl font-bold text-gray-900">
-            Student Roster &amp; Milestone Progression
+          <span className="text-[10px] font-semibold text-blue-700 uppercase tracking-wider block mb-1">
+            Student Management
+          </span>
+          <h1 className="text-xl font-bold text-gray-900 tracking-tight">
+            Candidate Roster &amp; Progression
           </h1>
-          <p className="text-xs text-gray-500">
-            Official candidate directory and progress tracking through the 5 DVLA licensing stages.
+          <p className="text-xs text-gray-500 mt-0.5">
+            Directory and stage tracking across the 5 DVLA licensing milestones.
           </p>
         </div>
 
         <button
           onClick={() => (viewMode === 'individual' ? refetch() : refetchCorp())}
-          className="self-start sm:self-auto px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded text-xs font-medium transition inline-flex items-center gap-1.5"
+          className="self-start sm:self-auto px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg text-xs font-medium transition inline-flex items-center gap-1.5"
         >
           <FaSync className={loading || corpLoading ? 'animate-spin' : ''} /> Refresh
         </button>
-      </div>
+      </motion.div>
 
-      {/* ── View Selector (Individual Candidates vs Corporate Accounts) ── */}
-      <div className="flex border-b border-gray-200">
+      {/* ── View Selector ── */}
+      <div className="flex border-b border-gray-200 bg-white">
         <button
           onClick={() => setViewMode('individual')}
           className={`py-2 px-4 text-xs font-semibold border-b-2 transition flex items-center gap-2 ${
             viewMode === 'individual'
               ? 'border-blue-700 text-blue-900 bg-white'
-              : 'border-transparent text-gray-500 hover:text-gray-700'
+              : 'border-transparent text-gray-400 hover:text-gray-700'
           }`}
         >
-          <FaUserGraduate /> Candidate Roster (Stages 1–5) ({students.length})
+          <FaUserGraduate /> Candidates ({students.length})
         </button>
         <button
           onClick={() => setViewMode('corporate')}
           className={`py-2 px-4 text-xs font-semibold border-b-2 transition flex items-center gap-2 ${
             viewMode === 'corporate'
               ? 'border-blue-700 text-blue-900 bg-white'
-              : 'border-transparent text-gray-500 hover:text-gray-700'
+              : 'border-transparent text-gray-400 hover:text-gray-700'
           }`}
         >
-          <FaBuilding /> Corporate & Institutional Accounts ({corpApplications.length})
+          <FaBuilding /> Corporate Accounts ({corpApplications.length})
         </button>
       </div>
 
       {viewMode === 'individual' ? (
         <>
           {/* ── Search & Filters Bar ── */}
-          <div className="bg-white p-4 rounded border border-gray-200 space-y-3">
+          <div className="bg-white p-4 rounded-2xl border border-gray-200 space-y-3 shadow-2xs">
         <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
           {/* Search box */}
           <div className="relative flex-1">
@@ -241,8 +250,8 @@ export const AdminStudents: React.FC = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by student name, ID (e.g. REHO-2026-049), Ghana Card, or phone..."
-              className="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-700"
+              placeholder="Search candidate name, ID, phone..."
+              className="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-700"
             />
           </div>
 
@@ -290,11 +299,11 @@ export const AdminStudents: React.FC = () => {
       </div>
 
       {/* ── Students Table ── */}
-      <div className="bg-white rounded border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold">
+              <tr className="bg-white border-b border-gray-200 text-gray-500 font-semibold uppercase text-[10px] tracking-wider">
                 <th className="py-2.5 px-3">Student Details</th>
                 <th className="py-2.5 px-3">Course / Package</th>
                 <th className="py-2.5 px-3">DVLA Progression</th>

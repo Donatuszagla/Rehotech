@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import {
   FaTachometerAlt,
@@ -27,7 +28,7 @@ export const AdminLayout: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center text-gray-600">
+      <div className="min-h-screen bg-white flex items-center justify-center text-gray-600">
         <span className="text-xs font-medium">Verifying Staff Authorization...</span>
       </div>
     );
@@ -38,34 +39,34 @@ export const AdminLayout: React.FC = () => {
   const navLinks = [
     {
       to: '/admin/dashboard',
-      label: 'Overview & Metrics',
+      label: 'Dashboard',
       icon: FaTachometerAlt,
     },
     {
       to: '/admin/students',
-      label: 'Student Progression (Stages 1–5)',
+      label: 'Student Roster',
       icon: FaUserGraduate,
     },
     {
       to: '/admin/enquiries',
-      label: 'Inquiries & Admission Leads',
+      label: 'Inquiries',
       icon: FaInbox,
     },
     {
       to: '/admin/content',
-      label: 'Course Catalog & Pricing',
+      label: 'Pricing & Courses',
       icon: FaTags,
     },
   ];
 
   const roleLabels: Record<string, string> = {
-    SUPER_ADMIN: 'Director / Super Admin',
-    INSTRUCTOR: 'Driving Instructor',
-    FRONT_DESK: 'Admissions & Desk',
+    SUPER_ADMIN: 'Super Admin',
+    INSTRUCTOR: 'Instructor',
+    FRONT_DESK: 'Admissions',
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row font-sans text-gray-800">
+    <div className="min-h-screen bg-white flex flex-col md:flex-row font-sans text-gray-800">
       {/* ── Sidebar ── */}
       <aside
         className={`fixed md:sticky top-0 left-0 z-40 h-screen w-64 bg-white border-r border-gray-200 flex flex-col justify-between transition-transform duration-200 ${
@@ -178,30 +179,37 @@ export const AdminLayout: React.FC = () => {
             </button>
 
             <div>
-              <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                Rehotech Administrative Console
+              <div className="text-xs font-bold text-gray-900 tracking-tight">
+                Operations Console
               </div>
-              <div className="text-sm font-bold text-gray-900">
-                Driving School &amp; Corporate Hub Operations
+              <div className="text-[11px] text-gray-400">
+                Admin Management
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-3 text-xs">
-            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded border border-gray-200 bg-gray-50 text-gray-600 font-medium">
-              System Online
+            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded border border-gray-200 bg-white text-emerald-700 font-medium">
+              ● Online
             </span>
 
             <div className="border-l border-gray-200 pl-3">
               <span className="font-semibold text-gray-800">{admin?.name}</span>
-              <span className="text-gray-400 ml-1.5 font-normal">({admin?.role})</span>
+              <span className="text-gray-400 ml-1.5 font-normal">({roleLabels[admin?.role || 'SUPER_ADMIN']})</span>
             </div>
           </div>
         </header>
 
         {/* Dynamic Nested Content */}
         <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
-          <Outlet />
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
     </div>
