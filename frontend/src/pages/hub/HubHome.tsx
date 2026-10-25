@@ -1,60 +1,47 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaCheckCircle, FaPhone, FaWhatsapp, FaArrowRight, FaShieldAlt, FaCar, FaHandsHelping, FaTools, FaBuilding } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { FaPhone, FaArrowRight, FaCar, FaHandsHelping, FaTools, FaBuilding } from 'react-icons/fa';
 
 const divisions = [
   {
     name: 'Driving School & Consultancy',
-    slogan: 'Rehotech — Your Journey, Our Commitment.',
-    desc: 'Specialised driver training for individuals and corporate organisations, DVLA licensing facilitation, practical in-car lessons, defensive driving, and professional road safety consultancy.',
-    status: 'Actively Enrolling',
+    desc: 'Accredited driver education, DVLA licensing facilitation, and defensive road training.',
     path: '/driving-school',
-    image: '/images/hero-lesson.jpg',
+    image: '/images/ghana-driver-training.jpg',
     active: true,
   },
   {
-    name: 'Auto Klinick: Motor Accident Claims Assistance',
-    slogan: 'Rehotech — Beyond Driving, Beyond Expectations.',
-    subTagline: 'One Family, Multiple Solutions',
-    desc: 'Expert guidance with accident incident documentation, insurer liaison, damage assessment, and prompt claims settlement.',
-    status: 'Available',
+    name: 'Accident Claims Assistance',
+    desc: 'Incident documentation, insurer liaison, damage evaluation, and fast settlement.',
     path: '/contact?service=accident-claims',
     image: '/images/auto-klinick.jpg',
     active: false,
   },
   {
-    name: 'Auto Klinick: Insurance Assessor & Vehicle Evaluation',
-    slogan: 'Rehotech — Beyond Driving, Beyond Expectations.',
-    subTagline: 'One Family, Multiple Solutions',
-    desc: 'Independent vehicle damage assessment, insurance loss adjustment, certified pre-purchase inspection, and market valuation reporting.',
-    status: 'Available',
+    name: 'Insurance & Evaluation',
+    desc: 'Independent vehicle appraisal, loss assessment, pre-purchase inspection, and valuation.',
     path: '/contact?service=insurance-assessor',
     image: '/images/tyre-maintenance.jpg',
     active: false,
   },
   {
-    name: 'Car Rental & Vehicle Towing',
-    slogan: 'Reliable Fleet Hire & 24/7 Towing Response',
-    desc: 'Executive sedans and SUVs for corporate lease and daily hire, vehicle repairs, restoration, plus 24/7 emergency breakdown towing.',
-    status: 'Available',
+    name: 'Car Rental & 24/7 Towing',
+    desc: 'Corporate fleet hire, daily rental, vehicle repairs, and 24/7 emergency roadside towing.',
     path: '/contact?service=car-rental-towing',
     image: '/images/rental-towing.jpg',
     active: false,
   },
   {
     name: 'Mining Support Services',
-    slogan: 'Operational Reliability & Safety Excellence',
-    desc: 'Critical site logistics, heavy equipment deployment, personnel transit, and specialized contractor operations compliant with HSEQ standards.',
-    status: 'Available',
+    desc: 'Site logistics, heavy equipment deployment, transit operations, and HSEQ compliance.',
     path: '/contact?service=mining-support',
     image: '/images/mining-support.jpg',
     active: false,
   },
   {
-    name: 'Building Construction & Property Management',
-    slogan: 'Quality Construction & Accommodation Solutions',
-    desc: 'Residential, commercial, and institutional building construction, property management, and accommodation solutions across Ghana.',
-    status: 'Available',
+    name: 'Building & Property',
+    desc: 'Commercial and residential construction, project management, and accommodation solutions.',
     path: '/contact?service=building-construction',
     image: '/images/construction.jpg',
     active: false,
@@ -63,283 +50,350 @@ const divisions = [
 
 export const HubHome: React.FC = () => {
   return (
-    <div>
-      {/* ── 1. HERO WITH ANIMATED BACKGROUND PHOTO ─────────────────────── */}
-      <section className="relative min-h-[520px] sm:min-h-[580px] overflow-hidden bg-gray-900 text-white flex items-center">
-        {/* Background photo */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/parallax-fleet.jpg')" }}
-        />
-        {/* Clean Dark Overlay for Legibility */}
-        <div className="absolute inset-0 bg-slate-900/80" />
+    <div className="bg-white">
+      {/* ── 1. HERO SECTION WITH DIAGONAL TRAPEZIUM DIVISION & FRAMER MOTION ── */}
+      <section className="bg-white border-b border-gray-100 py-12 sm:py-16 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Column: Framer Motion Staggered Text */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 space-y-5"
+            >
+              <span className="inline-block text-xs font-semibold text-blue-700 tracking-wider uppercase">
+                Rehotech Ghana • Est. 2016
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
+                One Partner.<br />Multiple Solutions.
+              </h1>
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-lg">
+                Integrated driver training, automotive care, and corporate support services across Ghana.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  to="/driving-school"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-3 rounded text-sm transition shadow-sm hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  Driving School
+                </Link>
+                <Link
+                  to="/businesses"
+                  className="border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold px-6 py-3 rounded text-sm transition hover:-translate-y-0.5"
+                >
+                  Our Businesses
+                </Link>
+                <Link
+                  to="/contact"
+                  className="border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold px-6 py-3 rounded text-sm transition hover:-translate-y-0.5"
+                >
+                  Contact Us
+                </Link>
+              </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="max-w-3xl">
-            <span className="inline-block bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded mb-3 uppercase tracking-wider">
-              From Your First Drive to Every Turn in Life
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
-              One Partner. Multiple Solutions.<br />A Lifetime of Support.
-            </h1>
-            <p className="text-xs sm:text-sm font-semibold text-blue-200 tracking-wide uppercase mb-4">
-              RehoTech: Since 2016, Your Trusted Partner Every Step of the Way
-            </p>
-            <p className="text-blue-100 text-base sm:text-lg mb-8 leading-relaxed drop-shadow">
-              Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses. From your first driving lesson to becoming a skilled and professional driver, RehoTech supports you every step of the way.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/driving-school"
-                className="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded transition shadow-md"
+              {/* Minimal Trust Checks */}
+              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-5 text-xs text-gray-500">
+                <span>✓ DVLA-Accredited Curriculum</span>
+                <span>✓ Accra &amp; Kumasi Campuses</span>
+                <span>✓ Complete Licensing Support</span>
+              </div>
+            </motion.div>
+
+            {/* Right Column: Diagonal Division Trapezium Shape Side-by-Side */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+              className="lg:col-span-6 relative group"
+            >
+              {/* Outer decorative angled border frame */}
+              <div
+                className="absolute -inset-1 border border-blue-700/20 rounded-2xl hidden lg:block trapezium-right transition-transform duration-500 group-hover:scale-105"
+              />
+
+              {/* Trapezium Shaped Image Container */}
+              <div
+                className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-md h-[340px] sm:h-[420px] w-full trapezium-right bg-gray-50"
               >
-                Visit Driving School
-              </Link>
-              <Link
-                to="/businesses"
-                className="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold px-6 py-3 rounded transition backdrop-blur-sm"
-              >
-                Our Businesses
-              </Link>
-              <Link
-                to="/contact"
-                className="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold px-6 py-3 rounded transition backdrop-blur-sm"
-              >
-                Contact Us
-              </Link>
-            </div>
+                <img
+                  src="/images/ghana-fleet-facility.jpg"
+                  alt="Rehotech Facility and Training Fleet in Ghana"
+                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+
+              {/* Floating Badge (Stevens-Style Float Animation) */}
+              <div className="absolute -bottom-4 -left-4 sm:left-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-3 z-10">
+                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+                  ★
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-gray-900">DVLA Accredited</div>
+                  <div className="text-[10px] text-gray-400">Kumasi &amp; Accra Operations</div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. WHAT WE DO: VISUAL BUSINESS VERTICALS ───────────────────── */}
-      <section className="py-16 bg-white">
+      {/* ── 2. OPERATING DIVISIONS: SQUARE CENTER-ALIGNED CARDS ────────── */}
+      <section className="py-14 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
               Operating Divisions
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">What We Do</h2>
-            <p className="text-gray-600 text-sm mt-2 leading-relaxed">
-              We deliver a diverse portfolio of professional services designed to meet the needs of individuals, corporate organisations, and institutional clients across Ghana.
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
+              What We Do
+            </h2>
+            <p className="text-gray-500 text-xs sm:text-sm mt-1">
+              Specialized services tailored for individuals, fleets, and institutional clients.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {divisions.map((d) => (
-              <div
+          {/* Square Center-Aligned Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+            {divisions.map((d, idx) => (
+              <motion.div
                 key={d.name}
-                className={`border rounded-lg overflow-hidden flex flex-col justify-between transition-all duration-300 pro-card-hover group bg-white ${d.active ? 'border-blue-700 ring-2 ring-blue-700/10 shadow-sm' : 'border-gray-200'
-                  }`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-20px' }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -6 }}
+                className="aspect-square flex flex-col items-center justify-between text-center p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
               >
-                {/* Photo Header */}
-                <div className="h-40 overflow-hidden relative">
+                {/* Centered Image (Square/Circular Frame) */}
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gray-200 mx-auto shrink-0 group-hover:scale-105 transition-transform duration-500">
                   <img
                     src={d.image}
                     alt={d.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover"
                   />
-                  <span
-                    className={`absolute top-3 left-3 text-[11px] font-bold px-2 py-0.5 rounded shadow-sm ${d.active ? 'bg-blue-700 text-white' : 'bg-gray-900/80 text-white'
-                      }`}
-                  >
-                    {d.status}
-                  </span>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-1">{d.name}</h3>
-                    {d.slogan && (
-                      <p className="text-[11px] font-semibold text-blue-700 italic mb-2">
-                        {d.slogan}
-                      </p>
-                    )}
-                    <p className="text-xs text-gray-500 leading-relaxed mb-4">{d.desc}</p>
-                  </div>
-
-                  <div>
-                    {d.active ? (
-                      <Link
-                        to={d.path}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800"
-                      >
-                        Enter Driving School <FaArrowRight className="text-[10px]" />
-                      </Link>
-                    ) : (
-                      <Link
-                        to={d.path}
-                        className="text-xs text-blue-700 font-semibold hover:underline inline-flex items-center gap-1"
-                      >
-                        Inquire About Service <FaArrowRight className="text-[10px]" />
-                      </Link>
-                    )}
-                  </div>
+                {/* Centered Title & Text */}
+                <div className="w-full my-2">
+                  <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1 group-hover:text-blue-700 transition-colors line-clamp-1">
+                    {d.name}
+                  </h3>
+                  <p className="text-xs text-gray-500 leading-relaxed max-w-[240px] mx-auto line-clamp-2">
+                    {d.desc}
+                  </p>
                 </div>
-              </div>
+
+                {/* Centered Action Link */}
+                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center">
+                  {d.active ? (
+                    <Link
+                      to={d.path}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+                    >
+                      <span>Enter Driving School</span>
+                      <FaArrowRight className="text-[9px]" />
+                    </Link>
+                  ) : (
+                    <Link
+                      to={d.path}
+                      className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-blue-700 font-medium"
+                    >
+                      <span>Inquire About Service</span>
+                      <FaArrowRight className="text-[9px]" />
+                    </Link>
+                  )}
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 3. PARALLAX FIXED-BACKGROUND STRIP (STEP AHEAD STYLE) ───────── */}
-      <section
-        className="parallax-bg relative py-20 text-white my-6"
-        style={{ backgroundImage: "url('/images/hero-lesson.jpg')" }}
-      >
-        <div className="absolute inset-0 bg-blue-950/85 backdrop-blur-[2px]" />
+      {/* ── 3. MEDIA SPOTLIGHT: DIAGONAL TRAPEZIUM DIVISION (LEFT CUT) ──── */}
+      <section className="py-14 bg-white border-t border-gray-100 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Media: Diagonal Division Trapezium Shape */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 relative group"
+            >
+              <div
+                className="absolute -inset-1 border border-blue-700/20 rounded-2xl hidden lg:block trapezium-left transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-md h-[340px] sm:h-[400px] w-full trapezium-left bg-gray-50"
+              >
+                <img
+                  src="/images/ghana-driver-training.jpg"
+                  alt="Practical In-Car Driver Training in Ghana"
+                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-300 block mb-2">
-            REHOTECH GHANA LIMITED
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold mb-3">
-            Your Journey, Our Commitment. Your Needs, Our Priority.
-          </h2>
-          <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            At RehoTech, we do more than provide services; we build lasting relationships, create opportunities, and stand by our clients when it matters most.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/driving-school/register"
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded text-sm transition shadow-lg"
+              {/* Stevens-Inspired 70% Deposit Floating Badge */}
+              <div className="absolute -bottom-4 right-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-2.5 z-10">
+                <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs">
+                  ✓
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-gray-900">70% Down Payment</div>
+                  <div className="text-[10px] text-gray-400">Begin training immediately</div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: Concise Value Summary */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 space-y-4"
             >
-              Enroll in Driver Training
-            </Link>
-            <Link
-              to="/about"
-              className="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold px-6 py-3 rounded text-sm transition"
-            >
-              About Rehotech
-            </Link>
+              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
+                Driver Education &amp; Licensing
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug">
+                Learn Safely. Pass Confidently.
+              </h2>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Structured driver education designed for Ghanaian road conditions, from beginner wheel controls to DVLA test clearance.
+              </p>
+
+              <div className="space-y-2.5 pt-2">
+                {[
+                  'Accredited instructors with patient one-on-one coaching',
+                  'Modern dual-control manual and automatic training vehicles',
+                  'Flexible theory (live Zoom or classroom) with mock DVLA tests',
+                  'Assistance with medical eye exams and official licensing',
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2.5 text-xs text-gray-700">
+                    <span className="text-blue-700 font-bold">✓</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4 flex items-center gap-3">
+                <Link
+                  to="/driving-school/register"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                >
+                  Enroll Today
+                </Link>
+                <Link
+                  to="/driving-school/courses"
+                  className="border border-gray-300 text-gray-700 font-semibold text-xs px-5 py-2.5 rounded hover:border-gray-400 transition"
+                >
+                  View Courses
+                </Link>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── 4. WHY CHOOSE REHOTECH & STAKEHOLDER PROFILE ────────────────── */}
-      <section className="py-16 bg-gray-50">
+      {/* ── 4. WHY PARTNER WITH REHOTECH: SQUARE CENTER-ALIGNED CARDS ─── */}
+      <section className="py-14 bg-white border-t border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded inline-block mb-2">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
               Why Choose Rehotech
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 mb-2">
-              One Partner. Multiple Solutions. A Lifetime of Support.
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
+              Dependable Partner at Every Step
             </h2>
-            <p className="text-xs sm:text-sm font-semibold text-gray-500 uppercase tracking-wider">
-              RehoTech: Since 2016, Your Trusted Partner Every Step of the Way
+            <p className="text-gray-500 text-xs sm:text-sm mt-1">
+              Integrated services supporting personal mobility and commercial operations.
             </p>
           </div>
 
-          {/* Full Stakeholder Narrative */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 sm:p-10 shadow-sm mb-10 space-y-6 text-gray-700 leading-relaxed text-sm sm:text-base">
-            <p className="font-medium text-gray-900 text-base sm:text-lg border-blue-700 pl-4 py-1.5 bg-blue-50/50 rounded-r">
-              Established in 2016, RehoTech Ghana Limited is a customer-focused company dedicated to delivering integrated, reliable, and affordable solutions at competitive prices to individuals and businesses.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
-                <FaCar className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
-                <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-center">
+            {[
+              {
+                icon: FaCar,
+                title: 'Driver Support',
+                desc: 'Complete training, DVLA licence acquisition, documentation, and insurance claims.',
+              },
+              {
+                icon: FaHandsHelping,
+                title: 'Free Registration',
+                desc: 'Access standby assistance and emergency support whenever you are on the road.',
+              },
+              {
+                icon: FaTools,
+                title: 'Mobility Continuity',
+                desc: '24/7 vehicle towing, replacement rental sedans, and coordinated repair liaison.',
+              },
+              {
+                icon: FaBuilding,
+                title: 'Beyond Automotive',
+                desc: 'Mining logistics, property management, and commercial construction in Ghana.',
+              },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-20px' }}
+                  transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -6 }}
+                  className="aspect-square flex flex-col items-center justify-center text-center p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-sm transition-all duration-300 group"
+                >
+                  <div className="w-14 h-14 rounded-full border border-gray-200 text-blue-700 flex items-center justify-center text-xl mb-4 group-hover:border-blue-700 group-hover:scale-110 transition-all duration-300">
+                    <Icon />
+                  </div>
                   <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
-                    Complete Driver &amp; Vehicle Support
+                    {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    From your first driving lesson to becoming a skilled and professional driver, RehoTech supports you every step of the way. Our services include driver training and recruitment, assistance with driver’s licence acquisition, vehicle acquisition, and the processing of essential vehicle documentation. We also provide assistance with motor insurance claims and related services.
+                  <p className="text-xs text-gray-500 leading-relaxed max-w-[190px]">
+                    {item.desc}
                   </p>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
-                <FaHandsHelping className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
-                <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
-                    FREE Client Registration &amp; Standby Support
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    Through FREE registration with RehoTech, clients may access support when unforeseen circumstances arise, subject to the applicable terms and conditions.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
-                <FaTools className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
-                <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
-                    Automotive Support &amp; Mobility Continuity
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    Our automotive support services include competitively priced vehicle towing and recovery, car rental, vehicle repairs, and restoration. When a client’s vehicle is undergoing repairs following an accident, special car rental arrangements may be available to help maintain mobility while the insurance claim is being processed and the vehicle is restored.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-3.5 pro-subtle-lift hover:border-blue-300 hover:bg-blue-50/20 transition-all duration-300 cursor-default group">
-                <FaBuilding className="text-blue-700 text-xl shrink-0 mt-1 group-hover:scale-110 transition-transform duration-300" />
-                <div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1.5 group-hover:text-blue-700 transition-colors">
-                    Beyond the Automotive Sector
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    Beyond the automotive sector, RehoTech provides mining support services, building construction, property management, and accommodation solutions.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <p className="italic text-gray-800 pt-3 border-t border-gray-100 text-center font-medium">
-              "At RehoTech, we do more than provide services; we build lasting relationships, create opportunities, and stand by our clients when it matters most."
-            </p>
-
-            {/* Official Sign-off Banner */}
-            <div className="bg-blue-900 text-white rounded p-4 text-center font-bold text-xs sm:text-sm tracking-wide shadow-sm">
-              REHOTECH GHANA LIMITED — Your Journey, Our Commitment. Your Needs, Our Priority.
-            </div>
+                </motion.div>
+              );
+            })}
           </div>
+        </div>
+      </section>
 
-          {/* Call to Action Grid */}
-          <div className="bg-blue-700 text-white rounded-lg p-8 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <h3 className="text-xl sm:text-2xl font-bold mb-2">Ready to Start Driving or Need Support?</h3>
-              <p className="text-blue-100 text-sm leading-relaxed">
-                Connect with our team in Accra or Kumasi. Free registration is available for drivers, car owners, and corporate fleets.
+      {/* ── 5. CALL TO ACTION ──────────────────────────────────────────── */}
+      <section className="py-10 bg-white border-t border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg font-bold text-gray-900">
+                Ready to Start Driving or Inquire About Services?
+              </h3>
+              <p className="text-xs text-gray-500 mt-0.5">
+                Connect with our admissions desk in Accra, Kumasi, Takoradi, or Nkawkaw.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+            <div className="flex items-center gap-3 shrink-0">
               <Link
                 to="/driving-school/register"
-                className="bg-white text-blue-700 font-bold px-6 py-3 rounded hover:bg-blue-50 transition text-sm shadow-sm text-center w-full sm:w-auto"
+                className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
               >
                 Register Online
               </Link>
               <a
-                href="tel:+233243744631"
-                className="bg-blue-800 hover:bg-blue-900 text-white font-semibold px-5 py-3 rounded transition text-sm flex items-center justify-center gap-2 w-full sm:w-auto"
+                href="tel:0243744631"
+                className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition inline-flex items-center gap-1.5"
               >
-                <FaPhone className="text-xs" /> 024 374 4631
+                <FaPhone className="text-[10px] text-blue-700" /> 024 374 4631
               </a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. LOCATION STRIP ─────────────────────────────────────────── */}
-      <section className="border-t border-gray-200 py-8 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
-          <div>
-            <span className="font-semibold text-gray-900">Kumasi (HQ):</span> Ahodwo / Danyame Road, Ashanti Region
-          </div>
-          <div>
-            <span className="font-semibold text-gray-900">Accra Office:</span> East Legon / UPSA Road, Greater Accra
-          </div>
-          <div>
-            <span className="font-semibold text-gray-900">Email:</span>{' '}
-            <a href="mailto:info@rehotechgh.com" className="text-blue-700 hover:underline">
-              info@rehotechgh.com
-            </a>
           </div>
         </div>
       </section>
     </div>
   );
 };
+
+export default HubHome;

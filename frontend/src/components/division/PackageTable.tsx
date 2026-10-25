@@ -1,79 +1,149 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PackageTier } from '../../graphql/mockData';
 import { FaCheck, FaTimes, FaArrowRight } from 'react-icons/fa';
 
 export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }) => {
+  const [activeTab, setActiveTab] = useState<'standard' | 'student' | 'license-only'>('standard');
+
+  const filteredPackages = packages.filter((pkg) => {
+    if (activeTab === 'license-only') {
+      return pkg.id.includes('license') || pkg.name.toLowerCase().includes('license only');
+    }
+    if (activeTab === 'student') {
+      return pkg.id.includes('beginner') || pkg.id.includes('polish');
+    }
+    return true;
+  });
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {packages.map((pkg) => {
-        const isFeatured = pkg.isFeatured;
-        return (
-          <div
-            key={pkg.id}
-            className={`rounded-lg border p-6 flex flex-col justify-between transition-all duration-300 pro-card-hover group ${
-              isFeatured
-                ? 'border-blue-700 ring-2 ring-blue-700/20 bg-white shadow-sm'
-                : 'border-gray-200 bg-white hover:border-gray-300'
-            }`}
-          >
-            <div>
-              {pkg.badge && (
-                <span className="inline-block bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded mb-3">
-                  {pkg.badge}
-                </span>
-              )}
+    <div>
+      {/* ── Stevens-Inspired Tab Switcher ── */}
+      <div className="flex justify-center mb-10">
+        <div className="inline-flex p-1 bg-white border border-gray-200 rounded-xl shadow-sm gap-1">
+          {[
+            { id: 'standard', label: 'Standard Packages' },
+            { id: 'student', label: 'Students / NSS Discount' },
+            { id: 'license-only', label: "Driver's License Track" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                activeTab === tab.id
+                  ? 'bg-blue-700 text-white shadow-sm'
+                  : 'text-gray-600 hover:text-blue-700 hover:bg-gray-50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-              <h3 className="text-lg font-bold text-gray-900 mb-1">{pkg.name}</h3>
-              <p className="text-xs text-gray-500 mb-4">{pkg.description}</p>
+      {/* ── Square Center-Aligned Pricing Cards Grid ── */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filteredPackages.map((pkg, idx) => {
+            const isFeatured = pkg.isFeatured;
+            // Calculate a 10% student discount for the student tab
+            const displayPrice =
+              activeTab === 'student' ? Math.round(pkg.price * 0.9) : pkg.price;
 
-              <div className="my-4 pb-4 border-b border-gray-100">
-                <div className="text-3xl font-extrabold text-gray-900">
-                  GH₵ {pkg.price.toLocaleString()}
-                </div>
-                <span className="text-xs text-gray-500 mt-0.5 block">{pkg.period}</span>
-              </div>
-
-              <div className="space-y-3 mb-6">
-                <span className="text-xs font-semibold text-gray-700 block uppercase tracking-wider">
-                  Package includes:
-                </span>
-                <ul className="space-y-2 text-xs text-gray-600">
-                  {pkg.inclusions.map((inc, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <FaCheck className="text-blue-700 mt-0.5 shrink-0" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                  {pkg.exclusions?.map((exc, i) => (
-                    <li key={i} className="flex items-start gap-2 text-gray-400">
-                      <FaTimes className="text-gray-300 mt-0.5 shrink-0" />
-                      <span>{exc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs text-gray-500 bg-gray-50 p-2.5 rounded mb-4 text-center font-medium">
-                Best for: {pkg.recommendedFor}
-              </div>
-
-              <Link
-                to={`/driving-school/register?package=${pkg.id}`}
-                className={`w-full py-2.5 px-4 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition ${
+            return (
+              <motion.div
+                key={pkg.id}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                whileHover={{ y: -6 }}
+                className={`flex flex-col items-center justify-between text-center p-6 bg-white border rounded-2xl transition-all duration-300 group ${
                   isFeatured
-                    ? 'bg-blue-700 hover:bg-blue-800 text-white'
-                    : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
+                    ? 'border-blue-700 ring-2 ring-blue-700/10 shadow-md'
+                    : 'border-gray-200 hover:border-blue-700 hover:shadow-sm'
                 }`}
               >
-                Select Package <FaArrowRight className="text-[10px]" />
-              </Link>
-            </div>
-          </div>
-        );
-      })}
+                <div className="w-full flex flex-col items-center">
+                  {/* Badge */}
+                  {pkg.badge ? (
+                    <span className="inline-block text-[10px] font-semibold text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full mb-3">
+                      {pkg.badge}
+                    </span>
+                  ) : activeTab === 'student' ? (
+                    <span className="inline-block text-[10px] font-semibold text-green-700 border border-green-200 px-2.5 py-0.5 rounded-full mb-3">
+                      Student Special Rate
+                    </span>
+                  ) : (
+                    <span className="inline-block text-[10px] font-semibold text-gray-400 border border-gray-100 px-2.5 py-0.5 rounded-full mb-3">
+                      Accredited
+                    </span>
+                  )}
+
+                  <h3 className="text-base font-bold text-gray-900 group-hover:text-blue-700 transition-colors mb-1.5">
+                    {pkg.name}
+                  </h3>
+
+                  <p className="text-xs text-gray-500 max-w-[220px] mx-auto mb-4 leading-relaxed line-clamp-2">
+                    {pkg.description}
+                  </p>
+
+                  {/* Centered Price */}
+                  <div className="my-2 pb-3 border-b border-gray-100 w-full">
+                    <div className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                      GH₵ {displayPrice.toLocaleString()}
+                    </div>
+                    {activeTab === 'student' && (
+                      <span className="text-[11px] text-gray-400 line-through block">
+                        GH₵ {pkg.price.toLocaleString()}
+                      </span>
+                    )}
+                    <span className="text-[11px] text-gray-400 mt-0.5 block">{pkg.period}</span>
+                  </div>
+
+                  {/* Centered Inclusions */}
+                  <div className="space-y-1.5 my-4 text-xs text-gray-600 max-w-[240px] text-left">
+                    {pkg.inclusions.slice(0, 3).map((inc, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <FaCheck className="text-blue-700 mt-1 text-[9px] shrink-0" />
+                        <span className="line-clamp-1">{inc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="w-full pt-3 border-t border-gray-100 flex flex-col items-center">
+                  <span className="text-[11px] text-gray-400 mb-3">
+                    Best for: {pkg.recommendedFor.slice(0, 32)}...
+                  </span>
+
+                  <Link
+                    to={`/driving-school/register?package=${pkg.id}`}
+                    className={`w-full max-w-[200px] py-2 px-4 rounded text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                      isFeatured
+                        ? 'bg-blue-700 hover:bg-blue-800 text-white'
+                        : 'border border-gray-300 text-gray-700 hover:border-blue-700 hover:text-blue-700'
+                    }`}
+                  >
+                    <span>Choose Plan</span>
+                    <FaArrowRight className="text-[9px]" />
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 };
+
+export default PackageTable;

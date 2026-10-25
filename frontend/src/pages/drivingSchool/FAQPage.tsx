@@ -16,30 +16,30 @@ export const FAQPage: React.FC = () => {
   const filteredFaqs = selectedCategory === 'All' ? faqs : faqs.filter((f) => f.category === selectedCategory);
 
   return (
-    <div className="py-12 bg-gray-50 min-h-screen">
+    <div className="py-12 bg-white min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded">
+        <div className="max-w-2xl mb-8">
+          <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
             Help Center
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-2">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 mt-1">
             Frequently Asked Questions
           </h1>
-          <p className="text-gray-600 text-sm">
-            Find complete answers to all your questions regarding digital portal access, lesson booking, licensing requirements, and tuition payments.
+          <p className="text-gray-500 text-xs sm:text-sm mt-1">
+            Direct answers on license requirements, lesson scheduling, tuition fees, and DVLA testing.
           </p>
         </div>
 
         {/* Filter categories */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-8">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+              className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
                 selectedCategory === cat
                   ? 'bg-blue-700 text-white shadow-sm'
-                  : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
+                  : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-300'
               }`}
             >
               {cat}
@@ -47,8 +47,8 @@ export const FAQPage: React.FC = () => {
           ))}
         </div>
 
-        {/* FAQs / Skeleton wireframes */}
-        <div className="mb-14">
+        {/* FAQs */}
+        <div className="mb-12">
           {loading ? (
             <div className="space-y-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -63,27 +63,27 @@ export const FAQPage: React.FC = () => {
         </div>
 
         {/* Contact Strip */}
-        <div className="bg-white border border-gray-200 rounded-lg p-8 text-center max-w-xl mx-auto shadow-sm">
-          <h3 className="text-lg font-bold text-gray-900 mb-2">
+        <div className="border border-gray-200 rounded-lg p-6 text-center max-w-xl mx-auto bg-white">
+          <h3 className="text-base font-bold text-gray-900 mb-1">
             Still Have Questions?
           </h3>
-          <p className="text-xs text-gray-600 mb-6">
-            Speak directly with our friendly admissions desk in Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw.
+          <p className="text-xs text-gray-500 mb-4">
+            Speak directly with admissions in Accra, Kumasi, Takoradi, or Nkawkaw.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href="https://wa.me/233243744631"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold text-xs px-5 py-2.5 rounded transition inline-flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto border border-gray-300 text-gray-700 hover:border-green-600 hover:text-green-700 font-semibold text-xs px-4 py-2 rounded transition inline-flex items-center justify-center gap-1.5"
             >
-              <FaWhatsapp className="text-sm" /> Chat on WhatsApp
+              <FaWhatsapp className="text-green-600 text-sm" /> Chat on WhatsApp
             </a>
             <a
               href="tel:0243744631"
-              className="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-xs px-5 py-2.5 rounded transition inline-flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-4 py-2 rounded transition inline-flex items-center justify-center gap-1.5"
             >
-              <FaPhoneAlt className="text-xs text-blue-700" /> Call: 024 374 4631
+              <FaPhoneAlt className="text-[10px]" /> Call: 024 374 4631
             </a>
           </div>
         </div>
@@ -91,3 +91,5 @@ export const FAQPage: React.FC = () => {
     </div>
   );
 };
+
+export default FAQPage;

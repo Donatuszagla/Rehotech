@@ -18,11 +18,8 @@ export const Footer: React.FC = () => {
               <span className="text-[11px] text-gray-400 font-medium">One Partner • Multiple Solutions</span>
             </div>
           </div>
-          <p className="text-xs text-blue-400 font-semibold mb-1 tracking-wide">
-            From Your First Drive to Every Turn in Life
-          </p>
           <p className="text-xs text-gray-400 leading-relaxed mb-5">
-            Established in 2016. A Lifetime of Support — delivering specialised driver training, automotive care, accident claims assistance, mining support, and building construction.
+            Established 2016. Integrated driver education, automotive care, and corporate support services across Ghana.
           </p>
           <div className="space-y-2.5 text-sm">
             <a

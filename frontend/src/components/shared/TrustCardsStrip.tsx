@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Award, Car, Clock } from 'lucide-react';
 
 export const TrustCardsStrip: React.FC = () => {
@@ -7,41 +8,55 @@ export const TrustCardsStrip: React.FC = () => {
       icon: Award,
       title: 'DVLA Accredited Instructors',
       description:
-        'Experienced and patient certified instructors dedicated to teaching you defensive driving and road safety.',
+        'Certified, patient instructors dedicated to safety, defensive driving, and first-time pass.',
     },
     {
       icon: Car,
-      title: 'Modern Training Fleet',
+      title: 'Modern Certified Fleet',
       description:
-        'Modern, certified training vehicles with instructor safety controls. Choose between Manual or Automatic transmission.',
+        'Dual-control manual and automatic vehicles maintained to strict DVLA safety standards.',
     },
     {
       icon: Clock,
-      title: 'Flexible Learning Hours',
+      title: 'Flexible Learning Options',
       description:
-        'Theory ( Zoom / In person ) classes with flexible weekday or weekend in-car practical sessions.',
+        'Live Zoom or classroom theory, with weekend or weekday in-car practical sessions.',
     },
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-8 py-8">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 bg-white">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-center">
         {cards.map((card, idx) => {
           const Icon = card.icon;
           return (
-            <div
+            <motion.div
               key={idx}
-              className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm pro-card-hover hover:border-blue-400/80 cursor-default group"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-20px' }}
+              transition={{ duration: 0.5, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+              className="aspect-square flex flex-col items-center justify-center text-center p-8 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
             >
-              <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-105 transition-all duration-300 shadow-sm">
-                <Icon className="w-6 h-6" />
+              {/* Centered Circular Icon */}
+              <div className="w-16 h-16 rounded-full border border-gray-200 text-blue-700 flex items-center justify-center mb-5 group-hover:border-blue-700 group-hover:scale-110 transition-all duration-300">
+                <Icon className="w-7 h-7" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors duration-200">{card.title}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{card.description}</p>
-            </div>
+
+              {/* Centered Content */}
+              <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors">
+                {card.title}
+              </h3>
+              <p className="text-xs text-gray-500 leading-relaxed max-w-[240px]">
+                {card.description}
+              </p>
+            </motion.div>
           );
         })}
       </div>
     </section>
   );
 };
+
+export default TrustCardsStrip;

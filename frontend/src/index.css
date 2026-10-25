@@ -17,8 +17,7 @@
   h2,
   h3,
   h4 {
-    @apply font-bold;
-    color: #FBBF24;
+    @apply font-bold text-gray-900;
   }
 }
 
@@ -38,6 +37,30 @@
   .section-sub {
     @apply text-gray-500 text-base leading-relaxed;
   }
+}
+
+/* ── Diagonal Division Trapezium Shapes (Stevens-inspired aerodynamic cut) ── */
+@media (min-width: 1024px) {
+  .trapezium-right {
+    clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .trapezium-left {
+    clip-path: polygon(0% 0%, 90% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+/* ── Floating Micro-Animation (Inspired by Stevens elementor-animation-float) ── */
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatBob 3.5s ease-in-out infinite;
 }
 
 /* Parallax Scrolling & Animations */

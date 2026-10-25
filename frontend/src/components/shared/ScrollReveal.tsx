@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { motion, HTMLMotionProps } from 'framer-motion';
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -6,88 +7,60 @@ interface ScrollRevealProps {
   delay?: number; // milliseconds
   duration?: number; // milliseconds
   className?: string;
-  threshold?: number;
-  cascade?: boolean; // if true, cascades children with stagger
+  scale?: boolean;
 }
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   direction = 'up',
   delay = 0,
-  duration = 600,
+  duration = 500,
   className = '',
-  threshold = 0.12,
+  scale = false,
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const domRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            if (domRef.current) {
-              observer.unobserve(domRef.current);
-            }
-          }
-        });
-      },
-      {
-        threshold,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
-
-    const currentElem = domRef.current;
-    if (currentElem) {
-      observer.observe(currentElem);
-    }
-
-    return () => {
-      if (currentElem) {
-        observer.unobserve(currentElem);
-      }
-    };
-  }, [threshold]);
-
-  const getTransform = () => {
-    if (isVisible) return 'none';
+  const getInitialPosition = () => {
     switch (direction) {
       case 'up':
-        return 'translateY(24px)';
+        return { opacity: 0, y: 30, x: 0 };
       case 'down':
-        return 'translateY(-24px)';
+        return { opacity: 0, y: -30, x: 0 };
       case 'left':
-        return 'translateX(24px)';
+        return { opacity: 0, x: 30, y: 0 };
       case 'right':
-        return 'translateX(-24px)';
+        return { opacity: 0, x: -30, y: 0 };
       case 'fade':
       default:
-        return 'none';
+        return { opacity: 0, x: 0, y: 0 };
     }
   };
 
+  const initial = {
+    ...getInitialPosition(),
+    ...(scale ? { scale: 0.95 } : {}),
+  };
+
+  const animate = {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+  };
+
   return (
-    <div
-      ref={domRef}
-      className={className}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: getTransform(),
-        transitionProperty: 'opacity, transform',
-        transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        willChange: 'opacity, transform',
+    <motion.div
+      initial={initial}
+      whileInView={animate}
+      viewport={{ once: true, margin: '-30px' }}
+      transition={{
+        duration: duration / 1000,
+        delay: delay / 1000,
+        ease: [0.22, 1, 0.36, 1], // Smooth cubic-bezier identical to modern GSAP / Elementor curves
       }}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
+
+export default ScrollReveal;
