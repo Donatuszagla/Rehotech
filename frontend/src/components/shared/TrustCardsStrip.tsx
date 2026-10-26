@@ -1,23 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, Car, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 
 export const TrustCardsStrip: React.FC = () => {
   const cards = [
     {
-      icon: Award,
+      icon: "/images/oop.png",
       title: 'DVLA Accredited Instructors',
       description:
         'Certified, patient instructors dedicated to safety, defensive driving, and first-time pass.',
     },
     {
-      icon: Car,
-      title: 'Modern Certified Fleet',
+      icon: "/images/quality.png",
+      title: 'Quality and Affordable',
       description:
-        'Dual-control manual and automatic vehicles maintained to strict DVLA safety standards.',
+        'Quality driving training that costs less. ',
     },
     {
-      icon: Clock,
+      icon: "/images/flexible.jpg",
       title: 'Flexible Learning Options',
       description:
         'Live Zoom or classroom theory, with weekend or weekday in-car practical sessions.',
@@ -40,8 +40,8 @@ export const TrustCardsStrip: React.FC = () => {
               className="aspect-square flex flex-col items-center justify-center text-center p-8 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
             >
               {/* Centered Circular Icon */}
-              <div className="w-16 h-16 rounded-full border border-gray-200 text-blue-700 flex items-center justify-center mb-5 group-hover:border-blue-700 group-hover:scale-110 transition-all duration-300">
-                <Icon className="w-7 h-7" />
+              <div className="w-16 h-16 rounded-full overflow-hidden border border-gray-200 text-blue-700 flex items-center justify-center mb-5 group-hover:border-blue-700 group-hover:scale-110 transition-all duration-300">
+                <img src={Icon} className="w-full h-full" />
               </div>
 
               {/* Centered Content */}

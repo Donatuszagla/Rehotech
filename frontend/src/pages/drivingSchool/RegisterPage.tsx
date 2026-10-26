@@ -629,11 +629,10 @@ export const RegisterPage: React.FC = () => {
                 searchParams.delete('type');
                 setSearchParams(searchParams);
               }}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${
-                applicantType === 'individual'
-                  ? 'bg-white text-blue-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${applicantType === 'individual'
+                ? 'bg-white text-blue-900 shadow-sm'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
             >
               <FaUser className="text-xs sm:text-sm" />
               <span>Individual Trainee</span>
@@ -645,20 +644,18 @@ export const RegisterPage: React.FC = () => {
                 searchParams.set('type', 'institution');
                 setSearchParams(searchParams);
               }}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${
-                applicantType === 'institution'
-                  ? 'bg-blue-900 text-white shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${applicantType === 'institution'
+                ? 'bg-blue-900 text-white shadow-sm'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
             >
               <FaBuilding className="text-xs sm:text-sm" />
               <span>Institution / Corporate</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded font-semibold transition-colors ${
-                  applicantType === 'institution'
-                    ? 'bg-blue-800 text-blue-100 border border-blue-700'
-                    : 'bg-white text-gray-700 border border-gray-300'
-                }`}
+                className={`text-[10px] px-2 py-0.5 rounded font-semibold transition-colors ${applicantType === 'institution'
+                  ? 'bg-blue-800 text-blue-100 border border-blue-700'
+                  : 'bg-white text-gray-700 border border-gray-300'
+                  }`}
               >
                 Tiered Rates
               </span>
@@ -685,35 +682,32 @@ export const RegisterPage: React.FC = () => {
             >
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div
-                  className={`p-2.5 rounded-xl border font-semibold transition ${
-                    paymentStep === 'form'
-                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
-                      : 'border-gray-200 bg-white text-gray-700'
-                  }`}
+                  className={`p-2.5 rounded-xl border font-semibold transition ${paymentStep === 'form'
+                    ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
+                    : 'border-gray-200 bg-white text-gray-700'
+                    }`}
                 >
                   <span className="block text-[10px] text-gray-400">Step 1</span>
                   <span>1. Details</span>
                 </div>
 
                 <div
-                  className={`p-2.5 rounded-xl border font-semibold transition ${
-                    paymentStep === 'payment'
-                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
-                      : paymentStep === 'success'
+                  className={`p-2.5 rounded-xl border font-semibold transition ${paymentStep === 'payment'
+                    ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
+                    : paymentStep === 'success'
                       ? 'border-gray-200 bg-white text-gray-700'
                       : 'border-gray-200 bg-white text-gray-400'
-                  }`}
+                    }`}
                 >
                   <span className="block text-[10px] text-gray-400">Step 2</span>
                   <span>2. Payment</span>
                 </div>
 
                 <div
-                  className={`p-2.5 rounded-xl border font-semibold transition ${
-                    paymentStep === 'success'
-                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
-                      : 'border-gray-200 bg-white text-gray-400'
-                  }`}
+                  className={`p-2.5 rounded-xl border font-semibold transition ${paymentStep === 'success'
+                    ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-2xs'
+                    : 'border-gray-200 bg-white text-gray-400'
+                    }`}
                 >
                   <span className="block text-[10px] text-gray-400">Step 3</span>
                   <span>3. Portal Access</span>
@@ -721,907 +715,880 @@ export const RegisterPage: React.FC = () => {
               </div>
             </motion.div>
 
-        {/* Step 2: Paystack Online Payment Screen */}
-        {paymentStep === 'payment' && submissionResult && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35 }}
-            className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs"
-          >
-            <div className="border-b border-gray-200 pb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 block mb-1">
-                Step 2: Tuition Payment
-              </span>
-              <h2 className="text-xl font-bold text-gray-900">
-                Tuition Fee Payment (Paystack Ghana)
-              </h2>
-              <p className="text-xs text-gray-500 mt-1">
-                Please complete tuition payment via Paystack to activate your student enrollment and receive your portal login credentials.
-              </p>
-            </div>
+            {/* Step 2: Paystack Online Payment Screen */}
+            {paymentStep === 'payment' && submissionResult && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs"
+              >
+                <div className="border-b border-gray-200 pb-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 block mb-1">
+                    Step 2: Tuition Payment
+                  </span>
+                  <h2 className="text-xl font-bold text-gray-900">
+                    Tuition Fee Payment (Paystack Ghana)
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Please complete tuition payment via Paystack to activate your student enrollment and receive your portal login credentials.
+                  </p>
+                </div>
 
-            {/* Application Summary Card */}
-            <div className="bg-gray-50 border border-gray-200 rounded p-4 space-y-2.5 text-xs">
-              <div className="flex justify-between border-b border-gray-200 pb-2">
-                <span className="text-gray-500">Applicant Full Name:</span>
-                <span className="font-semibold text-gray-900">{formData.fullName}</span>
-              </div>
-              <div className="flex justify-between border-b border-gray-200 pb-2">
-                <span className="text-gray-500">Student ID:</span>
-                <span className="font-bold text-blue-700 font-mono">{submissionResult.studentId}</span>
-              </div>
-              <div className="flex justify-between border-b border-gray-200 pb-2">
-                <span className="text-gray-500">Reference Code:</span>
-                <span className="font-mono text-gray-700">{submissionResult.referenceCode}</span>
-              </div>
-              <div className="flex justify-between border-b border-gray-200 pb-2">
-                <span className="text-gray-500">Selected Course:</span>
-                <span className="font-medium text-gray-900">{selectedCourse.title}</span>
-              </div>
-              <div className="flex justify-between border-b border-gray-200 pb-2">
-                <span className="text-gray-500">Package Tier:</span>
-                <span className="font-medium text-gray-900">{selectedPackage.name}</span>
-              </div>
-              <div className="flex justify-between pt-1 text-sm">
-                <span className="font-semibold text-gray-800">Total Tuition Due:</span>
-                <span className="font-bold text-gray-900">
-                  GH₵ {submissionResult.amountDue.toLocaleString()}
-                </span>
-              </div>
-            </div>
-
-            {/* Payment Method Selector */}
-            <div className="space-y-3">
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                Select Payment Channel (Paystack Ghana)
-              </label>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setPaymentChannel('momo')}
-                  className={`p-4 rounded-lg border-2 text-left transition cursor-pointer ${
-                    paymentChannel === 'momo'
-                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-sm ring-1 ring-blue-700'
-                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center gap-2">
-                      <FaMobileAlt className="text-blue-700 text-lg" />
-                      <h4 className="font-bold text-sm text-gray-900">Mobile Money</h4>
-                    </div>
-                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
-                      Paystack
+                {/* Application Summary Card */}
+                <div className="bg-gray-50 border border-gray-200 rounded p-4 space-y-2.5 text-xs">
+                  <div className="flex justify-between border-b border-gray-200 pb-2">
+                    <span className="text-gray-500">Name:</span>
+                    <span className="font-semibold text-gray-900">{formData.fullName}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-gray-200 pb-2">
+                    <span className="text-gray-500">Student ID:</span>
+                    <span className="font-bold text-blue-700 font-mono">{submissionResult.studentId}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-gray-200 pb-2">
+                    <span className="text-gray-500">Reference Code:</span>
+                    <span className="font-mono text-gray-700">{submissionResult.referenceCode}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-gray-200 pb-2">
+                    <span className="text-gray-500">Selected Course:</span>
+                    <span className="font-medium text-gray-900">{selectedCourse.title}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-gray-200 pb-2">
+                    <span className="text-gray-500">Package Tier:</span>
+                    <span className="font-medium text-gray-900">{selectedPackage.name}</span>
+                  </div>
+                  <div className="flex justify-between pt-1 text-sm">
+                    <span className="font-semibold text-gray-800">Total Tuition Due:</span>
+                    <span className="font-bold text-gray-900">
+                      GH₵ {submissionResult.amountDue.toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-600">MTN MoMo, Telecel Cash, AT Money</p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentChannel('card')}
-                  className={`p-4 rounded-lg border-2 text-left transition cursor-pointer ${
-                    paymentChannel === 'card'
-                      ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-sm ring-1 ring-blue-700'
-                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center gap-2">
-                      <FaCreditCard className="text-blue-700 text-lg" />
-                      <h4 className="font-bold text-sm text-gray-900">Bank / Card</h4>
-                    </div>
-                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
-                      Paystack
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-600">Visa, Mastercard, GH-Link, Direct Bank</p>
-                </button>
-              </div>
-
-              {/* Trusted Third Party Notice */}
-              <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950 mt-2">
-                <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
-                <div>
-                  <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
-                  This payment authorization is securely handled outside Rehotech by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect or store your card details, banking credentials, or Mobile Money PIN.
-                </div>
-              </div>
-            </div>
-
-            {/* Paystack Primary Action */}
-            <div className="space-y-3 pt-2">
-              <button
-                type="button"
-                disabled={isProcessingPayment || confirmLoading}
-                onClick={handleTriggerPaystack}
-                className="w-full py-3 bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white font-semibold rounded text-sm transition"
-              >
-                {isProcessingPayment || confirmLoading
-                  ? 'Processing Payment Authorization...'
-                  : `Pay GH₵ ${submissionResult.amountDue.toLocaleString()} via Paystack`}
-              </button>
-
-              <div className="text-center pt-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    handlePaymentSuccess(`PSTK-TEST-${Math.floor(10000000 + Math.random() * 90000000)}`)
-                  }
-                  className="text-xs text-gray-500 hover:text-gray-800 underline transition"
-                >
-                  Test Mode: Simulate Payment & Dispatch Logins
-                </button>
-              </div>
-            </div>
-
-            <div className="text-center text-xs text-gray-400 pt-2 border-t border-gray-100">
-              Secured through Paystack payment gateway. Official DVLA receipt generated upon confirmation.
-            </div>
-          </motion.div>
-        )}
-
-        {/* Step 3: Success & Credentials Dispatched Screen */}
-        {paymentStep === 'success' && submissionResult && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35 }}
-            className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6 text-center shadow-xs"
-          >
-            <div className="border-b border-gray-200 pb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 block mb-1">
-                Step 3: Registration Confirmed
-              </span>
-              <h2 className="text-xl font-bold text-gray-900">
-                Payment Confirmed & Account Activated
-              </h2>
-              <p className="text-xs text-gray-500 mt-1">
-                Your tuition payment has been verified. Student portal credentials have been dispatched.
-              </p>
-            </div>
-
-            {/* Notification Dispatch Summary */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-xs">
-              <div className="p-3.5 rounded border border-gray-200 bg-gray-50 space-y-1">
-                <div className="flex items-center gap-1.5 font-semibold text-gray-800">
-                  <FaSms className="text-blue-700 text-sm" /> SMS Credentials
-                </div>
-                <p className="text-gray-600">
-                  Student ID & PIN sent to <strong>{formData.phone}</strong>.
-                </p>
-                {paymentConfirmation?.smsStatus && (
-                  <p className="text-[11px] text-blue-700 font-medium pt-0.5">
-                    Status: {paymentConfirmation.smsStatus}
-                  </p>
-                )}
-              </div>
-
-              <div className="p-3.5 rounded border border-gray-200 bg-gray-50 space-y-1">
-                <div className="flex items-center gap-1.5 font-semibold text-gray-800">
-                  <FaEnvelope className="text-blue-700 text-sm" /> Email Confirmation
-                </div>
-                <p className="text-gray-600">
-                  Payment receipt & portal guide sent to <strong>{formData.email}</strong>.
-                </p>
-                {paymentConfirmation?.emailStatus && (
-                  <p className="text-[11px] text-blue-700 font-medium pt-0.5">
-                    Status: {paymentConfirmation.emailStatus}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Credentials Card */}
-            <div className="bg-blue-50/40 border border-blue-200 rounded p-4 text-left space-y-3 text-xs">
-              <div className="flex items-center justify-between border-b border-blue-100 pb-2">
-                <span className="font-bold text-gray-800 uppercase tracking-wider text-[11px]">
-                  Student Portal Access Credentials
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const pin = paymentConfirmation?.tempPin || formData.phone.slice(-4) || '1234';
-                    navigator.clipboard.writeText(`Rehotech Driving School Credentials\nStudent ID: ${submissionResult.studentId}\nAccess PIN: ${pin}\nPortal Link: https://rehotechghana.netlify.app/driving-school/portal`);
-                    setCopiedPin(true);
-                    setTimeout(() => setCopiedPin(false), 3000);
-                  }}
-                  className="flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-2.5 py-1 rounded shadow-xs cursor-pointer transition"
-                >
-                  <FaCopy className="text-[10px]" />
-                  {copiedPin ? 'Copied to Clipboard!' : 'Copy Credentials'}
-                </button>
-              </div>
-
-              <div className="flex justify-between border-b border-blue-100 pb-2">
-                <span className="text-gray-500">Student ID:</span>
-                <span className="font-bold text-blue-700 font-mono text-sm">
-                  {submissionResult.studentId}
-                </span>
-              </div>
-              <div className="flex justify-between border-b border-blue-100 pb-2">
-                <span className="text-gray-500">Temporary Access PIN:</span>
-                <span className="font-bold text-gray-900 font-mono text-sm">
-                  {paymentConfirmation?.tempPin || formData.phone.slice(-4) || '1234'}
-                </span>
-              </div>
-              <div className="flex justify-between border-b border-blue-100 pb-2">
-                <span className="text-gray-500">Payment Reference:</span>
-                <span className="font-mono text-gray-600 text-[11px]">
-                  {paymentConfirmation?.paystackRef || 'PSTK-GH-AUTHORIZED'}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-500">Enrolled Course:</span>
-                <span className="font-medium text-gray-900">{selectedCourse.title}</span>
-              </div>
-            </div>
-
-            {/* Direct Portal CTA */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <Link
-                to={`/driving-school/portal?studentId=${submissionResult.studentId}`}
-                className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-2.5 rounded text-sm transition"
-              >
-                Go to Student Portal
-              </Link>
-              <Link
-                to="/driving-school"
-                className="w-full sm:w-auto border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold px-6 py-2.5 rounded text-sm transition"
-              >
-                Return to Driving School
-              </Link>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Step 1: Main Registration Form with Custom Validation */}
-        {paymentStep === 'form' && (
-          <motion.form
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            onSubmit={handleSubmit}
-            noValidate
-            className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-8"
-          >
-            {/* Inline Error Banner */}
-            {submitError && (
-              <div
-                ref={errorBannerRef}
-                className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-900 shadow-sm"
-                role="alert"
-              >
-                <div className="flex items-start gap-3">
-                  <FaExclamationCircle className="text-red-600 text-lg mt-0.5 shrink-0" />
-                  <div className="flex-1 text-sm">
-                    <h3 className="font-bold text-red-800 mb-1">Application Submission Notice</h3>
-                    <p className="text-red-700 leading-relaxed text-xs sm:text-sm">{submitError}</p>
-                    <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-semibold">
-                      <button
-                        type="button"
-                        onClick={() => setSubmitError(null)}
-                        className="text-red-700 hover:text-red-900 underline"
-                      >
-                        Dismiss Notice
-                      </button>
-                      <span className="text-red-300">|</span>
-                      <a
-                        href="tel:0243744631"
-                        className="text-red-700 hover:text-red-900 flex items-center gap-1.5"
-                      >
-                        <FaPhoneAlt className="text-[10px]" />
-                        Admissions Desk: 024 374 4631
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* 1. Personal Details */}
-            <div>
-              <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-4">
-                <h2 className="text-lg font-bold text-gray-900">
-                  1. Personal Information
-                </h2>
-                <span className="text-xs text-gray-500">* Required fields</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Full Name */}
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Full Name (as written on your official ID) *
-                  </label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. Kwame Mensah"
-                    className={getInputClass('fullName')}
-                  />
-                  {touched.fullName && errors.fullName && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.fullName}
-                    </p>
-                  )}
                 </div>
 
-                {/* Primary Phone */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Primary Phone Number (Calls & SMS) *
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. 024 123 4567"
-                    className={getInputClass('phone')}
-                  />
-                  {touched.phone && errors.phone && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.phone}
-                    </p>
-                  )}
-                </div>
-
-                {/* WhatsApp Phone */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    WhatsApp Number (Optional)
-                  </label>
-                  <input
-                    type="tel"
-                    name="whatsappNumber"
-                    value={formData.whatsappNumber}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. 024 123 4567"
-                    className={getInputClass('whatsappNumber')}
-                  />
-                  {touched.whatsappNumber && errors.whatsappNumber && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.whatsappNumber}
-                    </p>
-                  )}
-                </div>
-
-                {/* Email Address */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. kwame@example.com"
-                    className={getInputClass('email')}
-                  />
-                  {touched.email && errors.email && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-
-                {/* Date of Birth */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Date of Birth (Must be 18+ years) *
-                  </label>
-                  <input
-                    type="date"
-                    name="dateOfBirth"
-                    value={formData.dateOfBirth}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    className={getInputClass('dateOfBirth')}
-                  />
-                  {touched.dateOfBirth && errors.dateOfBirth && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.dateOfBirth}
-                    </p>
-                  )}
-                </div>
-
-                {/* Gender */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Gender
-                  </label>
-                  <select
-                    name="gender"
-                    value={formData.gender}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
-                  >
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                  </select>
-                </div>
-
-                {/* Campus / Location */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Preferred Campus
-                  </label>
-                  <select
-                    name="location"
-                    value={formData.location}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
-                  >
-                    {CAMPUSES.map((camp) => (
-                      <option key={camp} value={camp}>
-                        {camp}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Identification Details (Ghana Card / Passport) */}
-            <div>
-              <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
-                <FaIdCard className="text-blue-700 text-sm" />
-                <h2 className="text-lg font-bold text-gray-900">
-                  2. Identification Details (Ghana Card or Passport)
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {/* ID Type (Strictly Ghana Card) */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    ID Type *
-                  </label>
-                  <select
-                    name="idType"
-                    value={formData.idType}
-                    disabled
-                    aria-readonly="true"
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm bg-gray-100 text-gray-800 font-medium cursor-not-allowed"
-                  >
-                    <option value="Ghana Card">Ghana Card (National ID Only)</option>
-                  </select>
-                  <p className="text-[11px] text-gray-500 mt-1">
-                    Strictly required by DVLA for biometric clearance
-                  </p>
-                </div>
-
-                {/* ID Number */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Ghana Card PIN *
-                  </label>
-                  <input
-                    type="text"
-                    name="idNumber"
-                    value={formData.idNumber}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="GHA-712345678-9"
-                    className={`${getInputClass('idNumber')} font-mono uppercase`}
-                  />
-                  {touched.idNumber && errors.idNumber && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.idNumber}
-                    </p>
-                  )}
-                </div>
-
-                {/* ID Expiry */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    ID Expiry Date
-                  </label>
-                  <input
-                    type="date"
-                    name="idExpiry"
-                    value={formData.idExpiry}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    className={getInputClass('idExpiry')}
-                  />
-                  {touched.idExpiry && errors.idExpiry && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.idExpiry}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Emergency Contact Person */}
-            <div>
-              <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
-                <FaUserShield className="text-blue-700 text-sm" />
-                <h2 className="text-lg font-bold text-gray-900">
-                  3. Emergency Contact Person
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {/* Emergency Contact Name */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="emergencyContactName"
-                    value={formData.emergencyContactName}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. Mary Mensah"
-                    className={getInputClass('emergencyContactName')}
-                  />
-                  {touched.emergencyContactName && errors.emergencyContactName && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.emergencyContactName}
-                    </p>
-                  )}
-                </div>
-
-                {/* Relationship */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Relationship *
-                  </label>
-                  <input
-                    type="text"
-                    name="emergencyContactRelation"
-                    value={formData.emergencyContactRelation}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. Parent / Spouse / Sibling"
-                    className={getInputClass('emergencyContactRelation')}
-                  />
-                  {touched.emergencyContactRelation && errors.emergencyContactRelation && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.emergencyContactRelation}
-                    </p>
-                  )}
-                </div>
-
-                {/* Emergency Contact Phone */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    name="emergencyContactPhone"
-                    value={formData.emergencyContactPhone}
-                    onChange={handleInputChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. 024 987 6543"
-                    className={getInputClass('emergencyContactPhone')}
-                  />
-                  {touched.emergencyContactPhone && errors.emergencyContactPhone && (
-                    <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.emergencyContactPhone}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* 4. Passport Photo Upload */}
-            <div>
-              <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-2">
-                4. Passport Photograph *
-              </h2>
-              <p className="text-xs text-gray-500 mb-3">
-                Upload a clear passport-sized photo on a plain background (JPG or PNG, max 5 MB).
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center gap-6">
-                {photoPreview ? (
-                  <div className="relative w-32 h-36 border-2 border-blue-700 rounded overflow-hidden shadow-sm">
-                    <img
-                      src={photoPreview}
-                      alt="Passport Preview"
-                      className="w-full h-full object-cover"
-                    />
-                    <button
-                      type="button"
-                      onClick={removePhoto}
-                      className="absolute top-1 right-1 bg-red-600 text-white p-1 rounded-full text-xs hover:bg-red-700 transition"
-                      title="Remove photo"
-                    >
-                      <FaTrash className="text-[10px]" />
-                    </button>
-                  </div>
-                ) : (
-                  <div className={`w-32 h-36 border-2 border-dashed rounded flex flex-col items-center justify-center text-xs ${errors.photo ? 'border-red-500 bg-red-50/20 text-red-500' : 'border-gray-300 bg-gray-50 text-gray-400'
-                    }`}>
-                    <FaUpload className="text-xl mb-1" />
-                    <span>No photo yet</span>
-                  </div>
-                )}
-
-                <div className="space-y-2">
-                  <input
-                    type="file"
-                    ref={photoInputRef}
-                    accept="image/*"
-                    onChange={handlePhotoChange}
-                    className="text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
-                  />
-                  <p className="text-[11px] text-gray-400">
-                    Required for your official student file and DVLA application form.
-                  </p>
-                  {errors.photo && (
-                    <p className="text-xs text-red-600 mt-1 flex items-center gap-1 font-medium">
-                      <FaExclamationCircle className="shrink-0 text-red-500" />
-                      {errors.photo}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* 5. Course & Schedule Selection */}
-            <div>
-              <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-4">
-                5. Course & Schedule Selection
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Select Course *
-                  </label>
-                  <select
-                    name="courseId"
-                    value={formData.courseId}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
-                  >
-                    {coursesList.map((c: Course) => (
-                      <option key={c.id} value={c.id}>
-                        {c.title} ({c.duration})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Select Tuition Package *
-                  </label>
-                  <select
-                    name="packageId"
-                    value={formData.packageId}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
-                  >
-                    {packagesList.map((p: PackageTier) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} — GH₵ {p.price.toLocaleString()}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Transmission Type *
-                  </label>
-                  <select
-                    name="transmission"
-                    value={formData.transmission}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
-                  >
-                    {TRANSMISSION_TYPES.map((type) => (
-                      <option key={type} value={type}>
-                        {type === 'Both (Manual & Automatic)' ? `${type} — Default` : type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                    Preferred Practical Time
-                  </label>
-                  <select
-                    name="preferredTime"
-                    value={formData.preferredTime}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
-                  >
-                    {PRACTICAL_TIME_SLOTS.map((slot) => (
-                      <option key={slot} value={slot}>
-                        {slot}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            {/* 6. Payment Method */}
-            <div>
-              <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
-                <FaCreditCard className="text-blue-700 text-sm" />
-                <h2 className="text-lg font-bold text-gray-900">
-                  6. Payment Method (Solely Digital Payment)
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
-                    Payment Method (Select Option) *
+                {/* Payment Method Selector */}
+                <div className="space-y-3">
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                    Select Payment
                   </label>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {/* Radio Option 1: Mobile Money via Paystack */}
-                    <label
-                      className={`relative flex items-start p-4 rounded-lg border-2 cursor-pointer transition ${
-                        formData.paymentMethod === 'Mobile Money (via Paystack)'
-                          ? 'border-blue-700 bg-blue-50/40 shadow-sm'
-                          : 'border-gray-200 bg-white hover:border-gray-300'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => setPaymentChannel('momo')}
+                      className={`p-4 rounded-lg border-2 text-left transition cursor-pointer ${paymentChannel === 'momo'
+                        ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-sm ring-1 ring-blue-700'
+                        : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
+                        }`}
                     >
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value="Mobile Money (via Paystack)"
-                        checked={formData.paymentMethod === 'Mobile Money (via Paystack)'}
-                        onChange={handleInputChange}
-                        className="mt-1 h-4 w-4 text-blue-700 border-gray-300 focus:ring-blue-600 cursor-pointer"
-                      />
-                      <div className="ml-3 flex-1">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <FaMobileAlt className="text-blue-700 text-sm" />
-                            <span className="font-bold text-sm text-gray-900">Mobile Money</span>
-                          </div>
-                          <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
-                            via Paystack
-                          </span>
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <FaMobileAlt className="text-blue-700 text-lg" />
+                          <h4 className="font-bold text-sm text-gray-900">Mobile Money</h4>
                         </div>
-                        <p className="text-xs text-gray-500 mt-1">
-                          MTN MoMo, Telecel Cash, AT Money
-                        </p>
+                        <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                          Paystack
+                        </span>
                       </div>
-                    </label>
+                      <p className="text-xs text-gray-600">MTN MoMo, Telecel Cash, AT Money</p>
+                    </button>
 
-                    {/* Radio Option 2: Bank / Card via Paystack */}
-                    <label
-                      className={`relative flex items-start p-4 rounded-lg border-2 cursor-pointer transition ${
-                        formData.paymentMethod === 'Bank / Card (via Paystack)'
-                          ? 'border-blue-700 bg-blue-50/40 shadow-sm'
-                          : 'border-gray-200 bg-white hover:border-gray-300'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => setPaymentChannel('card')}
+                      className={`p-4 rounded-lg border-2 text-left transition cursor-pointer ${paymentChannel === 'card'
+                        ? 'border-blue-700 bg-blue-50/50 text-blue-900 shadow-sm ring-1 ring-blue-700'
+                        : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700'
+                        }`}
                     >
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value="Bank / Card (via Paystack)"
-                        checked={formData.paymentMethod === 'Bank / Card (via Paystack)'}
-                        onChange={handleInputChange}
-                        className="mt-1 h-4 w-4 text-blue-700 border-gray-300 focus:ring-blue-600 cursor-pointer"
-                      />
-                      <div className="ml-3 flex-1">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <FaCreditCard className="text-blue-700 text-sm" />
-                            <span className="font-bold text-sm text-gray-900">Bank / Card</span>
-                          </div>
-                          <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
-                            via Paystack
-                          </span>
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <FaCreditCard className="text-blue-700 text-lg" />
+                          <h4 className="font-bold text-sm text-gray-900">Bank</h4>
                         </div>
-                        <p className="text-xs text-gray-500 mt-1">
-                          Debit / Credit Card (Visa, Mastercard, GH-Link) or Bank
-                        </p>
+                        <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                          Paystack
+                        </span>
                       </div>
-                    </label>
+                      <p className="text-xs text-gray-600">Visa, Mastercard, GH-Link, Direct Bank</p>
+                    </button>
+                  </div>
+
+                  {/* Trusted Third Party Notice */}
+                  <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950 mt-2">
+                    <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
+                    <div>
+                      <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
+                      This payment authorization is securely handled outside Rehotech by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect or store your card details, banking credentials, or Mobile Money PIN.
+                    </div>
                   </div>
                 </div>
 
-                {/* Third Party Notice */}
-                <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950">
-                  <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
-                  <div>
-                    <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
-                    All payments are handled outside Rehotech and securely processed by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect, receive, or store your credit/debit card numbers, banking credentials, or Mobile Money PINs.
+                {/* Paystack Primary Action */}
+                <div className="space-y-3 pt-2">
+                  <button
+                    type="button"
+                    disabled={isProcessingPayment || confirmLoading}
+                    onClick={handleTriggerPaystack}
+                    className="w-full py-3 bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white font-semibold rounded text-sm transition"
+                  >
+                    {isProcessingPayment || confirmLoading
+                      ? 'Processing Payment Authorization...'
+                      : `Pay GH₵ ${submissionResult.amountDue.toLocaleString()} via Paystack`}
+                  </button>
+
+                  <div className="text-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handlePaymentSuccess(`PSTK-TEST-${Math.floor(10000000 + Math.random() * 90000000)}`)
+                      }
+                      className="text-xs text-gray-500 hover:text-gray-800 underline transition"
+                    >
+                      Test Mode: Simulate Payment & Dispatch Logins
+                    </button>
                   </div>
                 </div>
 
-                {/* Optional Mobile Money Number */}
-                {formData.paymentMethod === 'Mobile Money (via Paystack)' && (
-                  <div className="max-w-sm pt-1">
-                    <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                      Mobile Money Number (Optional — defaults to Primary Phone)
-                    </label>
-                    <input
-                      type="tel"
-                      name="momoNumber"
-                      value={formData.momoNumber}
-                      onChange={handleInputChange}
-                      onBlur={handleBlur}
-                      placeholder={formData.phone || 'e.g. 024 123 4567'}
-                      className={getInputClass('momoNumber')}
-                    />
-                    {touched.momoNumber && errors.momoNumber && (
-                      <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
-                        <FaExclamationCircle className="shrink-0 text-red-500" />
-                        {errors.momoNumber}
+                <div className="text-center text-xs text-gray-400 pt-2 border-t border-gray-100">
+                  Secured through Paystack payment gateway. Official DVLA receipt generated upon confirmation.
+                </div>
+              </motion.div>
+            )}
+
+            {/* Step 3: Success & Credentials Dispatched Screen */}
+            {paymentStep === 'success' && submissionResult && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 space-y-6 text-center shadow-xs"
+              >
+                <div className="border-b border-gray-200 pb-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 block mb-1">
+                    Step 3: Registration Confirmed
+                  </span>
+                  <h2 className="text-xl font-bold text-gray-900">
+                    Payment Confirmed & Account Activated
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Your tuition payment has been verified. Student portal credentials have been dispatched.
+                  </p>
+                </div>
+
+                {/* Notification Dispatch Summary */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-xs">
+                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50 space-y-1">
+                    <div className="flex items-center gap-1.5 font-semibold text-gray-800">
+                      <FaSms className="text-blue-700 text-sm" /> SMS Credentials
+                    </div>
+                    <p className="text-gray-600">
+                      Student ID & PIN sent to <strong>{formData.phone}</strong>.
+                    </p>
+                    {paymentConfirmation?.smsStatus && (
+                      <p className="text-[11px] text-blue-700 font-medium pt-0.5">
+                        Status: {paymentConfirmation.smsStatus}
                       </p>
                     )}
-                    <p className="text-[11px] text-gray-400 mt-1">
-                      Leave blank to use your primary phone number ({formData.phone || '024 ...'}) for payment prompts.
+                  </div>
+
+                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50 space-y-1">
+                    <div className="flex items-center gap-1.5 font-semibold text-gray-800">
+                      <FaEnvelope className="text-blue-700 text-sm" /> Email Confirmation
+                    </div>
+                    <p className="text-gray-600">
+                      Payment receipt & portal guide sent to <strong>{formData.email}</strong>.
                     </p>
+                    {paymentConfirmation?.emailStatus && (
+                      <p className="text-[11px] text-blue-700 font-medium pt-0.5">
+                        Status: {paymentConfirmation.emailStatus}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Credentials Card */}
+                <div className="bg-blue-50/40 border border-blue-200 rounded p-4 text-left space-y-3 text-xs">
+                  <div className="flex items-center justify-between border-b border-blue-100 pb-2">
+                    <span className="font-bold text-gray-800 uppercase tracking-wider text-[11px]">
+                      Student Portal Access Credentials
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const pin = paymentConfirmation?.tempPin || formData.phone.slice(-4) || '1234';
+                        navigator.clipboard.writeText(`Rehotech Driving School Credentials\nStudent ID: ${submissionResult.studentId}\nAccess PIN: ${pin}\nPortal Link: https://rehotechghana.netlify.app/driving-school/portal`);
+                        setCopiedPin(true);
+                        setTimeout(() => setCopiedPin(false), 3000);
+                      }}
+                      className="flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-2.5 py-1 rounded shadow-xs cursor-pointer transition"
+                    >
+                      <FaCopy className="text-[10px]" />
+                      {copiedPin ? 'Copied to Clipboard!' : 'Copy Credentials'}
+                    </button>
+                  </div>
+
+                  <div className="flex justify-between border-b border-blue-100 pb-2">
+                    <span className="text-gray-500">Student ID:</span>
+                    <span className="font-bold text-blue-700 font-mono text-sm">
+                      {submissionResult.studentId}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-blue-100 pb-2">
+                    <span className="text-gray-500">Temporary Access PIN:</span>
+                    <span className="font-bold text-gray-900 font-mono text-sm">
+                      {paymentConfirmation?.tempPin || formData.phone.slice(-4) || '1234'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-blue-100 pb-2">
+                    <span className="text-gray-500">Payment Reference:</span>
+                    <span className="font-mono text-gray-600 text-[11px]">
+                      {paymentConfirmation?.paystackRef || 'PSTK-GH-AUTHORIZED'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Enrolled Course:</span>
+                    <span className="font-medium text-gray-900">{selectedCourse.title}</span>
+                  </div>
+                </div>
+
+                {/* Direct Portal CTA */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <Link
+                    to={`/driving-school/portal?studentId=${submissionResult.studentId}`}
+                    className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-2.5 rounded text-sm transition"
+                  >
+                    Go to Student Portal
+                  </Link>
+                  <Link
+                    to="/driving-school"
+                    className="w-full sm:w-auto border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold px-6 py-2.5 rounded text-sm transition"
+                  >
+                    Return to Driving School
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+
+            {/* Step 1: Main Registration Form with Custom Validation */}
+            {paymentStep === 'form' && (
+              <motion.form
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                onSubmit={handleSubmit}
+                noValidate
+                className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-8"
+              >
+                {/* Inline Error Banner */}
+                {submitError && (
+                  <div
+                    ref={errorBannerRef}
+                    className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-900 shadow-sm"
+                    role="alert"
+                  >
+                    <div className="flex items-start gap-3">
+                      <FaExclamationCircle className="text-red-600 text-lg mt-0.5 shrink-0" />
+                      <div className="flex-1 text-sm">
+                        <h3 className="font-bold text-red-800 mb-1">Application Submission Notice</h3>
+                        <p className="text-red-700 leading-relaxed text-xs sm:text-sm">{submitError}</p>
+                        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-semibold">
+                          <button
+                            type="button"
+                            onClick={() => setSubmitError(null)}
+                            className="text-red-700 hover:text-red-900 underline"
+                          >
+                            Dismiss Notice
+                          </button>
+                          <span className="text-red-300">|</span>
+                          <a
+                            href="tel:0243744631"
+                            className="text-red-700 hover:text-red-900 flex items-center gap-1.5"
+                          >
+                            <FaPhoneAlt className="text-[10px]" />
+                            Admissions Desk: 024 374 4631
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 )}
-              </div>
-            </div>
 
-            {/* Price Summary & Submit */}
-            <div className="bg-gray-50 border border-gray-200 rounded p-5 space-y-4">
-              {submitError && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded text-xs text-red-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <FaExclamationCircle className="text-red-600 shrink-0" />
-                    {submitError}
-                  </span>
-                  <a href="tel:0243744631" className="font-bold text-red-700 hover:underline shrink-0 flex items-center gap-1">
-                    <FaPhoneAlt className="text-[10px]" /> Call 024 374 4631
-                  </a>
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                {/* 1. Personal Details */}
                 <div>
-                  <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider block">
-                    Package Tuition:
-                  </span>
-                  <div className="text-2xl font-bold text-gray-900">
-                    GH₵ {selectedPackage.price.toLocaleString()}
+                  <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-4">
+                    <h2 className="text-lg font-bold text-gray-900">
+                      Personal Information
+                    </h2>
+                    <span className="text-xs text-gray-500">* Required fields</span>
                   </div>
-                  <span className="text-xs text-gray-600">
-                    {selectedCourse.title} • {formData.transmission}
-                  </span>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Full Name */}
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Name *
+                      </label>
+                      <input
+                        type="text"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="Kwame Mensah"
+                        className={`p-10 ${getInputClass('fullName')}`}
+                      />
+                      {touched.fullName && errors.fullName && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Primary Phone */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="024 123 4567"
+                        className={getInputClass('phone')}
+                      />
+                      {touched.phone && errors.phone && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.phone}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* WhatsApp Phone */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        WhatsApp Number
+                      </label>
+                      <input
+                        type="tel"
+                        name="whatsappNumber"
+                        value={formData.whatsappNumber}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="024 123 4567"
+                        className={getInputClass('whatsappNumber')}
+                      />
+                      {touched.whatsappNumber && errors.whatsappNumber && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.whatsappNumber}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Email Address */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Email *
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="kwame@example.com"
+                        className={getInputClass('email')}
+                      />
+                      {touched.email && errors.email && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Date of Birth */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        DOB *
+                      </label>
+                      <input
+                        type="date"
+                        name="dateOfBirth"
+                        value={formData.dateOfBirth}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        className={getInputClass('dateOfBirth')}
+                      />
+                      {touched.dateOfBirth && errors.dateOfBirth && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.dateOfBirth}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Gender */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Gender
+                      </label>
+                      <select
+                        name="gender"
+                        value={formData.gender}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                      >
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                      </select>
+                    </div>
+
+                    {/* Campus / Location */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Campus
+                      </label>
+                      <select
+                        name="location"
+                        value={formData.location}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                      >
+                        {CAMPUSES.map((camp) => (
+                          <option key={camp} value={camp}>
+                            {camp}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold px-8 py-2.5 rounded text-sm transition disabled:opacity-50"
-                >
-                  {loading ? 'Submitting Application...' : 'Proceed to Payment'}
-                </button>
-              </div>
-            </div>
-          </motion.form>
-        )}
+                {/* 2. Identification Details (Ghana Card / Passport) */}
+                <div>
+                  <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
+                    <FaIdCard className="text-blue-700 text-sm" />
+                    <h2 className="text-lg font-bold text-gray-900">
+                      Ghana Card
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {/* ID Number */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        PIN *
+                      </label>
+                      <input
+                        type="text"
+                        name="idNumber"
+                        value={formData.idNumber}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="GHA-712345678-9"
+                        className={`${getInputClass('idNumber')} font-mono uppercase`}
+                      />
+                      {touched.idNumber && errors.idNumber && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.idNumber}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* ID Expiry */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Expiry Date
+                      </label>
+                      <input
+                        type="date"
+                        name="idExpiry"
+                        value={formData.idExpiry}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        className={getInputClass('idExpiry')}
+                      />
+                      {touched.idExpiry && errors.idExpiry && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.idExpiry}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Emergency Contact Person */}
+                <div>
+                  <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
+                    <FaUserShield className="text-blue-700 text-sm" />
+                    <h2 className="text-lg font-bold text-gray-900">
+                      Contact Person
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {/* Emergency Contact Name */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Name *
+                      </label>
+                      <input
+                        type="text"
+                        name="emergencyContactName"
+                        value={formData.emergencyContactName}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="Mary Mensah"
+                        className={getInputClass('emergencyContactName')}
+                      />
+                      {touched.emergencyContactName && errors.emergencyContactName && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.emergencyContactName}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Relationship */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Relationship *
+                      </label>
+                      <input
+                        type="text"
+                        name="emergencyContactRelation"
+                        value={formData.emergencyContactRelation}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="Parent"
+                        className={getInputClass('emergencyContactRelation')}
+                      />
+                      {touched.emergencyContactRelation && errors.emergencyContactRelation && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.emergencyContactRelation}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Emergency Contact Phone */}
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Number *
+                      </label>
+                      <input
+                        type="tel"
+                        name="emergencyContactPhone"
+                        value={formData.emergencyContactPhone}
+                        onChange={handleInputChange}
+                        onBlur={handleBlur}
+                        placeholder="024 987 6543"
+                        className={getInputClass('emergencyContactPhone')}
+                      />
+                      {touched.emergencyContactPhone && errors.emergencyContactPhone && (
+                        <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.emergencyContactPhone}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4. Passport Photo Upload */}
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-2">
+                    Passport Photo *
+                  </h2>
+                  <p className="text-xs text-gray-500 mb-3">
+                    Upload a clear passport-sized photo on a plain background (JPG or PNG, max 5 MB).
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row items-center gap-6">
+                    {photoPreview ? (
+                      <div className="relative w-32 h-36 border-2 border-blue-700 rounded overflow-hidden shadow-sm">
+                        <img
+                          src={photoPreview}
+                          alt="Passport Preview"
+                          className="w-full h-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={removePhoto}
+                          className="absolute top-1 right-1 bg-red-600 text-white p-1 rounded-full text-xs hover:bg-red-700 transition"
+                          title="Remove photo"
+                        >
+                          <FaTrash className="text-[10px]" />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className={`w-32 h-36 border-2 border-dashed rounded flex flex-col items-center justify-center text-xs ${errors.photo ? 'border-red-500 bg-red-50/20 text-red-500' : 'border-gray-300 bg-gray-50 text-gray-400'
+                        }`}>
+                        <FaUpload className="text-xl mb-1" />
+                        <span>No photo yet</span>
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      <input
+                        type="file"
+                        ref={photoInputRef}
+                        accept="image/*"
+                        onChange={handlePhotoChange}
+                        className="text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+                      />
+                      <p className="text-[11px] text-gray-400">
+                        Required for your official student file and DVLA application form.
+                      </p>
+                      {errors.photo && (
+                        <p className="text-xs text-red-600 mt-1 flex items-center gap-1 font-medium">
+                          <FaExclamationCircle className="shrink-0 text-red-500" />
+                          {errors.photo}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5. Course & Schedule Selection */}
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-2 mb-4">
+                    5. Course & Schedule
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Course *
+                      </label>
+                      <select
+                        name="courseId"
+                        value={formData.courseId}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                      >
+                        {coursesList.map((c: Course) => (
+                          <option key={c.id} value={c.id}>
+                            {c.title} ({c.duration})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Tuition Plan *
+                      </label>
+                      <select
+                        name="packageId"
+                        value={formData.packageId}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                      >
+                        {packagesList.map((p: PackageTier) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name} — GH₵ {p.price.toLocaleString()}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Transmission Type *
+                      </label>
+                      <select
+                        name="transmission"
+                        value={formData.transmission}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
+                      >
+                        {TRANSMISSION_TYPES.map((type) => (
+                          <option key={type} value={type}>
+                            {type === 'Both (Manual & Automatic)' ? `${type} — Default` : type}
+                          </option>
+                        ))}
+                      </select>
+                    </div> */}
+
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Practical Time
+                      </label>
+                      <select
+                        name="preferredTime"
+                        value={formData.preferredTime}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                      >
+                        {PRACTICAL_TIME_SLOTS.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 6. Payment Method */}
+                <div>
+                  <div className="flex items-center gap-2 border-b border-gray-100 pb-2 mb-4">
+                    <FaCreditCard className="text-blue-700 text-sm" />
+                    <h2 className="text-lg font-bold text-gray-900">
+                      Payment Method
+                    </h2>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                        Payment Method *
+                      </label>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {/* Radio Option 1: Mobile Money via Paystack */}
+                        <label
+                          className={`relative flex items-start p-4 rounded-lg border-2 cursor-pointer transition ${formData.paymentMethod === 'Mobile Money (via Paystack)'
+                            ? 'border-blue-700 bg-blue-50/40 shadow-sm'
+                            : 'border-gray-200 bg-white hover:border-gray-300'
+                            }`}
+                        >
+                          <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Mobile Money (via Paystack)"
+                            checked={formData.paymentMethod === 'Mobile Money (via Paystack)'}
+                            onChange={handleInputChange}
+                            className="mt-1 h-4 w-4 text-blue-700 border-gray-300 focus:ring-blue-600 cursor-pointer"
+                          />
+                          <div className="ml-3 flex-1">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <FaMobileAlt className="text-blue-700 text-sm" />
+                                <span className="font-bold text-sm text-gray-900">Mobile Money</span>
+                              </div>
+
+                            </div>
+                            <p className="text-xs text-gray-500 mt-1">
+                              MTN MoMo, Telecel Cash, AT Money
+                            </p>
+                          </div>
+                        </label>
+
+                        {/* Radio Option 2: Bank / Card via Paystack */}
+                        <label
+                          className={`relative flex items-start p-4 rounded-lg border-2 cursor-pointer transition ${formData.paymentMethod === 'Bank / Card (via Paystack)'
+                            ? 'border-blue-700 bg-blue-50/40 shadow-sm'
+                            : 'border-gray-200 bg-white hover:border-gray-300'
+                            }`}
+                        >
+                          <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Bank / Card (via Paystack)"
+                            checked={formData.paymentMethod === 'Bank / Card (via Paystack)'}
+                            onChange={handleInputChange}
+                            className="mt-1 h-4 w-4 text-blue-700 border-gray-300 focus:ring-blue-600 cursor-pointer"
+                          />
+                          <div className="ml-3 flex-1">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <FaCreditCard className="text-blue-700 text-sm" />
+                                <span className="font-bold text-sm text-gray-900">Bank</span>
+                              </div>
+
+                            </div>
+                            <p className="text-xs text-gray-500 mt-1">
+                              Debit / Credit Card (Visa, Mastercard, GH-Link) or Bank
+                            </p>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Third Party Notice */}
+                    <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950">
+                      <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
+                      <div>
+                        <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
+                        All payments are handled outside Rehotech and securely processed by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect, receive, or store your credit/debit card numbers, banking credentials, or Mobile Money PINs.
+                      </div>
+                    </div>
+
+                    {/* Optional Mobile Money Number */}
+                    {formData.paymentMethod === 'Mobile Money (via Paystack)' && (
+                      <div className="max-w-sm pt-1">
+                        <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                          MoMo Number
+                        </label>
+                        <input
+                          type="tel"
+                          name="momoNumber"
+                          value={formData.momoNumber}
+                          onChange={handleInputChange}
+                          onBlur={handleBlur}
+                          placeholder={formData.phone || '024 123 4567'}
+                          className={getInputClass('momoNumber')}
+                        />
+                        {touched.momoNumber && errors.momoNumber && (
+                          <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
+                            <FaExclamationCircle className="shrink-0 text-red-500" />
+                            {errors.momoNumber}
+                          </p>
+                        )}
+                        <p className="text-[11px] text-gray-400 mt-1">
+                          Leave blank to use your primary phone number ({formData.phone || '024 ...'}) for payment prompts.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Price Summary & Submit */}
+                <div className="bg-gray-50 border border-gray-200 rounded p-5 space-y-4">
+                  {submitError && (
+                    <div className="p-3 bg-red-50 border border-red-200 rounded text-xs text-red-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <span className="flex items-center gap-1.5 font-medium">
+                        <FaExclamationCircle className="text-red-600 shrink-0" />
+                        {submitError}
+                      </span>
+                      <a href="tel:0243744631" className="font-bold text-red-700 hover:underline shrink-0 flex items-center gap-1">
+                        <FaPhoneAlt className="text-[10px]" /> Call 024 374 4631
+                      </a>
+                    </div>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                      <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider block">
+                        Package Tuition:
+                      </span>
+                      <div className="text-2xl font-bold text-gray-900">
+                        GH₵ {selectedPackage.price.toLocaleString()}
+                      </div>
+                      <span className="text-xs text-gray-600">
+                        {selectedCourse.title} • {formData.transmission}
+                      </span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-semibold px-8 py-2.5 rounded text-sm transition disabled:opacity-50"
+                    >
+                      {loading ? 'Submitting Application...' : 'Proceed to Payment'}
+                    </button>
+                  </div>
+                </div>
+              </motion.form>
+            )}
           </>
         )}
       </div>
