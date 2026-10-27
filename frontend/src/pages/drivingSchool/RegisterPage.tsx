@@ -231,7 +231,7 @@ export const RegisterPage: React.FC = () => {
         const cleaned = value.replace(/[\s-]/g, '');
         if (!cleaned) return 'Phone number is required for SMS and call booking.';
         if (!ghanaPhoneRegex.test(cleaned)) {
-          return 'Enter a valid 10-digit Ghana phone number (e.g. 024 123 4567 or +233 24 123 4567).';
+          return 'Enter a valid 10-digit Ghana phone number.';
         }
         return '';
       }
@@ -240,7 +240,7 @@ export const RegisterPage: React.FC = () => {
         const cleaned = value.replace(/[\s-]/g, '');
         if (!cleaned) return ''; // Optional
         if (!ghanaPhoneRegex.test(cleaned)) {
-          return 'Enter a valid WhatsApp phone number (e.g. 024 123 4567).';
+          return 'Enter a valid WhatsApp phone number .';
         }
         return '';
       }
@@ -249,7 +249,7 @@ export const RegisterPage: React.FC = () => {
         const trimmed = value.trim();
         if (!trimmed) return 'Email address is required for official receipts and Zoom links.';
         if (!emailRegex.test(trimmed)) {
-          return 'Enter a valid email address (e.g. yourname@gmail.com).';
+          return 'Enter a valid email address.';
         }
         return '';
       }
@@ -315,7 +315,7 @@ export const RegisterPage: React.FC = () => {
         const cleaned = value.replace(/[\s-]/g, '');
         if (!cleaned) return 'Emergency contact phone number is required.';
         if (!ghanaPhoneRegex.test(cleaned)) {
-          return 'Enter a valid Ghana phone number (e.g. 024 123 4567).';
+          return 'Enter a valid Ghana phone number .';
         }
         if (currentForm.phone && cleaned === currentForm.phone.replace(/[\s-]/g, '')) {
           return 'Emergency contact phone should be different from your own phone number.';
@@ -459,7 +459,7 @@ export const RegisterPage: React.FC = () => {
     const isError = touched[name] && !!errors[name];
     const isValid = touched[name] && !errors[name] && formData[name as keyof typeof formData];
 
-    return `w-full px-3 py-2 border rounded text-sm transition focus:outline-none ${isError
+    return `w-full mb-3 px-4 py-3 border rounded-2xl text-sm transition focus:outline-none ${isError
       ? 'border-red-500 bg-red-50/20 text-gray-900 focus:border-red-500 focus:ring-1 focus:ring-red-200'
       : isValid
         ? 'border-gray-300 focus:border-blue-700 focus:ring-1 focus:ring-blue-100'
@@ -591,7 +591,7 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="py-12 bg-white min-h-screen">
+    <div className="registration-page py-12 bg-white min-h-screen">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Page Header */}
         <motion.div
@@ -651,14 +651,7 @@ export const RegisterPage: React.FC = () => {
             >
               <FaBuilding className="text-xs sm:text-sm" />
               <span>Institution / Corporate</span>
-              <span
-                className={`text-[10px] px-2 py-0.5 rounded font-semibold transition-colors ${applicantType === 'institution'
-                  ? 'bg-blue-800 text-blue-100 border border-blue-700'
-                  : 'bg-white text-gray-700 border border-gray-300'
-                  }`}
-              >
-                Tiered Rates
-              </span>
+
             </button>
           </div>
         </motion.div>
@@ -687,8 +680,7 @@ export const RegisterPage: React.FC = () => {
                     : 'border-gray-200 bg-white text-gray-700'
                     }`}
                 >
-                  <span className="block text-[10px] text-gray-400">Step 1</span>
-                  <span>1. Details</span>
+                  <span>Details</span>
                 </div>
 
                 <div
@@ -699,8 +691,7 @@ export const RegisterPage: React.FC = () => {
                       : 'border-gray-200 bg-white text-gray-400'
                     }`}
                 >
-                  <span className="block text-[10px] text-gray-400">Step 2</span>
-                  <span>2. Payment</span>
+                  <span>Payment</span>
                 </div>
 
                 <div
@@ -709,8 +700,7 @@ export const RegisterPage: React.FC = () => {
                     : 'border-gray-200 bg-white text-gray-400'
                     }`}
                 >
-                  <span className="block text-[10px] text-gray-400">Step 3</span>
-                  <span>3. Portal Access</span>
+                  <span>Credentials</span>
                 </div>
               </div>
             </motion.div>
@@ -1141,7 +1131,7 @@ export const RegisterPage: React.FC = () => {
                         name="gender"
                         value={formData.gender}
                         onChange={handleInputChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                       >
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -1157,7 +1147,7 @@ export const RegisterPage: React.FC = () => {
                         name="location"
                         value={formData.location}
                         onChange={handleInputChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                       >
                         {CAMPUSES.map((camp) => (
                           <option key={camp} value={camp}>
@@ -1178,7 +1168,7 @@ export const RegisterPage: React.FC = () => {
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols- sm:grid-cols-3 gap-4">
                     {/* ID Number */}
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
@@ -1371,7 +1361,7 @@ export const RegisterPage: React.FC = () => {
                         name="courseId"
                         value={formData.courseId}
                         onChange={handleInputChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                       >
                         {coursesList.map((c: Course) => (
                           <option key={c.id} value={c.id}>
@@ -1389,11 +1379,11 @@ export const RegisterPage: React.FC = () => {
                         name="packageId"
                         value={formData.packageId}
                         onChange={handleInputChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className="w-full rounded-2xl mb-4 px-4 py-3 border text-end border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
                       >
                         {packagesList.map((p: PackageTier) => (
                           <option key={p.id} value={p.id}>
-                            {p.name} — GH₵ {p.price.toLocaleString()}
+                            GH₵ {p.price.toLocaleString()}
                           </option>
                         ))}
                       </select>
@@ -1407,7 +1397,7 @@ export const RegisterPage: React.FC = () => {
                         name="transmission"
                         value={formData.transmission}
                         onChange={handleInputChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
+                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
                       >
                         {TRANSMISSION_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -1425,7 +1415,7 @@ export const RegisterPage: React.FC = () => {
                         name="preferredTime"
                         value={formData.preferredTime}
                         onChange={handleInputChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
                       >
                         {PRACTICAL_TIME_SLOTS.map((slot) => (
                           <option key={slot} value={slot}>
@@ -1514,13 +1504,13 @@ export const RegisterPage: React.FC = () => {
                     </div>
 
                     {/* Third Party Notice */}
-                    <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950">
+                    {/* <div className="flex items-start gap-2.5 p-3.5 bg-blue-50/70 border border-blue-200 rounded-lg text-xs text-blue-950">
                       <FaShieldAlt className="text-blue-700 mt-0.5 shrink-0 text-sm" />
                       <div>
                         <span className="font-bold">Handled Outside Rehotech by Trusted Third Party:</span>{' '}
                         All payments are handled outside Rehotech and securely processed by our trusted, licensed third-party payment partner (<strong>Paystack Ghana</strong>). Rehotech does not collect, receive, or store your credit/debit card numbers, banking credentials, or Mobile Money PINs.
                       </div>
-                    </div>
+                    </div> */}
 
                     {/* Optional Mobile Money Number */}
                     {formData.paymentMethod === 'Mobile Money (via Paystack)' && (
@@ -1574,7 +1564,7 @@ export const RegisterPage: React.FC = () => {
                         GH₵ {selectedPackage.price.toLocaleString()}
                       </div>
                       <span className="text-xs text-gray-600">
-                        {selectedCourse.title} • {formData.transmission}
+                        {selectedCourse.title}
                       </span>
                     </div>
 

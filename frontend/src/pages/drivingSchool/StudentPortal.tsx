@@ -94,11 +94,11 @@ export const StudentPortal: React.FC = () => {
   };
 
   const stagesList = [
-    { num: 1, title: 'Registration & Eye Test', subtitle: 'Documentation & Medical Assessment' },
-    { num: 2, title: 'Theory & Highway Code', subtitle: '7 DVLA Theory Curriculum Modules' },
-    { num: 3, title: 'Practical In-Car Training', subtitle: '8 Practical In-Car Sessions' },
-    { num: 4, title: 'Mock Road Exam', subtitle: 'Internal Evaluation & Competency Review' },
-    { num: 5, title: 'DVLA License Issued', subtitle: 'Official Certification & Licensing' },
+    { num: 1, title: 'Eye Test & Permit', subtitle: 'Medical & Permit' },
+    { num: 2, title: 'Theory & Code', subtitle: '7 Modules' },
+    { num: 3, title: 'Practical Sessions', subtitle: '8 Sessions' },
+    { num: 4, title: 'Mock Exam', subtitle: 'Readiness Test' },
+    { num: 5, title: 'License Issued', subtitle: 'Certification' },
   ];
 
   // ── Stage 2: DVLA Ghana Theory Curriculum ────────────────────────────────
@@ -384,8 +384,8 @@ export const StudentPortal: React.FC = () => {
   };
 
   return (
-    <div className="py-8 bg-gray-50 min-h-screen">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+    <div className="py-10 bg-gray-50 min-h-screen">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
         {!isAuthenticated ? (
           /* Student Login Card */
           <div className="max-w-md mx-auto bg-white border border-gray-200 rounded p-8 text-center">
@@ -467,77 +467,49 @@ export const StudentPortal: React.FC = () => {
         ) : (
           /* Authenticated Dashboard */
           <>
-            {/* Developer Preview Bar (Subtle & Functional) */}
-            <div className="bg-white border border-gray-200 rounded p-3 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-gray-700 uppercase tracking-wider text-[11px]">
-                  Stage Preview:
-                </span>
-                <span className="text-gray-500 text-[11px]">
-                  Select any stage to inspect its curriculum and records.
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-1">
-                {stagesList.map((stg, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveStage(idx)}
-                    className={`px-2.5 py-1 rounded text-xs transition ${
-                      activeStage === idx
-                        ? 'bg-blue-700 text-white font-semibold'
-                        : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-                    }`}
-                  >
-                    Stage {stg.num}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {/* Student Header Card */}
-            <div className="bg-white border border-gray-200 rounded p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-              <div className="flex items-center gap-4">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-2xs">
+              <div className="flex items-center gap-5">
                 {currentStudent.passportPhotoUrl ? (
                   <img
                     src={currentStudent.passportPhotoUrl}
                     alt={currentStudent.fullName}
-                    className="w-16 h-16 rounded object-cover border border-gray-300 shrink-0"
+                    className="w-20 h-20 rounded-xl object-cover border border-gray-300 shrink-0 shadow-2xs"
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded bg-gray-100 text-gray-700 font-bold text-xl flex items-center justify-center shrink-0 border border-gray-300">
+                  <div className="w-20 h-20 rounded-xl bg-gray-100 text-gray-700 font-bold text-xl flex items-center justify-center shrink-0 border border-gray-300">
                     {currentStudent.fullName.charAt(0)}
                   </div>
                 )}
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="font-mono text-xs font-semibold bg-gray-100 text-gray-800 px-2 py-0.5 rounded border border-gray-200">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="font-mono text-xs font-semibold bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-md border border-gray-200">
                       {currentStudent.studentId}
                     </span>
-                    <span className="text-xs text-gray-600 bg-gray-50 px-2 py-0.5 rounded border border-gray-200">
+                    <span className="text-xs text-gray-600 bg-gray-50 px-2.5 py-0.5 rounded-md border border-gray-200">
                       Status: {currentStudent.status}
                     </span>
-                    <span className="text-xs text-gray-600 bg-gray-50 px-2 py-0.5 rounded border border-gray-200">
-                      Payment: Confirmed
+                    <span className="text-xs text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200 font-semibold">
+                      Owing: Gh₵ 0.00
                     </span>
                   </div>
                   <h1 className="text-2xl font-bold text-gray-900">{currentStudent.fullName}</h1>
-                  <p className="text-xs text-gray-500 mt-0.5">
-                    Course: <strong className="text-gray-800">{currentStudent.courseEnrolled}</strong> ({currentStudent.packageEnrolled})
+                  <p className="text-xs text-gray-500 mt-1">
+                    Course: <strong className="text-gray-800 font-medium">{currentStudent.courseEnrolled}</strong>
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-gray-100">
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-gray-100">
                 <button
                   onClick={() => setAskModalOpen(true)}
-                  className="px-3 py-1.5 border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold rounded inline-flex items-center gap-1.5 transition"
+                  className="px-3.5 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition"
                 >
-                  <FaWhatsapp className="text-gray-600" /> Instructor Contact
+                  <FaWhatsapp className="text-gray-600" /> Instructor
                 </button>
                 <button
                   onClick={handleLogout}
-                  className="px-3 py-1.5 border border-gray-300 text-gray-700 hover:bg-gray-100 text-xs font-medium rounded inline-flex items-center gap-1.5 transition"
+                  className="px-3.5 py-2 border border-gray-300 text-gray-700 hover:bg-gray-100 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition"
                 >
                   <FaSignOutAlt /> Sign Out
                 </button>
@@ -545,22 +517,22 @@ export const StudentPortal: React.FC = () => {
             </div>
 
             {/* 5-Step Licensing Progression */}
-            <div className="bg-white border border-gray-200 rounded p-6">
-              <div className="flex justify-between items-center mb-4">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs">
+              <div className="flex justify-between items-center mb-5">
                 <div>
                   <h3 className="font-bold text-sm text-gray-900">
-                    DVLA Licensing Progression
+                    Licensing Progression
                   </h3>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 mt-0.5">
                     Stage {currentStudent.completedStages} of 5 Completed
                   </p>
                 </div>
-                <span className="text-xs text-blue-700 font-semibold">
-                  Viewing Stage {activeStage + 1}
+                <span className="text-xs text-blue-700 font-semibold bg-blue-50 px-3 py-1 rounded-full">
+                  Stage {activeStage + 1} Selected
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {stagesList.map((stg, idx) => {
                   const isDone = idx < currentStudent.completedStages;
                   const isCurrent = idx === currentStudent.completedStages - 1;
@@ -570,31 +542,27 @@ export const StudentPortal: React.FC = () => {
                     <button
                       key={idx}
                       onClick={() => setActiveStage(idx)}
-                      className={`p-3 rounded border text-left transition cursor-pointer ${
-                        isSelected
-                          ? 'border-blue-700 bg-blue-50/50 text-blue-950 font-semibold'
-                          : isDone
-                          ? 'bg-gray-50 border-gray-200 text-gray-800'
+                      className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${isSelected
+                        ? 'border-blue-700 bg-blue-50/50 text-blue-950 font-semibold shadow-xs'
+                        : isDone
+                          ? 'bg-gray-50 border-gray-200 text-gray-800 hover:bg-gray-100/70'
                           : isCurrent
-                          ? 'border-gray-400 bg-white text-gray-900 font-semibold'
-                          : 'bg-white border-gray-200 text-gray-400'
-                      }`}
+                            ? 'border-gray-400 bg-white text-gray-900 font-semibold'
+                            : 'bg-white border-gray-200 text-gray-400 hover:bg-gray-50'
+                        }`}
                     >
-                      <div className="flex items-center justify-between text-[11px] mb-1">
-                        <span className="text-gray-400">Step 0{stg.num}</span>
+                      <div className="flex items-center justify-between text-[11px] mb-1.5">
+                        <span className="text-gray-400">0{stg.num}</span>
                         {isDone ? (
-                          <span className="text-gray-700 font-medium">Completed</span>
+                          <span className="text-emerald-700 font-medium">Done</span>
                         ) : isCurrent ? (
                           <span className="text-blue-700 font-medium">Current</span>
                         ) : (
                           <span className="text-gray-400">Pending</span>
                         )}
                       </div>
-                      <div className="text-xs font-bold leading-tight mb-1 text-gray-900">
+                      <div className="text-xs font-bold leading-tight text-gray-900">
                         {stg.title}
-                      </div>
-                      <div className="text-[10px] text-gray-500 line-clamp-1">
-                        {stg.subtitle}
                       </div>
                     </button>
                   );
@@ -603,26 +571,26 @@ export const StudentPortal: React.FC = () => {
             </div>
 
             {/* Current Lesson / Video Delivery Card */}
-            <div className="bg-white border border-gray-200 rounded p-6">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs space-y-5">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
                 <div>
-                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block">
+                  <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block">
                     Current Training Assignment
                   </span>
-                  <h3 className="font-bold text-base text-gray-900 mt-0.5">
+                  <h3 className="font-bold text-lg text-gray-900 mt-1">
                     {currentStudent.nextLesson?.title || 'Course Orientation'}
                   </h3>
                 </div>
-                <span className="text-xs bg-gray-100 text-gray-700 border border-gray-200 px-2 py-0.5 rounded font-medium">
-                  Self-Paced Video Module
+                <span className="text-xs bg-gray-100 text-gray-700 border border-gray-200 px-3 py-1 rounded-full font-medium">
+                  Video Module
                 </span>
               </div>
 
               {currentStudent.nextLesson ? (
-                <div className="border border-gray-200 bg-gray-50 rounded p-5 space-y-4">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-gray-600">
+                <div className="border border-gray-200 bg-gray-50/70 rounded-xl p-5 space-y-4">
+                  <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-gray-600">
                     <div>
-                      <span className="font-semibold text-gray-800">Module Type:</span>{' '}
+                      <span className="font-semibold text-gray-800">Module:</span>{' '}
                       {currentStudent.nextLesson.type}
                     </div>
                     <div>
@@ -630,16 +598,12 @@ export const StudentPortal: React.FC = () => {
                       {currentStudent.nextLesson.date} at {currentStudent.nextLesson.time}
                     </div>
                     <div>
-                      <span className="font-semibold text-gray-800">Assigned Instructor:</span>{' '}
+                      <span className="font-semibold text-gray-800">Instructor:</span>{' '}
                       {currentStudent.nextLesson.instructor}
                     </div>
                   </div>
 
-                  <p className="text-xs text-gray-600 leading-relaxed">
-                    Theoretical modules are provided via high-definition pre-recorded sessions available at all times. After viewing the video material, complete the module quiz to verify comprehension. You may direct questions to your assigned instructor via messaging or attend optional live Q&A sessions.
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-200">
+                  <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-gray-200/80">
                     <button
                       onClick={() =>
                         setSelectedVideo({
@@ -648,14 +612,14 @@ export const StudentPortal: React.FC = () => {
                           module: currentStudent.nextLesson?.type || 'Theory & Practical Prep',
                         })
                       }
-                      className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded transition inline-flex items-center gap-1.5"
+                      className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded-lg transition inline-flex items-center gap-1.5 shadow-xs"
                     >
-                      <FaPlay className="text-[10px]" /> Watch Lesson Video
+                      <FaPlay className="text-[9px]" /> Watch Video
                     </button>
 
                     <button
                       onClick={() => setAskModalOpen(true)}
-                      className="px-4 py-2 border border-gray-300 hover:bg-white text-gray-700 font-semibold text-xs rounded transition inline-flex items-center gap-1.5"
+                      className="px-4 py-2 border border-gray-300 hover:bg-white text-gray-700 font-semibold text-xs rounded-lg transition inline-flex items-center gap-1.5"
                     >
                       Ask Question
                     </button>
@@ -663,14 +627,13 @@ export const StudentPortal: React.FC = () => {
                     {currentStudent.nextLesson.hasLiveQA && (
                       <button
                         onClick={() => setZoomRsvp(!zoomRsvp)}
-                        className={`px-3 py-2 text-xs font-medium rounded transition inline-flex items-center gap-1.5 border ${
-                          zoomRsvp
-                            ? 'bg-gray-100 text-gray-800 border-gray-300'
-                            : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
-                        }`}
+                        className={`px-3.5 py-2 text-xs font-medium rounded-lg transition inline-flex items-center gap-1.5 border ${zoomRsvp
+                          ? 'bg-blue-50 text-blue-800 border-blue-200 font-semibold'
+                          : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+                          }`}
                       >
                         <FaVideo className="text-[10px]" />
-                        {zoomRsvp ? 'Optional Q&A: Attending' : 'Optional Live Q&A RSVP'}
+                        {zoomRsvp ? 'Attending Q&A' : 'Live Q&A RSVP'}
                       </button>
                     )}
                   </div>
@@ -682,83 +645,42 @@ export const StudentPortal: React.FC = () => {
 
             {/* STAGE 1: REGISTRATION & MEDICAL */}
             {activeStage === 0 && (
-              <div className="bg-white border border-gray-200 rounded p-6 space-y-4">
-                <div className="border-b border-gray-200 pb-3 flex justify-between items-center">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs space-y-6">
+                <div className="border-b border-gray-200 pb-4 flex justify-between items-center">
                   <div>
                     <h3 className="font-bold text-base text-gray-900">
-                      Stage 1: Registration, Verification & Eye Test
+                      Eye Test & DVLA Learner's Permit
                     </h3>
-                    <p className="text-xs text-gray-500">Official documentation and medical clearance records.</p>
+                    <p className="text-xs text-gray-500 mt-0.5">Medical clearance and permit status.</p>
                   </div>
-                  <span className="text-xs font-semibold text-gray-700 bg-gray-100 px-2.5 py-1 rounded border border-gray-200">
-                    Status: Verified
+                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    Verified
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50/50 space-y-1">
-                    <div className="flex justify-between font-semibold text-gray-800">
-                      <span>1.1 Personal Registration</span>
-                      <span className="text-blue-700">Verified</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 space-y-1.5">
+                    <div className="flex justify-between items-center font-semibold text-gray-800">
+                      <span>Certified Eye Examination</span>
+                      <span className="text-blue-700 font-bold">Passed (6/6)</span>
                     </div>
-                    <p className="text-gray-600">Applicant profile and contact details registered in administrative records.</p>
-                    <div className="text-gray-400 font-mono text-[11px]">Ref: REF-REHO-884920</div>
+                    <div className="text-gray-400 font-mono text-[11px]">Cert: REHO-OPT-2026-119</div>
                   </div>
 
-                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50/50 space-y-1">
-                    <div className="flex justify-between font-semibold text-gray-800">
-                      <span>1.2 National Identity Document</span>
-                      <span className="text-blue-700">Verified</span>
+                  <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 space-y-1.5">
+                    <div className="flex justify-between items-center font-semibold text-gray-800">
+                      <span>DVLA Learner's Permit</span>
+                      <span className="text-blue-700 font-bold">Issued</span>
                     </div>
-                    <p className="text-gray-600">Ghana Card authenticated and cross-referenced with national database.</p>
-                    <div className="text-gray-400 font-mono text-[11px]">{currentStudent.idType || 'Ghana Card'}: {currentStudent.idNumber || 'GHA-721839201-4'}</div>
-                  </div>
-
-                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50/50 space-y-1">
-                    <div className="flex justify-between font-semibold text-gray-800">
-                      <span>1.3 Biometric Photo Capture</span>
-                      <span className="text-blue-700">Approved</span>
-                    </div>
-                    <p className="text-gray-600">DVLA-compliant biometric passport photograph on file for permit issuance.</p>
-                    <div className="text-gray-400 text-[11px]">Format: White background standard</div>
-                  </div>
-
-                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50/50 space-y-1">
-                    <div className="flex justify-between font-semibold text-gray-800">
-                      <span>1.4 Enrolment & Tuition Payment</span>
-                      <span className="text-blue-700">Paid</span>
-                    </div>
-                    <p className="text-gray-600">Tuition, vehicle maintenance levy, and DVLA processing fees settled.</p>
-                    <div className="text-gray-400 font-mono text-[11px]">Transaction: Paystack GHS 2,850.00</div>
-                  </div>
-
-                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50/50 space-y-1">
-                    <div className="flex justify-between font-semibold text-gray-800">
-                      <span>1.5 Certified Eye Examination</span>
-                      <span className="text-blue-700">Passed (6/6)</span>
-                    </div>
-                    <p className="text-gray-600">Visual acuity and color discrimination exam completed at accredited clinic.</p>
-                    <div className="text-gray-400 font-mono text-[11px]">Certificate: REHO-OPT-2026-119</div>
-                  </div>
-
-                  <div className="p-3.5 rounded border border-gray-200 bg-gray-50/50 space-y-1">
-                    <div className="flex justify-between font-semibold text-gray-800">
-                      <span>1.6 DVLA Learner's Permit</span>
-                      <span className="text-blue-700">Issued</span>
-                    </div>
-                    <p className="text-gray-600">Provisional learner permit registered. Authorized for on-road training.</p>
-                    <div className="text-gray-400 font-mono text-[11px]">Permit No: DVLA-LP-2026-44021</div>
+                    <div className="text-gray-400 font-mono text-[11px]">Permit: DVLA-LP-2026-44021</div>
                   </div>
                 </div>
 
-                <div className="p-3 rounded border border-gray-200 bg-gray-50 flex items-center justify-between text-xs">
-                  <div>
-                    <span className="font-semibold text-gray-800">Official Registration Slip:</span>
-                    <span className="text-gray-500 ml-2">Download summary for documentation purposes.</span>
-                  </div>
+                <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-gray-800">Official Registration Slip</span>
                   <button
                     onClick={() => alert('Downloading official Rehotech Enrollment & Medical Record Slip...')}
-                    className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded text-xs transition"
+                    className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-lg text-xs transition shadow-xs"
                   >
                     Download Slip (PDF)
                   </button>
@@ -768,24 +690,24 @@ export const StudentPortal: React.FC = () => {
 
             {/* STAGE 2: THEORY & HIGHWAY CODE */}
             {activeStage === 1 && (
-              <div className="bg-white border border-gray-200 rounded p-6 space-y-4">
-                <div className="border-b border-gray-200 pb-3 flex justify-between items-center">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs space-y-6">
+                <div className="border-b border-gray-200 pb-4 flex justify-between items-center">
                   <div>
                     <h3 className="font-bold text-base text-gray-900">
-                      Stage 2: Theory & Ghana Highway Code (7 Modules)
+                      Theory & Ghana Highway Code
                     </h3>
-                    <p className="text-xs text-gray-500">Official DVLA syllabus modules (18 minimum classroom hours equivalent).</p>
+                    <p className="text-xs text-gray-500 mt-0.5">7 DVLA curriculum modules.</p>
                   </div>
-                  <span className="text-xs font-semibold text-gray-700 bg-gray-100 px-2.5 py-1 rounded border border-gray-200">
-                    3 of 7 Modules Completed
+                  <span className="text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full border border-gray-200">
+                    3 of 7 Completed
                   </span>
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {theoryModules.map((mod) => (
                     <div
                       key={mod.id}
-                      className="border border-gray-200 rounded p-3.5 hover:border-gray-300 transition bg-white"
+                      className="border border-gray-200 rounded-xl p-4 hover:border-blue-200 transition bg-white"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-1">
@@ -793,26 +715,25 @@ export const StudentPortal: React.FC = () => {
                             <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
                               Module {mod.num}
                             </span>
-                            <span className="text-xs text-gray-500">
-                              {mod.duration} • {mod.format}
+                            <span className="text-xs text-gray-400">
+                              {mod.duration}
                             </span>
                             {mod.status === 'Completed' && (
-                              <span className="text-xs font-medium text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
+                              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                                 Completed ({mod.score})
                               </span>
                             )}
                             {mod.status === 'In Progress' && (
-                              <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                              <span className="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                                 In Progress
                               </span>
                             )}
                             {mod.status === 'Pending' && (
-                              <span className="text-xs text-gray-400">Pending</span>
+                              <span className="text-[11px] text-gray-400">Pending</span>
                             )}
                           </div>
 
                           <h4 className="font-semibold text-sm text-gray-900">{mod.title}</h4>
-                          <p className="text-xs text-gray-600 max-w-2xl">{mod.summary}</p>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
@@ -824,13 +745,13 @@ export const StudentPortal: React.FC = () => {
                                 module: `Module ${mod.num}`,
                               })
                             }
-                            className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded transition inline-flex items-center gap-1"
+                            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5 shadow-xs"
                           >
-                            <FaPlay className="text-[10px]" /> Watch Video
+                            <FaPlay className="text-[9px]" /> Watch
                           </button>
                           <button
                             onClick={() => handleOpenQuiz(mod)}
-                            className="px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-semibold rounded transition"
+                            className="px-3.5 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg transition"
                           >
                             Quiz
                           </button>
@@ -844,56 +765,53 @@ export const StudentPortal: React.FC = () => {
 
             {/* STAGE 3: PRACTICAL IN-CAR TRAINING */}
             {activeStage === 2 && (
-              <div className="bg-white border border-gray-200 rounded p-6 space-y-4">
-                <div className="border-b border-gray-200 pb-3 flex justify-between items-center">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs space-y-6">
+                <div className="border-b border-gray-200 pb-4 flex justify-between items-center">
                   <div>
                     <h3 className="font-bold text-base text-gray-900">
-                      Stage 3: Practical In-Car Training (8 Sessions)
+                      Practical In-Car Training
                     </h3>
-                    <p className="text-xs text-gray-500">One-on-one on-wheel sessions in certified modern training vehicles.</p>
+                    <p className="text-xs text-gray-500 mt-0.5">8 in-car driving sessions.</p>
                   </div>
                   <button
                     onClick={() => setRescheduleModalOpen(true)}
-                    className="px-3 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-semibold rounded transition inline-flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5"
                   >
-                    <FaCalendarAlt className="text-xs text-gray-500" /> Reschedule Session
+                    <FaCalendarAlt className="text-xs text-gray-500" /> Reschedule
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {practicalSessions.map((ses) => (
                     <div
                       key={ses.id}
-                      className={`p-3.5 rounded border transition ${
-                        ses.status === 'Scheduled'
-                          ? 'border-blue-700 bg-blue-50/20'
-                          : 'border-gray-200 bg-white'
-                      }`}
+                      className={`p-4 rounded-xl border transition space-y-3 ${ses.status === 'Scheduled'
+                        ? 'border-blue-700 bg-blue-50/20'
+                        : 'border-gray-200 bg-white'
+                        }`}
                     >
-                      <div className="flex items-center justify-between mb-1.5">
+                      <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-gray-700">
                           {ses.session}
                         </span>
-                        <span className={`text-xs px-2 py-0.5 rounded border ${
-                          ses.status === 'Completed'
-                            ? 'bg-gray-100 text-gray-700 border-gray-200'
-                            : ses.status === 'Scheduled'
+                        <span className={`text-[11px] px-2 py-0.5 rounded border ${ses.status === 'Completed'
+                          ? 'bg-gray-100 text-gray-700 border-gray-200'
+                          : ses.status === 'Scheduled'
                             ? 'bg-blue-50 text-blue-700 border-blue-200 font-semibold'
                             : 'bg-gray-50 text-gray-500 border-gray-200'
-                        }`}>
+                          }`}>
                           {ses.status}
                         </span>
                       </div>
 
-                      <h4 className="font-semibold text-sm text-gray-900 mb-1">{ses.title}</h4>
-                      <p className="text-xs text-gray-500 mb-1">
-                        Instructor: {ses.instructor} • Vehicle: {ses.vehicle}
-                      </p>
-                      <p className="text-xs text-gray-600 bg-gray-50 p-2 rounded border border-gray-100 mb-2">
-                        {ses.notes}
-                      </p>
+                      <div>
+                        <h4 className="font-semibold text-sm text-gray-900">{ses.title}</h4>
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {ses.instructor} • Toyota Vitz
+                        </p>
+                      </div>
 
-                      <div className="flex justify-between items-center text-xs text-gray-500 pt-1 border-t border-gray-100">
+                      <div className="flex justify-between items-center text-xs text-gray-500 pt-2 border-t border-gray-100">
                         <span>{ses.date} at {ses.time}</span>
                         {ses.status === 'Scheduled' && (
                           <button
@@ -912,76 +830,73 @@ export const StudentPortal: React.FC = () => {
 
             {/* STAGE 4: MOCK ROAD EXAM */}
             {activeStage === 3 && (
-              <div className="bg-white border border-gray-200 rounded p-6 space-y-4">
-                <div className="border-b border-gray-200 pb-3 flex justify-between items-center">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs space-y-6">
+                <div className="border-b border-gray-200 pb-4 flex justify-between items-center">
                   <div>
                     <h3 className="font-bold text-base text-gray-900">
-                      Stage 4: Rehotech Internal Mock Road Exam
+                      Mock Road Exam
                     </h3>
-                    <p className="text-xs text-gray-500">Internal examination assessing official DVLA road safety readiness.</p>
+                    <p className="text-xs text-gray-500 mt-0.5">Internal DVLA readiness evaluation.</p>
                   </div>
-                  <span className="text-xs font-semibold text-gray-800 bg-gray-100 px-2.5 py-1 rounded border border-gray-200">
-                    Result: Passed (94%)
+                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    Passed (94%)
                   </span>
                 </div>
 
-                <div className="border border-gray-200 bg-gray-50 rounded p-5 space-y-3">
+                <div className="border border-gray-200 bg-gray-50/70 rounded-xl p-5 space-y-4">
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-gray-200 pb-3">
                     <div>
-                      <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Candidate Scorecard</span>
-                      <h4 className="text-xl font-bold text-gray-900">Overall Assessment Score: 94 / 100</h4>
+                      <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Scorecard</span>
+                      <h4 className="text-xl font-bold text-gray-900">94 / 100</h4>
                     </div>
-                    <span className="text-xs font-semibold px-3 py-1 bg-blue-700 text-white rounded">
+                    <span className="text-xs font-semibold px-3 py-1 bg-blue-700 text-white rounded-lg">
                       Qualified for DVLA Road Exam
                     </span>
                   </div>
 
-                  <p className="text-xs text-gray-700 leading-relaxed">
-                    "Candidate displayed high procedural compliance, consistent mirror observations, confident junction management, and accurate parallel parking. Recommendation approved for official DVLA test sitting."
+                  <p className="text-xs text-gray-600 leading-relaxed italic">
+                    "Candidate displayed high procedural compliance, mirror observations, and road positioning. Recommendation approved."
                   </p>
 
                   <div className="text-xs text-gray-500 pt-1">
-                    Chief Examiner: <strong className="text-gray-800">Mr. Stephen Otoo (Senior DVLA Accredited Assessor)</strong>
+                    Chief Examiner: <strong className="text-gray-800">Mr. Stephen Otoo</strong>
                   </div>
                 </div>
 
                 {/* Sub-components breakdown */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded border border-gray-200 bg-white space-y-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                  <div className="p-4 rounded-xl border border-gray-200 bg-white space-y-1">
                     <div className="flex justify-between font-semibold text-gray-800">
                       <span>Theory CBT Mock</span>
-                      <span className="text-blue-700">96%</span>
+                      <span className="text-blue-700 font-bold">96%</span>
                     </div>
-                    <p className="text-gray-500">100 Touch-screen multiple choice examination.</p>
                   </div>
 
-                  <div className="p-3 rounded border border-gray-200 bg-white space-y-1">
+                  <div className="p-4 rounded-xl border border-gray-200 bg-white space-y-1">
                     <div className="flex justify-between font-semibold text-gray-800">
                       <span>Yard Maneuvers</span>
-                      <span className="text-blue-700">92%</span>
+                      <span className="text-blue-700 font-bold">92%</span>
                     </div>
-                    <p className="text-gray-500">Parallel park, 3-point turn, and gradient stop.</p>
                   </div>
 
-                  <div className="p-3 rounded border border-gray-200 bg-white space-y-1">
+                  <div className="p-4 rounded-xl border border-gray-200 bg-white space-y-1">
                     <div className="flex justify-between font-semibold text-gray-800">
                       <span>Road Evaluation</span>
-                      <span className="text-blue-700">94%</span>
+                      <span className="text-blue-700 font-bold">94%</span>
                     </div>
-                    <p className="text-gray-500">30-minute in-traffic driving evaluation.</p>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded border border-gray-200 bg-gray-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs">
+                <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs">
                   <div>
-                    <span className="font-bold text-gray-900 block">Scheduled DVLA Examination Appointment</span>
-                    <span className="text-gray-600">Friday, 31 October 2026 at 09:00 AM • DVLA Greater Accra Regional Center</span>
+                    <span className="font-bold text-gray-900 block">DVLA Examination Appointment</span>
+                    <span className="text-gray-600">Friday, 31 October 2026 at 09:00 AM • Greater Accra Regional Center</span>
                   </div>
                   <button
                     onClick={() => alert('Official DVLA Test Confirmation Code: DVLA-EXAM-2026-8819\nAssigned Vehicle: Rehotech Training Fleet Vitz\nInstructor Escort: Mr. David Mensah')}
-                    className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded text-xs transition"
+                    className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-lg text-xs transition shadow-xs whitespace-nowrap"
                   >
-                    View Appointment Slip
+                    Appointment Slip
                   </button>
                 </div>
               </div>
@@ -989,76 +904,69 @@ export const StudentPortal: React.FC = () => {
 
             {/* STAGE 5: DVLA LICENSE ISSUED */}
             {activeStage === 4 && (
-              <div className="bg-white border border-gray-200 rounded p-6 space-y-4">
-                <div className="border-b border-gray-200 pb-3 flex justify-between items-center">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xs space-y-6">
+                <div className="border-b border-gray-200 pb-4 flex justify-between items-center">
                   <div>
                     <h3 className="font-bold text-base text-gray-900">
-                      Stage 5: Driver's License Issued & Certification
+                      Driver's License Issued
                     </h3>
-                    <p className="text-xs text-gray-500">Official graduation and credential verification.</p>
+                    <p className="text-xs text-gray-500 mt-0.5">Official licensing credentials.</p>
                   </div>
-                  <span className="text-xs font-semibold text-gray-800 bg-gray-100 px-2.5 py-1 rounded border border-gray-200">
-                    Status: Licensed
+                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    Licensed
                   </span>
                 </div>
 
-                <div className="border border-gray-200 bg-gray-50 rounded p-5 space-y-4">
+                <div className="border border-gray-200 bg-gray-50/70 rounded-xl p-5 space-y-4">
                   <div>
-                    <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Accreditation Milestone</span>
-                    <h4 className="text-xl font-bold text-gray-900 mt-1">
-                      Official DVLA Class B Driver's License Issued
+                    <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Milestone</span>
+                    <h4 className="text-lg font-bold text-gray-900 mt-1">
+                      DVLA Class B Driver's License Issued
                     </h4>
-                    <p className="text-xs text-gray-600 mt-1">
-                      {currentStudent.fullName} has fulfilled all theoretical, medical, and practical licensing criteria mandated by the Driver and Vehicle Licensing Authority of Ghana.
-                    </p>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-3 border-t border-gray-200">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs pt-3 border-t border-gray-200">
                     <div>
-                      <span className="text-gray-400 block text-[11px]">License Card Number:</span>
+                      <span className="text-gray-400 block text-[11px]">License Card:</span>
                       <span className="font-mono font-bold text-gray-800">GHA-DL-2026-904128</span>
                     </div>
                     <div>
-                      <span className="text-gray-400 block text-[11px]">License Class:</span>
-                      <span className="font-bold text-gray-800">Class B (Private Cars)</span>
+                      <span className="text-gray-400 block text-[11px]">Class:</span>
+                      <span className="font-bold text-gray-800">Class B</span>
                     </div>
                     <div>
                       <span className="text-gray-400 block text-[11px]">Validity:</span>
-                      <span className="font-bold text-gray-800">10 Years (Oct 2036)</span>
+                      <span className="font-bold text-gray-800">10 Years</span>
                     </div>
                     <div>
-                      <span className="text-gray-400 block text-[11px]">Collection Status:</span>
-                      <span className="font-semibold text-gray-800">Ready for Collection</span>
+                      <span className="text-gray-400 block text-[11px]">Status:</span>
+                      <span className="font-semibold text-emerald-700">Ready for Collection</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded border border-gray-200 bg-white space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  <div className="p-4 rounded-xl border border-gray-200 bg-white space-y-3">
                     <h4 className="font-bold text-gray-900">Certificate of Competence</h4>
-                    <p className="text-gray-600">
-                      Accredited completion certificate issued by Rehotech Ghana Limited Driving School & Licensing Division.
-                    </p>
+                    <p className="text-gray-500">Accredited completion certificate issued by Rehotech.</p>
                     <button
                       onClick={() => setCertificateModalOpen(true)}
-                      className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded text-xs transition inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-lg text-xs transition inline-flex items-center gap-1.5 shadow-xs"
                     >
                       <FaFileDownload className="text-xs" /> View Certificate
                     </button>
                   </div>
 
-                  <div className="p-3.5 rounded border border-gray-200 bg-white space-y-2">
+                  <div className="p-4 rounded-xl border border-gray-200 bg-white space-y-3">
                     <h4 className="font-bold text-gray-900">Physical Card Collection</h4>
-                    <p className="text-gray-600">
-                      Collect your printed biometric license card at the Rehotech East Legon office or request courier delivery.
-                    </p>
+                    <p className="text-gray-500">Collect at East Legon office or request delivery.</p>
                     <a
                       href="https://wa.me/233243744631?text=Hello%20Rehotech,%20I%20would%20like%20to%20arrange%20collection%20of%20my%20DVLA%20license%20card."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded text-xs transition inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg text-xs transition inline-flex items-center gap-1.5"
                     >
-                      <FaWhatsapp className="text-gray-600" /> Arrange Card Dispatch
+                      <FaWhatsapp className="text-gray-600" /> Arrange Delivery
                     </a>
                   </div>
                 </div>
@@ -1066,37 +974,37 @@ export const StudentPortal: React.FC = () => {
             )}
 
             {/* Student Administrative Metadata */}
-            <div className="bg-white border border-gray-200 rounded p-6 text-xs">
-              <h3 className="font-bold text-gray-900 mb-3 pb-2 border-b border-gray-100">
-                Registered Student Record
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 text-xs shadow-2xs space-y-4">
+              <h3 className="font-bold text-sm text-gray-900 pb-3 border-b border-gray-100">
+                Student Record
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-gray-600">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-4 gap-x-6 text-gray-600">
                 <div>
-                  <span className="text-gray-400 block mb-0.5">Full Name:</span>
+                  <span className="text-gray-400 block text-[11px] mb-0.5">Full Name</span>
                   <span className="font-semibold text-gray-800">{currentStudent.fullName}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block mb-0.5">Phone Number:</span>
+                  <span className="text-gray-400 block text-[11px] mb-0.5">Phone Number</span>
                   <span className="font-semibold text-gray-800">{currentStudent.phone}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block mb-0.5">Email Address:</span>
+                  <span className="text-gray-400 block text-[11px] mb-0.5">Email</span>
                   <span className="font-semibold text-gray-800">{currentStudent.email}</span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block mb-0.5">Identity Document:</span>
+                  <span className="text-gray-400 block text-[11px] mb-0.5">ID Document</span>
                   <span className="font-semibold text-gray-800">
                     {currentStudent.idType || 'Ghana Card'}: {currentStudent.idNumber || 'GHA-721839201-4'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block mb-0.5">Emergency Contact:</span>
+                  <span className="text-gray-400 block text-[11px] mb-0.5">Emergency Contact</span>
                   <span className="font-semibold text-gray-800">
                     {currentStudent.emergencyContactName || 'Mary Otoo'} ({currentStudent.emergencyContactRelation || 'Spouse'})
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 block mb-0.5">Emergency Contact Phone:</span>
+                  <span className="text-gray-400 block text-[11px] mb-0.5">Emergency Phone</span>
                   <span className="font-semibold text-gray-800">
                     {currentStudent.emergencyContactPhone || '055 123 4567'}
                   </span>
@@ -1211,11 +1119,10 @@ export const StudentPortal: React.FC = () => {
                       {q.opts.map((opt, optIdx) => (
                         <label
                           key={optIdx}
-                          className={`flex items-center gap-2 p-2 rounded border text-xs cursor-pointer transition ${
-                            quizAnswers[qIdx] === optIdx
-                              ? 'border-blue-700 bg-blue-50 text-blue-900 font-semibold'
-                              : 'border-gray-200 hover:bg-gray-50 text-gray-700'
-                          }`}
+                          className={`flex items-center gap-2 p-2 rounded border text-xs cursor-pointer transition ${quizAnswers[qIdx] === optIdx
+                            ? 'border-blue-700 bg-blue-50 text-blue-900 font-semibold'
+                            : 'border-gray-200 hover:bg-gray-50 text-gray-700'
+                            }`}
                         >
                           <input
                             type="radio"

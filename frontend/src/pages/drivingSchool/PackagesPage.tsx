@@ -108,7 +108,7 @@ export const PackagesPage: React.FC = () => {
                 Corporate &amp; Institutional Fleet Training
               </h3>
               <p className="text-gray-500 text-xs sm:text-sm mt-1 max-w-xl leading-relaxed">
-                Volume discounts up to 20%, customized training schedules per driver, and instant official Proforma Invoices.
+                Customized training schedules per driver, dedicated fleet liaison, and instant official Proforma Invoices.
               </p>
             </div>
             <Link

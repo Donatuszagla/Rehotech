@@ -44,6 +44,7 @@
   .trapezium-right {
     clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
   }
+
   .trapezium-left {
     clip-path: polygon(0% 0%, 90% 0%, 100% 100%, 0% 100%);
   }
@@ -51,9 +52,12 @@
 
 /* ── Floating Micro-Animation (Inspired by Stevens elementor-animation-float) ── */
 @keyframes floatBob {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-8px);
   }

@@ -17,7 +17,6 @@ import {
   FaUsers,
   FaUserPlus,
   FaTrash,
-  FaPercent,
   FaCheckCircle,
   FaFileInvoiceDollar,
   FaPrint,
@@ -109,7 +108,7 @@ export const CorporateRegistrationFlow: React.FC<{
   const [currentStep, setCurrentStep] = useState<'form' | 'payment' | 'invoice_view' | 'success'>('form');
   const [paymentChannel, setPaymentChannel] = useState<'momo' | 'card'>('momo');
 
-  // ── Live Pricing & Volume Discount Calculation ───────────────────────
+  // ── Live Tuition Pricing Calculation ───────────────────────
   const getPackagePrice = (packageId: string) => {
     const pkg = packagesList.find((p) => p.id === packageId);
     return pkg ? pkg.price : 2600;
@@ -122,21 +121,7 @@ export const CorporateRegistrationFlow: React.FC<{
 
   const traineeCount = trainees.length;
   const subtotal = trainees.reduce((acc, t) => acc + getPackagePrice(t.packageId), 0);
-
-  // Tiered Volume Discount:
-  // 1 trainee: 0%, 2: 5%, 3-4: 7.5%, 5-9: 10%, 10-19: 15%, 20+: 20%
-  const calculateTierDiscount = (count: number): { percent: number; nextTierAt: number | null; nextTierPercent: number | null } => {
-    if (count >= 20) return { percent: 20, nextTierAt: null, nextTierPercent: null };
-    if (count >= 10) return { percent: 15, nextTierAt: 20, nextTierPercent: 20 };
-    if (count >= 5) return { percent: 10, nextTierAt: 10, nextTierPercent: 15 };
-    if (count >= 3) return { percent: 7.5, nextTierAt: 5, nextTierPercent: 10 };
-    if (count >= 2) return { percent: 5, nextTierAt: 3, nextTierPercent: 7.5 };
-    return { percent: 0, nextTierAt: 2, nextTierPercent: 5 };
-  };
-
-  const discountInfo = calculateTierDiscount(traineeCount);
-  const discountAmount = Math.round((subtotal * discountInfo.percent) / 100);
-  const totalAmountDue = Math.max(0, subtotal - discountAmount);
+  const totalAmountDue = subtotal;
 
   // ── Trainee Roster Management ────────────────────────────────────────
   const handleAddTrainee = () => {
@@ -485,18 +470,11 @@ export const CorporateRegistrationFlow: React.FC<{
         <div className="flex justify-end">
           <div className="w-full sm:w-80 bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-2 text-xs">
             <div className="flex justify-between text-gray-600">
-              <span>Gross Tuition Subtotal:</span>
+              <span>Tuition Subtotal:</span>
               <span className="font-mono font-medium">GH₵ {submissionResult.subtotal.toLocaleString()}</span>
             </div>
 
-            {submissionResult.discountPercentage > 0 && (
-              <div className="flex justify-between text-emerald-700 font-medium pb-2 border-b border-gray-200">
-                <span>Corporate Volume Discount ({submissionResult.discountPercentage}%):</span>
-                <span className="font-mono">- GH₵ {submissionResult.discountAmount.toLocaleString()}</span>
-              </div>
-            )}
-
-            <div className="flex justify-between items-center text-sm font-bold text-gray-900 pt-1">
+            <div className="flex justify-between items-center text-sm font-bold text-gray-900 pt-1 border-t border-gray-200">
               <span>Total Payable Due:</span>
               <span className="text-base font-extrabold text-blue-900 font-mono">
                 GH₵ {submissionResult.totalAmountDue.toLocaleString()}
@@ -597,15 +575,9 @@ export const CorporateRegistrationFlow: React.FC<{
             <span className="font-bold text-gray-900">{submissionResult.traineeCount} Trainees</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-500">Standard Subtotal:</span>
+            <span className="text-gray-500">Tuition Subtotal:</span>
             <span className="font-mono">GH₵ {submissionResult.subtotal.toLocaleString()}</span>
           </div>
-          {submissionResult.discountPercentage > 0 && (
-            <div className="flex justify-between text-emerald-700 font-medium">
-              <span>Corporate Discount ({submissionResult.discountPercentage}%):</span>
-              <span className="font-mono">- GH₵ {submissionResult.discountAmount.toLocaleString()}</span>
-            </div>
-          )}
           <div className="flex justify-between items-center text-sm font-bold text-gray-900 pt-2 border-t border-gray-200">
             <span>Amount Due:</span>
             <span className="text-blue-900 text-base font-extrabold font-mono">
@@ -623,11 +595,10 @@ export const CorporateRegistrationFlow: React.FC<{
             <button
               type="button"
               onClick={() => setPaymentChannel('momo')}
-              className={`p-3 rounded-lg border text-left flex items-center gap-3 transition ${
-                paymentChannel === 'momo'
-                  ? 'border-blue-700 bg-blue-50/50 text-blue-900 ring-1 ring-blue-700'
-                  : 'border-gray-200 hover:border-gray-300'
-              }`}
+              className={`p-3 rounded-lg border text-left flex items-center gap-3 transition ${paymentChannel === 'momo'
+                ? 'border-blue-700 bg-blue-50/50 text-blue-900 ring-1 ring-blue-700'
+                : 'border-gray-200 hover:border-gray-300'
+                }`}
             >
               <FaMobileAlt className="text-xl text-blue-700 shrink-0" />
               <div>
@@ -639,11 +610,10 @@ export const CorporateRegistrationFlow: React.FC<{
             <button
               type="button"
               onClick={() => setPaymentChannel('card')}
-              className={`p-3 rounded-lg border text-left flex items-center gap-3 transition ${
-                paymentChannel === 'card'
-                  ? 'border-blue-700 bg-blue-50/50 text-blue-900 ring-1 ring-blue-700'
-                  : 'border-gray-200 hover:border-gray-300'
-              }`}
+              className={`p-3 rounded-lg border text-left flex items-center gap-3 transition ${paymentChannel === 'card'
+                ? 'border-blue-700 bg-blue-50/50 text-blue-900 ring-1 ring-blue-700'
+                : 'border-gray-200 hover:border-gray-300'
+                }`}
             >
               <FaCreditCard className="text-xl text-blue-600 shrink-0" />
               <div>
@@ -692,30 +662,7 @@ export const CorporateRegistrationFlow: React.FC<{
       onSubmit={handleSubmit}
       className="space-y-6"
     >
-      {/* Top Notice */}
-      <div className="bg-white border border-gray-200 p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-2xs">
-        <div>
-          <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded uppercase tracking-wider">
-            Corporate & Fleet Admissions
-          </span>
-          <h2 className="text-base sm:text-lg font-bold text-gray-900 mt-1">
-            Institutional Driving & Staff Certification
-          </h2>
-          <p className="text-gray-500 text-xs mt-0.5 max-w-xl">
-            Bulk driver enrollment with automated tiered volume discounts.
-          </p>
-        </div>
 
-        {onSwitchToIndividual && (
-          <button
-            type="button"
-            onClick={onSwitchToIndividual}
-            className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium rounded border border-gray-300 transition whitespace-nowrap"
-          >
-            ← Individual Application
-          </button>
-        )}
-      </div>
 
       {submitError && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-xs flex items-center gap-2">
@@ -729,7 +676,7 @@ export const CorporateRegistrationFlow: React.FC<{
         <div className="border-b border-gray-200 pb-3 flex items-center gap-2">
           <FaBuilding className="text-blue-700 text-base" />
           <div>
-            <h3 className="text-sm font-bold text-gray-900">1. Institution & Liaison Profile</h3>
+            <h3 className="text-sm font-bold text-gray-900">Institution & Liaison Profile</h3>
             <p className="text-[11px] text-gray-500">Provide company credentials and administrative contact details.</p>
           </div>
         </div>
@@ -737,16 +684,15 @@ export const CorporateRegistrationFlow: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Company / Institution Name *
+              Company *
             </label>
             <input
               type="text"
-              placeholder="e.g. Ghana Cocoa Board, Newmont Ltd"
+              placeholder="Ghana Cocoa Board"
               value={orgData.companyName}
               onChange={(e) => setOrgData({ ...orgData, companyName: e.target.value })}
-              className={`w-full p-2.5 rounded border text-xs ${
-                formErrors.companyName ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
-              }`}
+              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.companyName ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+                }`}
             />
             {formErrors.companyName && (
               <span className="text-[11px] text-red-600 mt-1 block">{formErrors.companyName}</span>
@@ -755,29 +701,28 @@ export const CorporateRegistrationFlow: React.FC<{
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Tax Identification No. (TIN / Reg No)
+              TIN / Reg No
             </label>
             <input
               type="text"
-              placeholder="e.g. C0001234567 (Optional for invoice)"
+              placeholder="Ghana Revenue Authority"
               value={orgData.tinNumber}
               onChange={(e) => setOrgData({ ...orgData, tinNumber: e.target.value })}
-              className="w-full p-2.5 rounded border border-gray-300 text-xs"
+              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm"
             />
           </div>
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Coordinator / HR Contact Person *
+              Coordinator *
             </label>
             <input
               type="text"
-              placeholder="e.g. Patricia Lamptey (HR Manager)"
+              placeholder="Patricia Lamptey"
               value={orgData.contactPerson}
               onChange={(e) => setOrgData({ ...orgData, contactPerson: e.target.value })}
-              className={`w-full p-2.5 rounded border text-xs ${
-                formErrors.contactPerson ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
-              }`}
+              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.contactPerson ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+                }`}
             />
             {formErrors.contactPerson && (
               <span className="text-[11px] text-red-600 mt-1 block">{formErrors.contactPerson}</span>
@@ -786,16 +731,15 @@ export const CorporateRegistrationFlow: React.FC<{
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Official Email Address *
+              Email *
             </label>
             <input
               type="email"
-              placeholder="e.g. hr@companygh.com"
+              placeholder="hr@companygh.com"
               value={orgData.email}
               onChange={(e) => setOrgData({ ...orgData, email: e.target.value })}
-              className={`w-full p-2.5 rounded border text-xs ${
-                formErrors.email ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
-              }`}
+              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.email ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+                }`}
             />
             {formErrors.email && (
               <span className="text-[11px] text-red-600 mt-1 block">{formErrors.email}</span>
@@ -804,16 +748,15 @@ export const CorporateRegistrationFlow: React.FC<{
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Official Phone Number *
+              Phone Number *
             </label>
             <input
               type="tel"
-              placeholder="e.g. 024 123 4567"
+              placeholder="024 123 4567"
               value={orgData.phone}
               onChange={(e) => setOrgData({ ...orgData, phone: e.target.value })}
-              className={`w-full p-2.5 rounded border text-xs ${
-                formErrors.phone ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
-              }`}
+              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.phone ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+                }`}
             />
             {formErrors.phone && (
               <span className="text-[11px] text-red-600 mt-1 block">{formErrors.phone}</span>
@@ -822,25 +765,25 @@ export const CorporateRegistrationFlow: React.FC<{
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              WhatsApp Contact Number
+              WhatsApp Number
             </label>
             <input
               type="tel"
-              placeholder="e.g. 024 123 4567 (Optional)"
+              placeholder="024 123 4567"
               value={orgData.whatsappNumber}
               onChange={(e) => setOrgData({ ...orgData, whatsappNumber: e.target.value })}
-              className="w-full p-2.5 rounded border border-gray-300 text-xs"
+              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm"
             />
           </div>
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Preferred Academy Campus *
+              Academy Campus *
             </label>
             <select
               value={orgData.campus}
               onChange={(e) => setOrgData({ ...orgData, campus: e.target.value })}
-              className="w-full p-2.5 rounded border border-gray-300 text-xs bg-white"
+              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-xs bg-white"
             >
               {CAMPUSES.map((c) => (
                 <option key={c} value={c}>
@@ -857,7 +800,7 @@ export const CorporateRegistrationFlow: React.FC<{
             <select
               value={orgData.trainingLocationPreference}
               onChange={(e) => setOrgData({ ...orgData, trainingLocationPreference: e.target.value })}
-              className="w-full p-2.5 rounded border border-gray-300 text-xs bg-white"
+              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm bg-white"
             >
               <option value="Rehotech Training Grounds">At Rehotech Accredited Grounds</option>
               <option value="Client On-Site Fleet Premises">Client On-Site / Fleet Facility</option>
@@ -873,10 +816,10 @@ export const CorporateRegistrationFlow: React.FC<{
             <FaUsers className="text-blue-700 text-base" />
             <div>
               <h3 className="text-sm font-bold text-gray-900">
-                2. Trainee Roster & Package Assignments ({trainees.length})
+                Trainee Roster & Packages
               </h3>
               <p className="text-[11px] text-gray-500">
-                Assign customized packages for each personnel. Discounts apply automatically to the total.
+                Assign customized packages for each personnel.
               </p>
             </div>
           </div>
@@ -886,7 +829,7 @@ export const CorporateRegistrationFlow: React.FC<{
             onClick={handleAddTrainee}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 rounded text-xs font-semibold transition"
           >
-            <FaUserPlus /> Add Another Trainee
+            <FaUserPlus /> Add Trainee
           </button>
         </div>
 
@@ -906,7 +849,7 @@ export const CorporateRegistrationFlow: React.FC<{
                     <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-[10px]">
                       {index + 1}
                     </span>
-                    Trainee #{index + 1}
+                    Trainee {index + 1}
                   </span>
 
                   <div className="flex items-center gap-2">
@@ -933,12 +876,11 @@ export const CorporateRegistrationFlow: React.FC<{
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Kwame Mensah"
+                      placeholder="Kwame Mensah"
                       value={trainee.fullName}
                       onChange={(e) => handleTraineeChange(trainee.id, 'fullName', e.target.value)}
-                      className={`w-full p-2 rounded border bg-white ${
-                        nameError ? 'border-red-500' : 'border-gray-300'
-                      }`}
+                      className={`w-full p-2 mb-3 px-4 py-3 border rounded-2xl text-sm border bg-white ${nameError ? 'border-red-500' : 'border-gray-300'
+                        }`}
                     />
                     {nameError && (
                       <span className="text-[10px] text-red-600 mt-0.5 block">{nameError}</span>
@@ -947,46 +889,29 @@ export const CorporateRegistrationFlow: React.FC<{
 
                   <div>
                     <label className="block font-medium text-gray-700 mb-1">
-                      Phone Number (Optional)
+                      Phone Number
                     </label>
                     <input
                       type="tel"
-                      placeholder="e.g. 024 000 0000"
+                      placeholder="024 000 0000"
                       value={trainee.phone}
                       onChange={(e) => handleTraineeChange(trainee.id, 'phone', e.target.value)}
-                      className="w-full p-2 rounded border border-gray-300 bg-white"
+                      className="w-full p-2 mb-3 px-4 py-3 border rounded-2xl text-sm border border-gray-300 bg-white"
                     />
                   </div>
 
                   <div>
                     <label className="block font-medium text-gray-700 mb-1">
-                      Desired Package *
+                      Package *
                     </label>
                     <select
                       value={trainee.packageId}
                       onChange={(e) => handleTraineeChange(trainee.id, 'packageId', e.target.value)}
-                      className="w-full p-2 rounded border border-gray-300 bg-white font-medium text-gray-900"
+                      className="w-full p-2 mb-3 px-4 py-3 border rounded-2xl text-sm border border-gray-300 bg-white font-medium text-gray-900"
                     >
                       {packagesList.map((p) => (
                         <option key={p.id} value={p.id}>
                           {p.name} — GH₵ {p.price.toLocaleString()}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="sm:col-span-2 md:col-span-1">
-                    <label className="block font-medium text-gray-700 mb-1">
-                      Transmission
-                    </label>
-                    <select
-                      value={trainee.transmission}
-                      onChange={(e) => handleTraineeChange(trainee.id, 'transmission', e.target.value)}
-                      className="w-full p-2 rounded border border-gray-300 bg-white text-xs"
-                    >
-                      {TRANSMISSION_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
                         </option>
                       ))}
                     </select>
@@ -1003,12 +928,12 @@ export const CorporateRegistrationFlow: React.FC<{
             onClick={handleAddTrainee}
             className="flex items-center gap-2 px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg text-xs font-semibold border border-gray-300 transition"
           >
-            <FaUserPlus /> + Add Another Trainee ({trainees.length + 1})
+            <FaUserPlus /> + Add Trainee ({trainees.length + 1})
           </button>
         </div>
       </div>
 
-      {/* ── Section 3: Live Pricing & Tier Volume Discount Card ─────────── */}
+      {/* ── Section 3: Live Pricing & Tuition Breakdown Card ─────────── */}
       <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-4 shadow-2xs">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-gray-200 pb-3">
           <div>
@@ -1016,7 +941,7 @@ export const CorporateRegistrationFlow: React.FC<{
               Tuition Summary
             </span>
             <h3 className="text-base font-bold text-gray-900 mt-1">
-              Dynamic Pricing Breakdown & Volume Savings
+              Tuition Pricing Breakdown
             </h3>
           </div>
 
@@ -1028,58 +953,11 @@ export const CorporateRegistrationFlow: React.FC<{
           </div>
         </div>
 
-        {/* Volume Discount Progress Tracker */}
-        <div className="bg-gray-50 border border-gray-200 rounded p-3.5 space-y-2 text-xs">
-          <div className="flex justify-between items-center">
-            <span className="flex items-center gap-1.5 font-semibold text-gray-800">
-              <FaPercent className="text-xs text-blue-700" />
-              Volume Discount Applied: {discountInfo.percent}%
-            </span>
-            {discountInfo.nextTierAt && (
-              <span className="text-gray-500 text-[11px]">
-                Add {discountInfo.nextTierAt - traineeCount} more for {discountInfo.nextTierPercent}% tier
-              </span>
-            )}
-          </div>
-
-          {/* Tier bar */}
-          <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
-            <div
-              className="bg-blue-700 h-full rounded-full transition-all duration-300"
-              style={{ width: `${Math.min(100, (traineeCount / 20) * 100)}%` }}
-            />
-          </div>
-
-          <div className="flex justify-between text-[10px] text-gray-400">
-            <span>1-2 (0-5%)</span>
-            <span>3-4 (7.5%)</span>
-            <span>5-9 (10%)</span>
-            <span>10-19 (15%)</span>
-            <span>20+ (20%)</span>
-          </div>
-        </div>
-
         {/* Calculation Table */}
         <div className="space-y-2 text-xs pt-1">
-          <div className="flex justify-between text-gray-600">
-            <span>Cumulative Tuition Subtotal:</span>
-            <span className="font-mono text-gray-900 font-medium">GH₵ {subtotal.toLocaleString()}</span>
-          </div>
 
-          {discountAmount > 0 ? (
-            <div className="flex justify-between text-emerald-700 font-medium pb-2 border-b border-gray-200">
-              <span>Institutional Volume Discount ({discountInfo.percent}%):</span>
-              <span className="font-mono">- GH₵ {discountAmount.toLocaleString()}</span>
-            </div>
-          ) : (
-            <div className="flex justify-between text-gray-500 pb-2 border-b border-gray-200">
-              <span>Volume Discount:</span>
-              <span>Enroll 2+ trainees for 5%–20% corporate discount</span>
-            </div>
-          )}
-
-          <div className="flex justify-between items-center text-sm font-bold pt-2">
-            <span className="text-gray-900">Net Total Amount Due:</span>
+          <div className="flex justify-between items-center text-sm font-bold pt-2 border-t border-gray-200">
+            <span className="text-gray-900">Total Amount Due:</span>
             <span className="text-xl font-extrabold text-blue-900 font-mono">
               GH₵ {totalAmountDue.toLocaleString()}
             </span>
@@ -1096,11 +974,10 @@ export const CorporateRegistrationFlow: React.FC<{
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <label
-            className={`p-4 rounded-xl border cursor-pointer flex flex-col justify-between transition ${
-              orgData.paymentMethod === 'Paystack'
-                ? 'border-blue-700 bg-blue-50/50 ring-1 ring-blue-700'
-                : 'border-gray-200 hover:border-gray-300'
-            }`}
+            className={`p-4 rounded-xl border cursor-pointer flex flex-col justify-between transition ${orgData.paymentMethod === 'Paystack'
+              ? 'border-blue-700 bg-blue-50/50 ring-1 ring-blue-700'
+              : 'border-gray-200 hover:border-gray-300'
+              }`}
           >
             <div className="flex items-start gap-3">
               <input
@@ -1123,11 +1000,10 @@ export const CorporateRegistrationFlow: React.FC<{
           </label>
 
           <label
-            className={`p-4 rounded-xl border cursor-pointer flex flex-col justify-between transition ${
-              orgData.paymentMethod === 'Proforma Invoice'
-                ? 'border-blue-700 bg-blue-50/50 ring-1 ring-blue-700'
-                : 'border-gray-200 hover:border-gray-300'
-            }`}
+            className={`p-4 rounded-xl border cursor-pointer flex flex-col justify-between transition ${orgData.paymentMethod === 'Proforma Invoice'
+              ? 'border-blue-700 bg-blue-50/50 ring-1 ring-blue-700'
+              : 'border-gray-200 hover:border-gray-300'
+              }`}
           >
             <div className="flex items-start gap-3">
               <input
@@ -1157,7 +1033,7 @@ export const CorporateRegistrationFlow: React.FC<{
           </label>
           <textarea
             rows={2}
-            placeholder="Add any specific requirements (e.g. customized weekend practicals, fleet defensive training requirements)..."
+            placeholder="Add any specific requirements (customized weekend practicals, fleet defensive training requirements)..."
             value={orgData.notes}
             onChange={(e) => setOrgData({ ...orgData, notes: e.target.value })}
             className="w-full p-2.5 rounded border border-gray-300 text-xs"

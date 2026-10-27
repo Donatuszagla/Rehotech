@@ -219,12 +219,7 @@ async function getNextInstitutionAppNumber(): Promise<string> {
  *  - 10-19 trainees: 15% enterprise tier discount
  *  - 20+ trainees: 20% institutional fleet discount
  */
-function calculateVolumeDiscount(traineeCount: number): number {
-  if (traineeCount >= 20) return 20;
-  if (traineeCount >= 10) return 15;
-  if (traineeCount >= 5) return 10;
-  if (traineeCount >= 3) return 7.5;
-  if (traineeCount >= 2) return 5;
+function calculateVolumeDiscount(_traineeCount: number): number {
   return 0;
 }
 
