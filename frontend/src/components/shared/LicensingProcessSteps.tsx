@@ -1,15 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaIdCard, FaBook, FaCar, FaAward, FaDesktop } from 'react-icons/fa';
+import { FaArrowRight, FaIdCard, FaBook, FaCar, FaAward, FaDesktop, FaCheckCircle } from 'react-icons/fa';
 
 export const LicensingProcessSteps: React.FC = () => {
   const steps = [
     {
       step: '01',
       icon: FaIdCard,
-      title: 'Register & Eye Test',
-      desc: 'Complete quick registration and take your certified medical eye exam on-site.',
+      title: 'Registration & Permit',
+      desc: 'Complete online registration and initiate DVLA learner permit clearance.',
     },
     {
       step: '02',
@@ -26,23 +26,29 @@ export const LicensingProcessSteps: React.FC = () => {
     {
       step: '04',
       icon: FaDesktop,
-      title: 'Mock & DVLA Exam',
-      desc: 'Computerized practice test followed by official DVLA road evaluation.',
+      title: 'Mock Road Exam',
+      desc: 'Internal computerized mock exam and comprehensive road simulation.',
     },
     {
       step: '05',
+      icon: FaCheckCircle,
+      title: 'Official DVLA Test',
+      desc: 'Official DVLA theory examination and in-traffic driving test with vehicle escort.',
+    },
+    {
+      step: '06',
       icon: FaAward,
-      title: 'Official License',
-      desc: 'Pass with confidence and receive your official DVLA driver’s license.',
+      title: 'License & Certificate',
+      desc: 'Receive your official DVLA driver’s license and Certificate of Competency.',
     },
   ];
 
   return (
     <section className="py-14 bg-white border-t border-gray-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">
-            Simple 5-Step Process
+            Clear 6-Stage Roadmap
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
             How to Get Your License
@@ -53,7 +59,7 @@ export const LicensingProcessSteps: React.FC = () => {
         </div>
 
         {/* Square Center-Aligned Step Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mb-10 justify-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10 justify-center">
           {steps.map((item, idx) => {
             const Icon = item.icon;
             return (

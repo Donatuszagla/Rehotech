@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LicensingProcessSteps } from '../../components/shared/LicensingProcessSteps';
-import { FaIdCard, FaUser, FaEye, FaFileAlt } from 'react-icons/fa';
+import { FaIdCard, FaUser, FaCheckCircle, FaFileAlt } from 'react-icons/fa';
 
 export const EnrollmentGuide: React.FC = () => {
   const requirements = [
@@ -17,9 +17,9 @@ export const EnrollmentGuide: React.FC = () => {
       icon: FaUser,
     },
     {
-      title: 'Certified Eye Test',
-      desc: 'Conducted directly on-site at Rehotech to certify visual fitness.',
-      icon: FaEye,
+      title: 'Permit & Clearance',
+      desc: 'Learner permit registration and official DVLA verification clearance.',
+      icon: FaCheckCircle,
     },
     {
       title: 'Theory Classes',
@@ -48,7 +48,7 @@ export const EnrollmentGuide: React.FC = () => {
                 How to Enroll &amp; Get Licensed
               </h1>
               <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg">
-                Required identification, training schedules, eye test clearance, and the official DVLA testing pathway.
+                Required identification, training schedules, permit clearance, and the official DVLA testing pathway.
               </p>
               <div className="pt-2">
                 <Link

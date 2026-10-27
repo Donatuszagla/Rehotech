@@ -53,6 +53,14 @@ export interface IStudent extends Document {
   sponsorType?: 'Individual' | 'Institution';
   companyName?: string;
   institutionApplicationId?: string;
+  // Eye Test Upload & Verification
+  eyeTestUrl?: string;
+  eyeTestStatus?: 'Not Uploaded' | 'Pending Verification' | 'Approved' | 'Rejected';
+  eyeTestDate?: string;
+  eyeTestNotes?: string;
+  // Official DVLA Road Test Stage
+  dvlaTestStatus?: string;
+  dvlaTestDate?: string;
 }
 
 const NextLessonSchema = new Schema<INextLesson>(
@@ -120,6 +128,18 @@ const StudentSchema = new Schema<IStudent>(
     },
     companyName: { type: String },
     institutionApplicationId: { type: String },
+    // Eye Test Upload & Verification
+    eyeTestUrl: { type: String },
+    eyeTestStatus: {
+      type: String,
+      enum: ['Not Uploaded', 'Pending Verification', 'Approved', 'Rejected'],
+      default: 'Not Uploaded',
+    },
+    eyeTestDate: { type: String },
+    eyeTestNotes: { type: String },
+    // Official DVLA Road Test Stage
+    dvlaTestStatus: { type: String, default: 'Pending Clearance' },
+    dvlaTestDate: { type: String },
   },
   { timestamps: true }
 );

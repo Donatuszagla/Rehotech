@@ -378,7 +378,8 @@ export const resolvers = {
         stage2: allStudents.filter((s) => s.completedStages === 2).length,
         stage3: allStudents.filter((s) => s.completedStages === 3).length,
         stage4: allStudents.filter((s) => s.completedStages === 4).length,
-        stage5: allStudents.filter((s) => s.completedStages >= 5).length,
+        stage5: allStudents.filter((s) => s.completedStages === 5).length,
+        stage6: allStudents.filter((s) => s.completedStages >= 6).length,
       };
 
       return {
@@ -966,7 +967,7 @@ export const resolvers = {
       { studentId, stage }: { studentId: string; stage: number }
     ) => {
       const normalized = studentId?.trim().toUpperCase();
-      const clamped = Math.max(1, Math.min(5, stage));
+      const clamped = Math.max(1, Math.min(6, stage));
 
       if (getIsConnected()) {
         const updated = await Student.findOneAndUpdate(
@@ -983,6 +984,36 @@ export const resolvers = {
         return memStudents[normalized];
       }
       return null;
+    },
+
+    // ── Upload Eye Test (Student Portal Stage 1) ───────────────────────
+    uploadEyeTest: async (
+      _: any,
+      { studentId, eyeTestUrl }: { studentId: string; eyeTestUrl: string }
+    ) => {
+      const normalized = studentId?.trim().toUpperCase();
+      const today = new Date().toISOString().split('T')[0];
+      const updateData = {
+        eyeTestUrl,
+        eyeTestStatus: 'Pending Verification',
+        eyeTestDate: today,
+      };
+
+      if (getIsConnected()) {
+        const updated = await Student.findOneAndUpdate(
+          { studentId: normalized },
+          { $set: updateData },
+          { new: true }
+        ).lean();
+        if (!updated) throw new GraphQLError(`Student with ID ${normalized} not found.`);
+        return { ...updated, id: updated._id?.toString() };
+      }
+
+      if (memStudents[normalized]) {
+        Object.assign(memStudents[normalized], updateData);
+        return memStudents[normalized];
+      }
+      throw new GraphQLError(`Student with ID ${normalized} not found.`);
     },
 
     // ── Reschedule Lesson ──────────────────────────────────────────────
@@ -1224,6 +1255,8 @@ export const resolvers = {
         theoryExamScore,
         mockTestStatus,
         paymentStatus,
+        eyeTestStatus,
+        dvlaTestStatus,
       }: {
         studentId: string;
         stage?: number;
@@ -1231,12 +1264,14 @@ export const resolvers = {
         theoryExamScore?: number;
         mockTestStatus?: string;
         paymentStatus?: string;
+        eyeTestStatus?: string;
+        dvlaTestStatus?: string;
       }
     ) => {
       const normalized = studentId?.trim().toUpperCase();
       const updateFields: any = {};
       if (stage !== undefined && stage !== null) {
-        updateFields.completedStages = Math.max(1, Math.min(5, stage));
+        updateFields.completedStages = Math.max(1, Math.min(6, stage));
       }
       if (status) updateFields.status = status;
       if (theoryExamScore !== undefined && theoryExamScore !== null) {
@@ -1244,6 +1279,51 @@ export const resolvers = {
       }
       if (mockTestStatus) updateFields.mockTestStatus = mockTestStatus;
       if (paymentStatus) updateFields.paymentStatus = paymentStatus;
+      if (eyeTestStatus) updateFields.eyeTestStatus = eyeTestStatus;
+      if (dvlaTestStatus) updateFields.dvlaTestStatus = dvlaTestStatus;
+
+      if (getIsConnected()) {
+        const updated = await Student.findOneAndUpdate(
+          { studentId: normalized },
+          { $set: updateFields },
+          { new: true }
+        ).lean();
+        if (!updated) throw new GraphQLError(`Student with ID ${normalized} not found.`);
+        return { ...updated, id: updated._id?.toString() };
+      }
+
+      if (memStudents[normalized]) {
+        Object.assign(memStudents[normalized], updateFields);
+        return memStudents[normalized];
+      }
+
+      throw new GraphQLError(`Student with ID ${normalized} not found.`);
+    },
+
+    // ── Admin Verify Eye Test ──────────────────────────────────────────
+    adminVerifyEyeTest: async (
+      _: any,
+      {
+        studentId,
+        status,
+        notes,
+      }: {
+        studentId: string;
+        status: string;
+        notes?: string;
+      }
+    ) => {
+      const normalized = studentId?.trim().toUpperCase();
+      const updateFields: any = {
+        eyeTestStatus: status,
+      };
+      if (notes !== undefined) {
+        updateFields.eyeTestNotes = notes;
+      }
+      if (status === 'Approved') {
+        // If approved, student can smoothly progress
+        updateFields.status = 'In Progress';
+      }
 
       if (getIsConnected()) {
         const updated = await Student.findOneAndUpdate(

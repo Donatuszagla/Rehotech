@@ -4,13 +4,14 @@ import {
   FaArrowRight,
   FaCar,
   FaGraduationCap,
-  FaEye,
+  FaIdCard,
   FaLaptopCode,
   FaAward,
   FaChevronLeft,
   FaChevronRight,
   FaMapMarkerAlt,
   FaShieldAlt,
+  FaCheckCircle,
 } from 'react-icons/fa';
 
 interface StageInfo {
@@ -31,24 +32,24 @@ const STAGES: StageInfo[] = [
     id: 1,
     stepNumber: '01',
     badge: 'Stage 1',
-    title: 'Registration & Eye Test',
-    shortDesc: 'Digital enrollment, campus selection, and certified DVLA visual screening.',
+    title: 'Registration & Permit',
+    shortDesc: 'Digital enrollment, campus selection, and DVLA learner permit processing.',
     detailedDesc:
-      'Begin your journey through our seamless digital admissions portal. Complete your profile, select your preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), and complete your mandatory in-house certified medical eye examination for DVLA clearance.',
+      'Begin your journey through our seamless digital admissions portal. Complete your profile, select your preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), and initiate your DVLA learner permit processing and documentation.',
     duration: 'Day 1',
     competencies: [
       'Official student profile registration & DVLA documentation',
-      'In-house certified visual acuity screening',
+      'Learner permit documentation and biometric clearance prep',
       'Flexible timetable and practical slot allocation',
     ],
     keyHighlight: 'Accra • Kumasi • Takoradi / Cape Coast • Nkawkaw',
-    icon: FaEye,
+    icon: FaIdCard,
   },
   {
     id: 2,
     stepNumber: '02',
     badge: 'Stage 2',
-    title: 'Theory ( Zoom / In person )',
+    title: 'Theory & Highway Code',
     shortDesc: 'Ghana Highway Code regulations, traffic priority, signs, and defensive roadcraft.',
     detailedDesc:
       'Build an unshakable foundation in Ghana road traffic regulations. Attend interactive theory lectures covering road sign taxonomy, hazard anticipation, roundabout right-of-way rules, and defensive driving techniques under seasoned DVLA-certified instructors.',
@@ -82,7 +83,7 @@ const STAGES: StageInfo[] = [
     id: 4,
     stepNumber: '04',
     badge: 'Stage 4',
-    title: 'Mock DVLA Road Evaluation',
+    title: 'Internal Mock Road Exam',
     shortDesc: 'Computerized theory mock tests and pre-licensing practical assessment.',
     detailedDesc:
       'Eliminate exam anxiety with rigorous mock assessments. You will take simulated computerized theory exams replicating the official DVLA test format and complete an internal evaluation to ensure 100% readiness and road confidence.',
@@ -99,15 +100,32 @@ const STAGES: StageInfo[] = [
     id: 5,
     stepNumber: '05',
     badge: 'Stage 5',
-    title: 'Official DVLA License Issued',
-    shortDesc: 'Official DVLA testing escort in Rehotech vehicle and biometric driver license issuance.',
+    title: 'Official DVLA Road Test',
+    shortDesc: 'Official DVLA CBT theory exam & practical road test with testing officer escort.',
     detailedDesc:
-      'Take your final DVLA in-traffic driving examination in the very Rehotech vehicle you trained with, accompanied by our coordinator. Upon passing, your official biometric Class B Driver’s License and Rehotech Certificate of Competence are issued.',
+      'Take your official DVLA computerized theory exam and in-traffic driving evaluation in the very Rehotech vehicle you trained with, accompanied by our coordinator for maximum confidence and guidance.',
+    duration: 'Week 5',
+    competencies: [
+      'Official DVLA CBT computerized theory examination facilitation',
+      'In-traffic practical driving test with testing officer',
+      'Dedicated Rehotech training vehicle escort to the DVLA center',
+    ],
+    keyHighlight: 'Vehicle escort to DVLA Testing Center',
+    icon: FaCheckCircle,
+  },
+  {
+    id: 6,
+    stepNumber: '06',
+    badge: 'Stage 6',
+    title: 'Official DVLA License Issued',
+    shortDesc: 'Biometric driver license issuance and Rehotech Certificate of Competence.',
+    detailedDesc:
+      'Upon successfully passing your DVLA road test, your official biometric Class B Driver’s License and Rehotech Certificate of Competence are issued and delivered.',
     duration: 'Graduation',
     competencies: [
-      'Official DVLA test escort with familiar training vehicle',
       'Biometric clearance and legitimate Class B driver licensing',
       'Rehotech Driving School official Certificate of Competence',
+      'Safe driver graduation credentials and lifelong refresher support',
     ],
     keyHighlight: 'Full DVLA (Ghana) Class B Certification',
     icon: FaAward,
@@ -144,11 +162,11 @@ export const AnimatedRoadwayCar: React.FC = () => {
             From Your First Drive to Official DVLA Driver’s License
           </h2>
           <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-            A clear, 5-stage progression designed for road safety, confident vehicle handling, and seamless DVLA certification.
+            A clear, 6-stage progression designed for road safety, confident vehicle handling, and seamless DVLA certification.
           </p>
         </div>
 
-        {/* ── INTERACTIVE 5-STAGE STEPPER TRACK ──────────────────────── */}
+        {/* ── INTERACTIVE 6-STAGE STEPPER TRACK ──────────────────────── */}
         <div className="relative mb-8">
           {/* Background Connecting Line (Desktop) */}
           <div className="hidden lg:block absolute top-7 left-12 right-12 h-0.5 bg-gray-200 z-0">
@@ -161,7 +179,7 @@ export const AnimatedRoadwayCar: React.FC = () => {
           </div>
 
           {/* Stepper Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 relative z-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 relative z-10">
             {STAGES.map((stage) => {
               const isSelected = stage.id === activeStageId;
               const isCompleted = stage.id < activeStageId;

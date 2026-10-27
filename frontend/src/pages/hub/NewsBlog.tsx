@@ -9,7 +9,7 @@ export const NewsBlog: React.FC = () => {
       category: 'Licensing & DVLA',
       date: '10th October 2026',
       summary:
-        'A concise breakdown of statutory computerized theory exam requirements, eye testing standards, and biometric license processing steps in Ghana.',
+        'A concise breakdown of statutory computerized theory exam requirements, medical clearance standards, and biometric license processing steps in Ghana.',
       readTime: '3 min read',
     },
     {

@@ -1168,7 +1168,7 @@ export const RegisterPage: React.FC = () => {
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols- sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {/* ID Number */}
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">

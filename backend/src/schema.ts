@@ -119,6 +119,14 @@ export const typeDefs = `#graphql
     sponsorType: String
     companyName: String
     institutionApplicationId: String
+    # Eye Test Verification
+    eyeTestUrl: String
+    eyeTestStatus: String
+    eyeTestDate: String
+    eyeTestNotes: String
+    # Official DVLA Road Test Stage
+    dvlaTestStatus: String
+    dvlaTestDate: String
     nextLesson: NextLesson!
   }
 
@@ -311,6 +319,7 @@ export const typeDefs = `#graphql
     stage3: Int!
     stage4: Int!
     stage5: Int!
+    stage6: Int!
   }
 
   type AdminDashboardStats {
@@ -360,6 +369,7 @@ export const typeDefs = `#graphql
     submitContactEnquiry(input: ContactInput!): ContactResponse!
     studentLogin(studentId: String!, phoneOrPin: String!): LoginResponse!
     updateStudentStage(studentId: String!, stage: Int!): StudentProfile
+    uploadEyeTest(studentId: String!, eyeTestUrl: String!): StudentProfile!
     rescheduleLesson(studentId: String!, date: String!, time: String!): StudentProfile
     confirmPayment(studentId: String!, referenceCode: String!, paystackRef: String!): PaymentConfirmation!
     confirmInstitutionPayment(applicationNumber: String!, referenceCode: String!, paystackRef: String!): InstitutionPaymentConfirmation!
@@ -373,7 +383,10 @@ export const typeDefs = `#graphql
       theoryExamScore: Int
       mockTestStatus: String
       paymentStatus: String
+      eyeTestStatus: String
+      dvlaTestStatus: String
     ): StudentProfile!
+    adminVerifyEyeTest(studentId: String!, status: String!, notes: String): StudentProfile!
     adminUpdateLesson(
       studentId: String!
       title: String!

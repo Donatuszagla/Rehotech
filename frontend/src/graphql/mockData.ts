@@ -115,11 +115,17 @@ export interface StudentProfile {
   packageEnrolled: string;
   registrationDate: string;
   status: 'In Progress' | 'Completed' | 'Pending Assessment';
-  completedStages: number; // out of 5
+  completedStages: number; // out of 6
   paymentStatus?: string;
   nextLesson?: NextLesson;
   theoryExamScore?: number;
   mockTestStatus?: string;
+  eyeTestUrl?: string;
+  eyeTestStatus?: 'Not Uploaded' | 'Pending Verification' | 'Approved' | 'Rejected';
+  eyeTestDate?: string;
+  eyeTestNotes?: string;
+  dvlaTestStatus?: string;
+  dvlaTestDate?: string;
 }
 
 
@@ -248,7 +254,7 @@ export const COURSES_DATA: Course[] = [
     price: 2600,
     isPopular: true,
     summary: 'Our flagship all-inclusive training program for absolute beginners desiring mastery of driving fundamentals and an official DVLA driver\'s license.',
-    description: 'Designed from the ground up to cultivate defensive, cautious, and proficient drivers. Includes comprehensive Theory ( Zoom / In person ), in-house eye testing, intensive one-on-one modern training fleet lessons, computerized DVLA mock tests, and complete license issuance facilitation.',
+    description: 'Designed from the ground up to cultivate defensive, cautious, and proficient drivers. Includes comprehensive Theory ( Zoom / In person ), intensive one-on-one modern training fleet lessons, computerized DVLA mock tests, and complete license issuance facilitation.',
     curriculum: [
       'Road Signs, Markings, and Ghana Highway Code',
       'Vehicle Handling, Controls, and Pre-Trip Inspections',
@@ -257,7 +263,7 @@ export const COURSES_DATA: Course[] = [
       'Night Driving & Adverse Weather Adaptation',
       'DVLA Computerized Theory Exam Prep & Mock Tests'
     ],
-    prerequisites: ['Valid Ghana Card or Passport', 'Minimum age 18 years', 'Medical eye assessment (conducted on-site)'],
+    prerequisites: ['Valid Ghana Card or Passport', 'Minimum age 18 years'],
     certification: 'Official DVLA Driver\'s License (Class B) + Rehotech Certificate of Competency'
   },
   {
@@ -337,7 +343,7 @@ export const COURSES_DATA: Course[] = [
     price: 4000,
     isPopular: true,
     summary: 'Our premium turnkey VIP executive package: complete hands-off peace of mind with dedicated one-on-one senior instructor, door-to-door transit, and all licensing steps handled.',
-    description: 'Designed for busy executives, diplomats, and professionals. Features priority booking, personalized training pace, eye testing, complete DVLA exam registration, test car facilitation, and license home delivery.',
+    description: 'Designed for busy executives, diplomats, and professionals. Features priority booking, personalized training pace, complete DVLA exam registration, test car facilitation, and license home delivery.',
     curriculum: [
       'VIP Personalized Theory (Zoom & In-Person Clinics)',
       'Comprehensive Highway Code & Defensive Roadcraft',
@@ -359,14 +365,14 @@ export const COURSES_DATA: Course[] = [
     practicalHours: '4 Hours Evaluation',
     price: 1750,
     summary: 'Accelerated track for proficient drivers who drive confidently but require formal DVLA theory examination prep, verification, and legitimate license acquisition.',
-    description: 'This accelerated track reviews highway safety laws, conducts certified eye testing, verifies road proficiency, prepares you for the computerized exam, and books your official DVLA test.',
+    description: 'This accelerated track reviews highway safety laws, verifies road proficiency, prepares you for the computerized exam, and books your official DVLA test.',
     curriculum: [
       'Ghana Highway Code & Road Regulations Review',
       'DVLA Computerized Theory Exam Prep & Mock Tests',
       'Driving Competency Assessment on Modern Training Fleet',
       'Official DVLA Road Test Facilitation & Scheduling'
     ],
-    prerequisites: ['Demonstrated driving ability', 'Valid Ghana Card or Passport', 'Pass eye test'],
+    prerequisites: ['Demonstrated driving ability', 'Valid Ghana Card or Passport'],
     certification: 'Official DVLA Driver\'s License'
   }
 ];
@@ -383,7 +389,7 @@ export const PACKAGES_DATA: PackageTier[] = [
     inclusions: [
       '20 Hours Theory ( Zoom / In person ) Lectures',
       '24 Hours Hands-on Practical Lessons on Modern Training Fleet',
-      'Certified Medical Eye Examination Included',
+      'Learner Permit Clearance & Processing',
       'Official Ghana Highway Code & Learning Materials',
       'DVLA Computerized Mock Examination Prep',
       'Official DVLA Driver\'s License (Class B) Issuance Facilitation'
@@ -404,7 +410,7 @@ export const PACKAGES_DATA: PackageTier[] = [
       'Pedal Coordination & Maneuver Training',
       'Certificate of Competence upon completion'
     ],
-    exclusions: ['DVLA License Processing & Eye Test'],
+    exclusions: ['DVLA License Processing'],
     recommendedFor: 'Students & learners desiring road skills before licensing'
   },
   {
@@ -416,7 +422,7 @@ export const PACKAGES_DATA: PackageTier[] = [
     inclusions: [
       '10 Hours Theory ( Zoom / In person ) Lectures',
       '15 Hours Practical Driving Refinement on Modern Training Fleet',
-      'Certified Medical Eye Examination Included',
+      'Learner Permit Clearance & Processing',
       'Parking, Reverse & Hill Control Precision Clinic',
       'Official DVLA Driver\'s License (Class B) Processing'
     ],
@@ -449,7 +455,7 @@ export const PACKAGES_DATA: PackageTier[] = [
     inclusions: [
       '30 Hours Hands-on Practical Lessons on Modern Training Fleet',
       'Unlimited Theory ( Zoom / In person ) & Weekend Clinics',
-      'Certified Medical Eye Testing & Certification',
+      'Learner Permit Clearance & Processing',
       'All DVLA Computerized Exam & Booking Fees Included',
       'Car Rental & Escort for Official DVLA Road Test',
       'Official DVLA Driver\'s License Home/Office Delivery Facilitation',
@@ -747,6 +753,12 @@ export const INITIAL_STUDENT_PROFILE: StudentProfile = {
     hasLiveQA: true,
   },
   theoryExamScore: 92,
-  mockTestStatus: 'Passed (94%)'
+  mockTestStatus: 'Passed (94%)',
+  eyeTestUrl: '/images/eye-test-sample.jpg',
+  eyeTestStatus: 'Approved',
+  eyeTestDate: '14th Oct 2026',
+  eyeTestNotes: 'Verified: 20/20 corrected vision by certified optometrist.',
+  dvlaTestStatus: 'Scheduled',
+  dvlaTestDate: '28th Oct 2026'
 };
 

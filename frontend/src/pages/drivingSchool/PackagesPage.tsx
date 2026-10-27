@@ -32,7 +32,7 @@ export const PackagesPage: React.FC = () => {
                 Driver Training Packages
               </h1>
               <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg">
-                All pricing includes theory classes (Zoom or in-person), in-car practical hours, eye testing, and DVLA facilitation. No hidden fuel surcharges.
+                All pricing includes theory classes (Zoom or in-person), in-car practical hours, and DVLA facilitation. No hidden fuel surcharges.
               </p>
               <div className="flex items-center gap-3 pt-2">
                 <Link

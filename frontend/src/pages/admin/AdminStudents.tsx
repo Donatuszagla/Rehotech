@@ -6,6 +6,7 @@ import {
   ADMIN_LIST_STUDENTS,
   ADMIN_UPDATE_STUDENT_PROGRESS,
   ADMIN_UPDATE_LESSON,
+  ADMIN_VERIFY_EYE_TEST,
 } from '../../graphql/adminQueries';
 import { ADMIN_GET_INSTITUTION_APPLICATIONS } from '../../graphql/queries';
 import { CONFIRM_INSTITUTION_PAYMENT } from '../../graphql/mutations';
@@ -17,6 +18,11 @@ import {
   FaUserGraduate,
   FaCheckCircle,
   FaFileInvoiceDollar,
+  FaFilePdf,
+  FaEye,
+  FaExternalLinkAlt,
+  FaCheck,
+  FaBan,
 } from 'react-icons/fa';
 
 export const AdminStudents: React.FC = () => {
@@ -35,6 +41,9 @@ export const AdminStudents: React.FC = () => {
   const [modalMockStatus, setModalMockStatus] = useState<string>('Passed (92%)');
   const [modalPaymentStatus, setModalPaymentStatus] = useState<string>('Paid');
   const [modalStatus, setModalStatus] = useState<string>('In Progress');
+  const [modalEyeTestStatus, setModalEyeTestStatus] = useState<string>('Not Uploaded');
+  const [modalEyeTestNotes, setModalEyeTestNotes] = useState<string>('');
+  const [modalDvlaTestStatus, setModalDvlaTestStatus] = useState<string>('Scheduled');
 
   // Next Lesson fields
   const [modalLessonTitle, setModalLessonTitle] = useState('');
@@ -74,6 +83,7 @@ export const AdminStudents: React.FC = () => {
 
   const [updateStudentProgress, { loading: updatingProgress }] = useMutation(ADMIN_UPDATE_STUDENT_PROGRESS);
   const [updateLesson, { loading: updatingLesson }] = useMutation(ADMIN_UPDATE_LESSON);
+  const [verifyEyeTest, { loading: verifyingEyeTest }] = useMutation(ADMIN_VERIFY_EYE_TEST);
   const [confirmInstitutionPayment, { loading: confirmingCorpPayment }] = useMutation(
     CONFIRM_INSTITUTION_PAYMENT
   );
@@ -133,6 +143,9 @@ export const AdminStudents: React.FC = () => {
     setModalMockStatus(student.mockTestStatus || 'Scheduled');
     setModalPaymentStatus(student.paymentStatus || 'Pending');
     setModalStatus(student.status || 'In Progress');
+    setModalEyeTestStatus(student.eyeTestStatus || 'Not Uploaded');
+    setModalEyeTestNotes(student.eyeTestNotes || '');
+    setModalDvlaTestStatus(student.dvlaTestStatus || 'Scheduled');
 
     if (student.nextLesson) {
       setModalLessonTitle(student.nextLesson.title || 'In-Car Practical Session');
@@ -143,6 +156,48 @@ export const AdminStudents: React.FC = () => {
       setModalLessonLocation(student.nextLesson.linkOrLocation || 'East Legon bypass training center');
     }
     setSaveSuccessMsg(null);
+  };
+
+  const handleApproveEyeTest = async () => {
+    if (!activeModalStudent) return;
+    try {
+      await verifyEyeTest({
+        variables: {
+          studentId: activeModalStudent.studentId,
+          status: 'Approved',
+          notes: modalEyeTestNotes || 'Medical eye test certificate verified & cleared for DVLA permit processing.',
+        },
+      });
+      setModalEyeTestStatus('Approved');
+      setSaveSuccessMsg('Eye test certificate approved successfully.');
+      refetch();
+      setTimeout(() => setSaveSuccessMsg(null), 2500);
+    } catch (err: any) {
+      alert('Failed to approve eye test: ' + (err?.message || 'Server error'));
+    }
+  };
+
+  const handleRejectEyeTest = async () => {
+    if (!activeModalStudent) return;
+    if (!modalEyeTestNotes.trim()) {
+      alert('Please provide a reason or note for rejecting the eye test certificate (e.g. illegible doctor stamp or expired test).');
+      return;
+    }
+    try {
+      await verifyEyeTest({
+        variables: {
+          studentId: activeModalStudent.studentId,
+          status: 'Rejected',
+          notes: modalEyeTestNotes,
+        },
+      });
+      setModalEyeTestStatus('Rejected');
+      setSaveSuccessMsg('Eye test marked as rejected with corrective notes.');
+      refetch();
+      setTimeout(() => setSaveSuccessMsg(null), 2500);
+    } catch (err: any) {
+      alert('Failed to reject eye test: ' + (err?.message || 'Server error'));
+    }
   };
 
   const handleModalSave = async (e: React.FormEvent) => {
@@ -158,6 +213,8 @@ export const AdminStudents: React.FC = () => {
           mockTestStatus: modalMockStatus,
           paymentStatus: modalPaymentStatus,
           status: modalStatus,
+          eyeTestStatus: modalEyeTestStatus,
+          dvlaTestStatus: modalDvlaTestStatus,
         },
       });
 
@@ -173,7 +230,7 @@ export const AdminStudents: React.FC = () => {
         },
       });
 
-      setSaveSuccessMsg('Student record and lesson schedule updated successfully.');
+      setSaveSuccessMsg('Student record, milestone progress, and lesson schedule updated.');
       refetch();
       setTimeout(() => {
         setSaveSuccessMsg(null);
@@ -202,7 +259,7 @@ export const AdminStudents: React.FC = () => {
             Candidate Roster &amp; Progression
           </h1>
           <p className="text-xs text-gray-500 mt-0.5">
-            Directory and stage tracking across the 5 DVLA licensing milestones.
+            Directory and stage tracking across the 6 DVLA licensing milestones.
           </p>
         </div>
 
@@ -277,11 +334,12 @@ export const AdminStudents: React.FC = () => {
           </span>
           {[
             { num: 0, label: 'All Candidates' },
-            { num: 1, label: 'Stage 1: Registration' },
-            { num: 2, label: 'Stage 2: Theory' },
-            { num: 3, label: 'Stage 3: Practical In-Car' },
-            { num: 4, label: 'Stage 4: Mock Exam' },
-            { num: 5, label: 'Stage 5: Licensed' },
+            { num: 1, label: 'Stage 1: Eye Test & Permit' },
+            { num: 2, label: 'Stage 2: Theory & Code' },
+            { num: 3, label: 'Stage 3: Practical Training' },
+            { num: 4, label: 'Stage 4: Mock Road Exam' },
+            { num: 5, label: 'Stage 5: Official DVLA Test' },
+            { num: 6, label: 'Stage 6: Licensed & Certified' },
           ].map((tab) => (
             <button
               key={tab.num}
@@ -356,12 +414,12 @@ export const AdminStudents: React.FC = () => {
                     </td>
 
                     {/* Stage Buttons */}
-                    <td className="py-3 px-3 min-w-[170px]">
+                    <td className="py-3 px-3 min-w-[190px]">
                       <div className="text-[11px] text-gray-600 mb-1">
-                        Current: <strong>Stage {st.completedStages}</strong> of 5
+                        Current: <strong>Stage {st.completedStages}</strong> of 6
                       </div>
                       <div className="flex items-center gap-1">
-                        {[1, 2, 3, 4, 5].map((stg) => {
+                        {[1, 2, 3, 4, 5, 6].map((stg) => {
                           const isActive = st.completedStages === stg;
                           const isDone = st.completedStages > stg;
                           return (
@@ -384,13 +442,42 @@ export const AdminStudents: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Exam / Mock Status */}
+                    {/* Exam / Milestones */}
                     <td className="py-3 px-3">
                       <div>
                         Theory CBT: <strong>{st.theoryExamScore !== undefined && st.theoryExamScore !== null ? `${st.theoryExamScore}%` : 'Pending'}</strong>
                       </div>
                       <div className="text-[11px] text-gray-500 mt-0.5">
                         Mock: {st.mockTestStatus || 'Scheduled'}
+                      </div>
+                      <div className="mt-1 flex items-center gap-1 flex-wrap">
+                        {/* Eye Test Status Badge */}
+                        <span
+                          className={`inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-semibold ${
+                            st.eyeTestStatus === 'Approved'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : st.eyeTestStatus === 'Pending Verification'
+                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                              : st.eyeTestStatus === 'Rejected'
+                              ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                              : 'bg-gray-100 text-gray-500 border border-gray-200'
+                          }`}
+                          title={st.eyeTestNotes ? `Eye Test Note: ${st.eyeTestNotes}` : 'Eye Test Status'}
+                        >
+                          👁️ {st.eyeTestStatus || 'Eye Test Pending'}
+                        </span>
+
+                        {st.completedStages >= 4 && (
+                          <span
+                            className={`inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-semibold ${
+                              st.dvlaTestStatus === 'Passed'
+                                ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                : 'bg-slate-100 text-slate-700 border border-slate-200'
+                            }`}
+                          >
+                            DVLA: {st.dvlaTestStatus || 'Scheduled'}
+                          </span>
+                        )}
                       </div>
                     </td>
 
@@ -650,27 +737,47 @@ export const AdminStudents: React.FC = () => {
               {/* Milestone Details */}
               <div className="border border-gray-200 rounded p-4 space-y-3 bg-gray-50/50">
                 <span className="text-xs font-bold text-gray-700 uppercase tracking-wider block">
-                  Milestone &amp; Academic Records
+                  Milestone &amp; Academic Records (6 DVLA Stages)
                 </span>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-gray-700 font-semibold mb-1">
-                      Current Stage
+                      Current Stage (1 - 6)
                     </label>
                     <select
                       value={modalStage}
                       onChange={(e) => setModalStage(parseInt(e.target.value, 10))}
-                      className="w-full p-2 border border-gray-300 rounded bg-white text-xs"
+                      className="w-full p-2 border border-gray-300 rounded bg-white text-xs font-medium text-gray-800"
                     >
-                      <option value={1}>Stage 1: Registration &amp; Eye Test</option>
-                      <option value={2}>Stage 2: Theory &amp; Highway Code</option>
-                      <option value={3}>Stage 3: Practical In-Car</option>
-                      <option value={4}>Stage 4: Mock Road Exam</option>
-                      <option value={5}>Stage 5: DVLA License Issued</option>
+                      <option value={1}>Stage 1: Eye Test &amp; DVLA Learner Permit</option>
+                      <option value={2}>Stage 2: Theory &amp; Ghana Highway Code</option>
+                      <option value={3}>Stage 3: Practical In-Car Training</option>
+                      <option value={4}>Stage 4: Internal Mock Road Exam</option>
+                      <option value={5}>Stage 5: Official DVLA Driving Test</option>
+                      <option value={6}>Stage 6: Driver&apos;s License Issued &amp; Certification</option>
                     </select>
                   </div>
 
+                  <div>
+                    <label className="block text-gray-700 font-semibold mb-1">
+                      Official DVLA Test Status (Stage 5)
+                    </label>
+                    <select
+                      value={modalDvlaTestStatus}
+                      onChange={(e) => setModalDvlaTestStatus(e.target.value)}
+                      className="w-full p-2 border border-gray-300 rounded bg-white text-xs"
+                    >
+                      <option value="Scheduled">Scheduled</option>
+                      <option value="Passed">Passed (Cleared for License)</option>
+                      <option value="Escort Confirmed">Escort &amp; Vehicle Confirmed</option>
+                      <option value="Pending Clearance">Pending Clearance</option>
+                      <option value="Retest Required">Retest Required</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
                     <label className="block text-gray-700 font-semibold mb-1">
                       Theory Exam Score (%)
@@ -687,7 +794,7 @@ export const AdminStudents: React.FC = () => {
 
                   <div>
                     <label className="block text-gray-700 font-semibold mb-1">
-                      Mock Road Test Status
+                      Internal Mock Road Test (Stage 4)
                     </label>
                     <select
                       value={modalMockStatus}
@@ -697,6 +804,7 @@ export const AdminStudents: React.FC = () => {
                       <option value="Scheduled">Scheduled</option>
                       <option value="Passed (92%)">Passed (92%)</option>
                       <option value="Passed (96%)">Passed (96%)</option>
+                      <option value="Passed (98%)">Passed (98%)</option>
                       <option value="Needs Retest">Needs Retest</option>
                     </select>
                   </div>
@@ -731,6 +839,110 @@ export const AdminStudents: React.FC = () => {
                       <option value="Suspended">Suspended</option>
                     </select>
                   </div>
+                </div>
+              </div>
+
+              {/* Eye Test Certificate Verification Card */}
+              <div className="border border-blue-200 bg-blue-50/40 rounded-xl p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+                      1
+                    </span>
+                    <span className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+                      Stage 1: Medical Eye Test Verification
+                    </span>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                      modalEyeTestStatus === 'Approved'
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        : modalEyeTestStatus === 'Pending Verification'
+                        ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                        : modalEyeTestStatus === 'Rejected'
+                        ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                        : 'bg-gray-100 text-gray-700 border border-gray-300'
+                    }`}
+                  >
+                    Status: {modalEyeTestStatus}
+                  </span>
+                </div>
+
+                <p className="text-[11px] text-gray-600 leading-relaxed">
+                  Applicants undergo their eye examination independently at an accredited clinic or eye center, then upload the medical certificate in Stage 1 of their student portal. Admin reviews and approves the report before DVLA learner permit processing.
+                </p>
+
+                {activeModalStudent.eyeTestUrl ? (
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-3 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-base">
+                        <FaFilePdf />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-900 text-xs">
+                          Uploaded Eye Test Slip
+                        </div>
+                        <div className="text-[11px] text-gray-500">
+                          Uploaded on: {activeModalStudent.eyeTestDate || 'Recently'}
+                        </div>
+                      </div>
+                    </div>
+                    <a
+                      href={activeModalStudent.eyeTestUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition"
+                    >
+                      <FaExternalLinkAlt className="text-[10px]" /> View Slip Document
+                    </a>
+                  </div>
+                ) : (
+                  <div className="p-3 bg-amber-50/80 rounded-lg border border-amber-200 text-amber-800 text-[11px]">
+                    No certificate uploaded yet in portal. If the candidate submitted a physical slip at the office, you can approve it below.
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <label className="block text-gray-700 font-semibold text-[11px]">
+                    Verification Notes / Optometrist Observations:
+                  </label>
+                  <input
+                    type="text"
+                    value={modalEyeTestNotes}
+                    onChange={(e) => setModalEyeTestNotes(e.target.value)}
+                    placeholder="e.g. Certified 20/20 with corrective lenses. DVLA permit endorsed."
+                    className="w-full p-2 border border-gray-300 rounded bg-white text-xs"
+                  />
+                </div>
+
+                {/* Quick Action Buttons for Eye Test */}
+                <div className="flex items-center gap-2 pt-1 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={handleApproveEyeTest}
+                    disabled={verifyingEyeTest}
+                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs"
+                  >
+                    <FaCheck /> {verifyingEyeTest ? 'Verifying...' : 'Approve Eye Test'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRejectEyeTest}
+                    disabled={verifyingEyeTest}
+                    className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs"
+                  >
+                    <FaBan /> Reject (Requires Correction)
+                  </button>
+                  <select
+                    value={modalEyeTestStatus}
+                    onChange={(e) => setModalEyeTestStatus(e.target.value)}
+                    className="ml-auto p-1.5 border border-gray-300 rounded bg-white text-xs text-gray-700"
+                  >
+                    <option value="Not Uploaded">Not Uploaded</option>
+                    <option value="Pending Verification">Pending Verification</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
                 </div>
               </div>
 

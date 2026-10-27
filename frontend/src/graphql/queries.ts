@@ -138,6 +138,12 @@ export const GET_STUDENT_PROFILE = gql`
       theoryExamScore
       mockTestStatus
       paymentStatus
+      eyeTestUrl
+      eyeTestStatus
+      eyeTestDate
+      eyeTestNotes
+      dvlaTestStatus
+      dvlaTestDate
       nextLesson {
         title
         date

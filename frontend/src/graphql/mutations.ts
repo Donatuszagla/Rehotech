@@ -48,6 +48,12 @@ export const STUDENT_LOGIN = gql`
         theoryExamScore
         mockTestStatus
         paymentStatus
+        eyeTestUrl
+        eyeTestStatus
+        eyeTestDate
+        eyeTestNotes
+        dvlaTestStatus
+        dvlaTestDate
         nextLesson {
           title
           date
@@ -60,6 +66,21 @@ export const STUDENT_LOGIN = gql`
         }
       }
       message
+    }
+  }
+`;
+
+export const UPLOAD_EYE_TEST = gql`
+  mutation UploadEyeTest($studentId: String!, $eyeTestUrl: String!) {
+    uploadEyeTest(studentId: $studentId, eyeTestUrl: $eyeTestUrl) {
+      id
+      studentId
+      fullName
+      completedStages
+      eyeTestUrl
+      eyeTestStatus
+      eyeTestDate
+      eyeTestNotes
     }
   }
 `;

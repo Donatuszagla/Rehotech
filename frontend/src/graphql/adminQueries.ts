@@ -35,6 +35,7 @@ export const ADMIN_DASHBOARD_STATS = gql`
         stage3
         stage4
         stage5
+        stage6
       }
     }
   }
@@ -67,6 +68,12 @@ export const ADMIN_LIST_STUDENTS = gql`
       sponsorType
       companyName
       institutionApplicationId
+      eyeTestUrl
+      eyeTestStatus
+      eyeTestDate
+      eyeTestNotes
+      dvlaTestStatus
+      dvlaTestDate
       nextLesson {
         title
         date
@@ -108,6 +115,12 @@ export const ADMIN_GET_STUDENT = gql`
       theoryExamScore
       mockTestStatus
       paymentStatus
+      eyeTestUrl
+      eyeTestStatus
+      eyeTestDate
+      eyeTestNotes
+      dvlaTestStatus
+      dvlaTestDate
       nextLesson {
         title
         date
@@ -130,6 +143,8 @@ export const ADMIN_UPDATE_STUDENT_PROGRESS = gql`
     $theoryExamScore: Int
     $mockTestStatus: String
     $paymentStatus: String
+    $eyeTestStatus: String
+    $dvlaTestStatus: String
   ) {
     adminUpdateStudentProgress(
       studentId: $studentId
@@ -138,6 +153,8 @@ export const ADMIN_UPDATE_STUDENT_PROGRESS = gql`
       theoryExamScore: $theoryExamScore
       mockTestStatus: $mockTestStatus
       paymentStatus: $paymentStatus
+      eyeTestStatus: $eyeTestStatus
+      dvlaTestStatus: $dvlaTestStatus
     ) {
       id
       studentId
@@ -147,6 +164,23 @@ export const ADMIN_UPDATE_STUDENT_PROGRESS = gql`
       theoryExamScore
       mockTestStatus
       paymentStatus
+      eyeTestStatus
+      dvlaTestStatus
+    }
+  }
+`;
+
+export const ADMIN_VERIFY_EYE_TEST = gql`
+  mutation AdminVerifyEyeTest($studentId: String!, $status: String!, $notes: String) {
+    adminVerifyEyeTest(studentId: $studentId, status: $status, notes: $notes) {
+      id
+      studentId
+      fullName
+      completedStages
+      eyeTestUrl
+      eyeTestStatus
+      eyeTestDate
+      eyeTestNotes
     }
   }
 `;

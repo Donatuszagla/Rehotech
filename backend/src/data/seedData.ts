@@ -138,7 +138,7 @@ export const COURSES = [
     price: 2600,
     isPopular: true,
     summary: 'Our flagship all-inclusive training program for absolute beginners desiring mastery of driving fundamentals and an official DVLA driver\'s license.',
-    description: 'Designed from the ground up to cultivate defensive, cautious, and proficient drivers. Includes comprehensive Theory ( Zoom / In person ), in-house eye testing, intensive one-on-one modern training fleet lessons, computerized DVLA mock tests, and complete license issuance facilitation.',
+    description: 'Designed from the ground up to cultivate defensive, cautious, and proficient drivers. Includes comprehensive Theory ( Zoom / In person ), intensive one-on-one modern training fleet lessons, computerized DVLA mock tests, and complete license issuance facilitation.',
     curriculum: [
       'Road Signs, Markings, and Ghana Highway Code',
       'Vehicle Handling, Controls, and Pre-Trip Inspections',
@@ -147,7 +147,7 @@ export const COURSES = [
       'Night Driving & Adverse Weather Adaptation',
       'DVLA Computerized Theory Exam Prep & Mock Tests'
     ],
-    prerequisites: ['Valid Ghana Card or Passport', 'Minimum age 18 years', 'Medical eye assessment (conducted on-site)'],
+    prerequisites: ['Valid Ghana Card or Passport', 'Minimum age 18 years'],
     certification: 'Official DVLA Driver\'s License (Class B) + Rehotech Certificate of Competency'
   },
   {
@@ -227,7 +227,7 @@ export const COURSES = [
     price: 4000,
     isPopular: true,
     summary: 'Our premium turnkey VIP executive package: complete hands-off peace of mind with dedicated one-on-one senior instructor, door-to-door transit, and all licensing steps handled.',
-    description: 'Designed for busy executives, diplomats, and professionals. Features priority booking, personalized training pace, eye testing, complete DVLA exam registration, test car facilitation, and license home delivery.',
+    description: 'Designed for busy executives, diplomats, and professionals. Features priority booking, personalized training pace, complete DVLA exam registration, test car facilitation, and license home delivery.',
     curriculum: [
       'VIP Personalized Theory (Zoom & In-Person Clinics)',
       'Comprehensive Highway Code & Defensive Roadcraft',
@@ -249,14 +249,14 @@ export const COURSES = [
     practicalHours: '4 Hours Evaluation',
     price: 1750,
     summary: 'Accelerated track for proficient drivers who drive confidently but require formal DVLA theory examination prep, verification, and legitimate license acquisition.',
-    description: 'This accelerated track reviews highway safety laws, conducts certified eye testing, verifies road proficiency, prepares you for the computerized exam, and books your official DVLA test.',
+    description: 'This accelerated track reviews highway safety laws, verifies road proficiency, prepares you for the computerized exam, and books your official DVLA test.',
     curriculum: [
       'Ghana Highway Code & Road Regulations Review',
       'DVLA Computerized Theory Exam Prep & Mock Tests',
       'Driving Competency Assessment on Modern Training Fleet',
       'Official DVLA Road Test Facilitation & Scheduling'
     ],
-    prerequisites: ['Demonstrated driving ability', 'Valid Ghana Card or Passport', 'Pass eye test'],
+    prerequisites: ['Demonstrated driving ability', 'Valid Ghana Card or Passport'],
     certification: 'Official DVLA Driver\'s License'
   }
 ];
@@ -273,7 +273,7 @@ export const PACKAGES = [
     inclusions: [
       '20 Hours Theory ( Zoom / In person ) Lectures',
       '24 Hours Hands-on Practical Lessons on Modern Training Fleet',
-      'Certified Medical Eye Examination Included',
+      'Learner Permit Clearance & Processing',
       'Official Ghana Highway Code & Learning Materials',
       'DVLA Computerized Mock Examination Prep',
       'Official DVLA Driver\'s License (Class B) Issuance Facilitation'
@@ -294,7 +294,7 @@ export const PACKAGES = [
       'Pedal Coordination & Maneuver Training',
       'Certificate of Competence upon completion'
     ],
-    exclusions: ['DVLA License Processing & Eye Test'],
+    exclusions: ['DVLA License Processing'],
     recommendedFor: 'Students & learners desiring road skills before licensing'
   },
   {
@@ -306,7 +306,7 @@ export const PACKAGES = [
     inclusions: [
       '10 Hours Theory ( Zoom / In person ) Lectures',
       '15 Hours Practical Driving Refinement on Modern Training Fleet',
-      'Certified Medical Eye Examination Included',
+      'Learner Permit Clearance & Processing',
       'Parking, Reverse & Hill Control Precision Clinic',
       'Official DVLA Driver\'s License (Class B) Processing'
     ],
@@ -339,7 +339,7 @@ export const PACKAGES = [
     inclusions: [
       '30 Hours Hands-on Practical Lessons on Modern Training Fleet',
       'Unlimited Theory ( Zoom / In person ) & Weekend Clinics',
-      'Certified Medical Eye Testing & Certification',
+      'Learner Permit Clearance & Processing',
       'All DVLA Computerized Exam & Booking Fees Included',
       'Car Rental & Escort for Official DVLA Road Test',
       'Official DVLA Driver\'s License Home/Office Delivery Facilitation',
@@ -452,7 +452,7 @@ export const FAQS = [
     id: 'faq-reg-4',
     category: 'Registration & Account Management',
     question: 'What are the requirements for enrolling in a driving course?',
-    answer: 'Applicants must: (1) Be at least 18 years old for driver licensing (16+ with guardian consent for practical training), (2) Possess a valid Ghana Card (solely required for official DVLA biometric clearance), (3) Undergo a certified medical eye screening, and (4) Provide one clear passport-sized photo.'
+    answer: 'Applicants must: (1) Be at least 18 years old for driver licensing (16+ with guardian consent for practical training), (2) Possess a valid Ghana Card (solely required for official DVLA biometric clearance), and (3) Provide one clear passport-sized photo.'
   },
   {
     id: 'faq-reg-5',
@@ -544,13 +544,13 @@ export const FAQS = [
     id: 'faq-prog-1',
     category: 'Training Progress, Testing & Certification',
     question: 'Can I track my learning progress?',
-    answer: 'Yes! Through the Rehotech Student Portal, students can view: (1) Total curriculum stages completed out of 5, (2) Instructor feedback and competency remarks, (3) Upcoming lesson details, and (4) Official DVLA mock exam readiness.'
+    answer: 'Yes! Through the Rehotech Student Portal, students can view: (1) Total curriculum stages completed out of 6, (2) Instructor feedback and competency remarks, (3) Upcoming lesson details, and (4) Official DVLA mock exam readiness.'
   },
   {
     id: 'faq-prog-2',
     category: 'Training Progress, Testing & Certification',
     question: 'Will my training records be stored digitally?',
-    answer: 'Yes, all your attendance hours, eye screening clearance, computerized mock exam scores, and DVLA registration progress are securely preserved in your permanent digital student file.'
+    answer: 'Yes, all your attendance hours, computerized mock exam scores, and DVLA registration progress are securely preserved in your permanent digital student file.'
   },
   {
     id: 'faq-prog-3',
@@ -635,4 +635,33 @@ export const DEFAULT_ADMINS = [
     isActive: true,
   },
 ];
+
+export const INITIAL_STUDENT = {
+  studentId: 'REHO-2026-001',
+  fullName: 'Kofi Mensah',
+  email: 'kofi.mensah@gmail.com',
+  phone: '024 374 4631',
+  courseEnrolled: 'Comprehensive Learner Course',
+  packageEnrolled: 'Executive All-Inclusive',
+  registrationDate: '2026-03-01',
+  status: 'In Progress',
+  completedStages: 1,
+  theoryExamScore: 42,
+  mockTestStatus: 'Passed (84%)',
+  eyeTestUrl: '',
+  eyeTestStatus: 'Pending Verification',
+  eyeTestDate: '2026-03-02',
+  eyeTestNotes: '',
+  dvlaTestStatus: 'Pending Clearance',
+  nextLesson: {
+    title: 'Defensive Driving & Dual-Carriageway Speed Merging',
+    date: 'Thursday, 30th October 2026',
+    time: '08:30 AM – 10:30 AM',
+    instructor: 'Mr. David Mensah (Senior Instructor)',
+    type: 'In-Car Practical Session',
+    linkOrLocation: 'UPSA / East Legon Dual Carriageway Hub',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    hasLiveQA: true,
+  },
+};
 

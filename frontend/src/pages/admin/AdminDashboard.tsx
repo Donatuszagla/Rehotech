@@ -43,11 +43,12 @@ export const AdminDashboard: React.FC = () => {
   };
 
   const stages = [
-    { num: 1, title: 'Registration & Eye Test', count: stats?.stageBreakdown?.stage1 || 0 },
-    { num: 2, title: 'Theory & Highway Code', count: stats?.stageBreakdown?.stage2 || 0 },
-    { num: 3, title: 'Practical In-Car Training', count: stats?.stageBreakdown?.stage3 || 0 },
-    { num: 4, title: 'Mock Road Evaluation', count: stats?.stageBreakdown?.stage4 || 0 },
-    { num: 5, title: 'DVLA License Issued', count: stats?.stageBreakdown?.stage5 || 0 },
+    { num: 1, title: 'Permit & Clearance', count: stats?.stageBreakdown?.stage1 || 0 },
+    { num: 2, title: 'Theory & Code', count: stats?.stageBreakdown?.stage2 || 0 },
+    { num: 3, title: 'Practical Sessions', count: stats?.stageBreakdown?.stage3 || 0 },
+    { num: 4, title: 'Mock Road Exam', count: stats?.stageBreakdown?.stage4 || 0 },
+    { num: 5, title: 'Official DVLA Test', count: stats?.stageBreakdown?.stage5 || 0 },
+    { num: 6, title: 'License Issued', count: stats?.stageBreakdown?.stage6 || 0 },
   ];
 
   return (
@@ -126,10 +127,10 @@ export const AdminDashboard: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-sm font-bold text-gray-900">
-              5-Stage Candidate Progression
+              6-Stage Candidate Progression
             </h2>
             <p className="text-xs text-gray-500">
-              Candidate distribution across the 5 DVLA training milestones.
+              Candidate distribution across the 6 DVLA training milestones.
             </p>
           </div>
           <Link
@@ -140,7 +141,7 @@ export const AdminDashboard: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
           {stages.map((stg) => {
             const total = stats?.totalStudents || 1;
             const percent = Math.round((stg.count / total) * 100);
@@ -218,7 +219,7 @@ export const AdminDashboard: React.FC = () => {
                     </td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-700 border border-gray-200">
-                        Stage {st.completedStages} of 5
+                        Stage {st.completedStages} of 6
                       </span>
                     </td>
                     <td className="py-3 px-4">
@@ -241,7 +242,7 @@ export const AdminDashboard: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                      {st.completedStages < 5 ? (
+                      {st.completedStages < 6 ? (
                         <button
                           onClick={() => handleQuickAdvance(st.studentId, st.completedStages)}
                           className="px-2.5 py-1 bg-blue-700 hover:bg-blue-800 text-white rounded text-[11px] font-medium transition"

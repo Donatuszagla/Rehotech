@@ -152,7 +152,7 @@ export const DivisionHome: React.FC = () => {
               <div className="space-y-2.5 pt-2">
                 {[
                   'Theory classes via Zoom or in-person at your convenience',
-                  'In-house certified eye test for DVLA medical clearance',
+                  'Learner permit processing & DVLA clearance assistance',
                   'Dedicated practical sessions in dual-control sedans and SUVs',
                   'Computerized mock exams to ensure a first-time pass',
                   'Campus pickup and flexible morning, afternoon, and weekend slots',
@@ -345,7 +345,7 @@ export const DivisionHome: React.FC = () => {
               Transparent Package Fees
             </h2>
             <p className="text-gray-500 text-xs sm:text-sm mt-1">
-              All prices include Theory (Zoom / in-person), in-car practical hours, eye test, and DVLA facilitation.
+              All prices include Theory (Zoom / in-person), in-car practical hours, and DVLA facilitation.
             </p>
           </div>
 
