@@ -9,6 +9,8 @@ export interface ITrainee {
   courseId: string;
   courseName: string;
   transmission: string;
+  drivingExperience?: string;
+  preferredTrainingType?: string;
   basePrice: number;
   studentId?: string;
 }
@@ -49,6 +51,8 @@ const TraineeSchema = new Schema<ITrainee>(
     courseId: { type: String, required: true },
     courseName: { type: String, required: true },
     transmission: { type: String, default: 'Both (Manual & Automatic)' },
+    drivingExperience: { type: String },
+    preferredTrainingType: { type: String },
     basePrice: { type: Number, required: true },
     studentId: { type: String },
   },

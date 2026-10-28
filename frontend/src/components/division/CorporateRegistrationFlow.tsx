@@ -10,6 +10,9 @@ import {
   Course,
   CAMPUSES,
   TRANSMISSION_TYPES,
+  DRIVING_EXPERIENCE_OPTIONS,
+  PREFERRED_TRAINING_TYPES,
+  OTHER_TRAINING_TYPE,
 } from '../../graphql/mockData';
 import { usePaystackPayment } from 'react-paystack';
 import {
@@ -36,6 +39,9 @@ export interface TraineeRow {
   email: string;
   packageId: string;
   transmission: string;
+  drivingExperience: string;
+  preferredTrainingType: string;
+  trainingTypeOther: string;
 }
 
 export const CorporateRegistrationFlow: React.FC<{
@@ -70,6 +76,9 @@ export const CorporateRegistrationFlow: React.FC<{
       email: '',
       packageId: packagesList[0]?.id || 'pkg-beginner-license',
       transmission: TRANSMISSION_TYPES[0] || 'Both (Manual & Automatic)',
+      drivingExperience: DRIVING_EXPERIENCE_OPTIONS[0],
+      preferredTrainingType: PREFERRED_TRAINING_TYPES[0],
+      trainingTypeOther: '',
     },
     {
       id: 'trainee-2',
@@ -78,6 +87,9 @@ export const CorporateRegistrationFlow: React.FC<{
       email: '',
       packageId: packagesList[1]?.id || packagesList[0]?.id || 'pkg-defensive',
       transmission: TRANSMISSION_TYPES[0] || 'Both (Manual & Automatic)',
+      drivingExperience: DRIVING_EXPERIENCE_OPTIONS[0],
+      preferredTrainingType: PREFERRED_TRAINING_TYPES[0],
+      trainingTypeOther: '',
     },
   ]);
 
@@ -135,6 +147,9 @@ export const CorporateRegistrationFlow: React.FC<{
         email: '',
         packageId: packagesList[0]?.id || 'pkg-beginner-license',
         transmission: TRANSMISSION_TYPES[0] || 'Both (Manual & Automatic)',
+        drivingExperience: DRIVING_EXPERIENCE_OPTIONS[0],
+        preferredTrainingType: PREFERRED_TRAINING_TYPES[0],
+        trainingTypeOther: '',
       },
     ]);
   };
@@ -173,6 +188,9 @@ export const CorporateRegistrationFlow: React.FC<{
       if (!t.fullName.trim() || t.fullName.trim().split(/\s+/).length < 2) {
         errors[`trainee_${t.id}_name`] = `Trainee #${idx + 1}: Please enter full name (first & surname).`;
       }
+      if (t.preferredTrainingType === OTHER_TRAINING_TYPE && !t.trainingTypeOther.trim()) {
+        errors[`trainee_${t.id}_other`] = `Trainee #${idx + 1}: Please specify the training type.`;
+      }
     });
 
     setFormErrors(errors);
@@ -203,6 +221,11 @@ export const CorporateRegistrationFlow: React.FC<{
           courseId: course?.id || 'course-beginner-license',
           courseName: course?.title || 'Standard Driving Course',
           transmission: t.transmission,
+          drivingExperience: t.drivingExperience,
+          preferredTrainingType:
+            t.preferredTrainingType === OTHER_TRAINING_TYPE
+              ? `Other: ${t.trainingTypeOther.trim()}`
+              : t.preferredTrainingType,
         };
       });
 
@@ -683,7 +706,7 @@ export const CorporateRegistrationFlow: React.FC<{
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               Company *
             </label>
             <input
@@ -691,7 +714,7 @@ export const CorporateRegistrationFlow: React.FC<{
               placeholder="Ghana Cocoa Board"
               value={orgData.companyName}
               onChange={(e) => setOrgData({ ...orgData, companyName: e.target.value })}
-              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.companyName ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+              className={`w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl text-sm sm:text-base ${formErrors.companyName ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
                 }`}
             />
             {formErrors.companyName && (
@@ -700,20 +723,7 @@ export const CorporateRegistrationFlow: React.FC<{
           </div>
 
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
-              TIN / Reg No
-            </label>
-            <input
-              type="text"
-              placeholder="Ghana Revenue Authority"
-              value={orgData.tinNumber}
-              onChange={(e) => setOrgData({ ...orgData, tinNumber: e.target.value })}
-              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm"
-            />
-          </div>
-
-          <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               Coordinator *
             </label>
             <input
@@ -721,7 +731,7 @@ export const CorporateRegistrationFlow: React.FC<{
               placeholder="Patricia Lamptey"
               value={orgData.contactPerson}
               onChange={(e) => setOrgData({ ...orgData, contactPerson: e.target.value })}
-              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.contactPerson ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+              className={`w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl text-sm sm:text-base ${formErrors.contactPerson ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
                 }`}
             />
             {formErrors.contactPerson && (
@@ -730,7 +740,7 @@ export const CorporateRegistrationFlow: React.FC<{
           </div>
 
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               Email *
             </label>
             <input
@@ -738,7 +748,7 @@ export const CorporateRegistrationFlow: React.FC<{
               placeholder="hr@companygh.com"
               value={orgData.email}
               onChange={(e) => setOrgData({ ...orgData, email: e.target.value })}
-              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.email ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+              className={`w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl text-sm sm:text-base ${formErrors.email ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
                 }`}
             />
             {formErrors.email && (
@@ -747,7 +757,7 @@ export const CorporateRegistrationFlow: React.FC<{
           </div>
 
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               Phone Number *
             </label>
             <input
@@ -755,7 +765,7 @@ export const CorporateRegistrationFlow: React.FC<{
               placeholder="024 123 4567"
               value={orgData.phone}
               onChange={(e) => setOrgData({ ...orgData, phone: e.target.value })}
-              className={`w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border text-sm ${formErrors.phone ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
+              className={`w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl text-sm sm:text-base ${formErrors.phone ? 'border-red-500 bg-red-50/30' : 'border-gray-300'
                 }`}
             />
             {formErrors.phone && (
@@ -764,7 +774,7 @@ export const CorporateRegistrationFlow: React.FC<{
           </div>
 
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               WhatsApp Number
             </label>
             <input
@@ -772,18 +782,18 @@ export const CorporateRegistrationFlow: React.FC<{
               placeholder="024 123 4567"
               value={orgData.whatsappNumber}
               onChange={(e) => setOrgData({ ...orgData, whatsappNumber: e.target.value })}
-              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm"
+              className="w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl border-gray-300 text-sm sm:text-base bg-white"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               Academy Branch *
             </label>
             <select
               value={orgData.campus}
               onChange={(e) => setOrgData({ ...orgData, campus: e.target.value })}
-              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm bg-white"
+              className="w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl border-gray-300 text-sm sm:text-base bg-white focus:outline-none focus:border-blue-700 cursor-pointer"
             >
               {CAMPUSES.map((c) => (
                 <option key={c} value={c}>
@@ -794,13 +804,13 @@ export const CorporateRegistrationFlow: React.FC<{
           </div>
 
           <div>
-            <label className="block font-semibold text-gray-700 mb-1">
+            <label className="block font-semibold text-gray-700 mb-1 text-xs sm:text-sm">
               Training Grounds Preference
             </label>
             <select
               value={orgData.trainingLocationPreference}
               onChange={(e) => setOrgData({ ...orgData, trainingLocationPreference: e.target.value })}
-              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm bg-white"
+              className="w-full min-h-[48px] sm:min-h-[50px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl border-gray-300 text-sm sm:text-base bg-white focus:outline-none focus:border-blue-700 cursor-pointer"
             >
               <option value="Rehotech Training Grounds">At Rehotech Accredited Grounds</option>
               <option value="Client On-Site Fleet Premises">Client On-Site / Fleet Facility</option>
@@ -879,7 +889,7 @@ export const CorporateRegistrationFlow: React.FC<{
                       placeholder="Kwame Mensah"
                       value={trainee.fullName}
                       onChange={(e) => handleTraineeChange(trainee.id, 'fullName', e.target.value)}
-                      className={`w-full p-2 mb-3 px-4 py-3 border rounded-2xl text-sm border bg-white ${nameError ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full min-h-[48px] mb-3 px-4 py-3 border rounded-xl sm:rounded-2xl text-sm border bg-white ${nameError ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                     {nameError && (
@@ -896,7 +906,7 @@ export const CorporateRegistrationFlow: React.FC<{
                       placeholder="024 000 0000"
                       value={trainee.phone}
                       onChange={(e) => handleTraineeChange(trainee.id, 'phone', e.target.value)}
-                      className="w-full p-2 mb-3 px-4 py-3 border rounded-2xl text-sm border border-gray-300 bg-white"
+                      className="w-full min-h-[48px] mb-3 px-4 py-3 border rounded-xl sm:rounded-2xl text-sm border border-gray-300 bg-white"
                     />
                   </div>
 
@@ -907,7 +917,7 @@ export const CorporateRegistrationFlow: React.FC<{
                     <select
                       value={trainee.packageId}
                       onChange={(e) => handleTraineeChange(trainee.id, 'packageId', e.target.value)}
-                      className="w-full p-2 mb-3 px-4 py-3 border rounded-2xl text-sm border border-gray-300 bg-white font-medium text-gray-900"
+                      className="w-full min-h-[48px] mb-3 px-4 py-3 border rounded-xl sm:rounded-2xl text-sm border border-gray-300 bg-white font-medium text-gray-900 focus:outline-none focus:border-blue-700 cursor-pointer"
                     >
                       {packagesList.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -915,6 +925,57 @@ export const CorporateRegistrationFlow: React.FC<{
                         </option>
                       ))}
                     </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-medium text-gray-700 mb-1">
+                      Driving Experience
+                    </label>
+                    <select
+                      value={trainee.drivingExperience}
+                      onChange={(e) => handleTraineeChange(trainee.id, 'drivingExperience', e.target.value)}
+                      className="w-full min-h-[48px] mb-3 px-4 py-3 border rounded-xl sm:rounded-2xl text-sm border border-gray-300 bg-white text-gray-900 focus:outline-none focus:border-blue-700 cursor-pointer"
+                    >
+                      {DRIVING_EXPERIENCE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-medium text-gray-700 mb-1">
+                      Preferred Training Type
+                    </label>
+                    <select
+                      value={trainee.preferredTrainingType}
+                      onChange={(e) => handleTraineeChange(trainee.id, 'preferredTrainingType', e.target.value)}
+                      className="w-full min-h-[48px] mb-3 px-4 py-3 border rounded-xl sm:rounded-2xl text-sm border border-gray-300 bg-white text-gray-900 focus:outline-none focus:border-blue-700 cursor-pointer"
+                    >
+                      {PREFERRED_TRAINING_TYPES.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt === OTHER_TRAINING_TYPE ? 'Other (specify)' : opt}
+                        </option>
+                      ))}
+                    </select>
+                    {trainee.preferredTrainingType === OTHER_TRAINING_TYPE && (
+                      <>
+                        <input
+                          type="text"
+                          placeholder="Please specify training type"
+                          value={trainee.trainingTypeOther}
+                          onChange={(e) => handleTraineeChange(trainee.id, 'trainingTypeOther', e.target.value)}
+                          className={`w-full min-h-[48px] mb-1 px-4 py-3 border rounded-xl sm:rounded-2xl text-sm bg-white ${formErrors[`trainee_${trainee.id}_other`] ? 'border-red-500' : 'border-gray-300'
+                            }`}
+                        />
+                        {formErrors[`trainee_${trainee.id}_other`] && (
+                          <span className="text-[10px] text-red-600 block">
+                            {formErrors[`trainee_${trainee.id}_other`]}
+                          </span>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

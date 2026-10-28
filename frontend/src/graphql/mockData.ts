@@ -89,6 +89,25 @@ export const TRANSMISSION_TYPES = [
   'Manual Transmission',
 ];
 
+export const DRIVING_EXPERIENCE_OPTIONS = [
+  'No experience',
+  'Beginner',
+  'Less than 2 years',
+  '2–5 years',
+  'Over 5 years',
+];
+
+export const OTHER_TRAINING_TYPE = 'Other';
+
+export const PREFERRED_TRAINING_TYPES = [
+  'Beginner Driving Training',
+  'Refresher Driving Training',
+  'Defensive Driving',
+  'Professional Driving',
+  'Corporate Fleet Driver Training',
+  OTHER_TRAINING_TYPE,
+];
+
 export interface NextLesson {
   title: string;
   date: string;

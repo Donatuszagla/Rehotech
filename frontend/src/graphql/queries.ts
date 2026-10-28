@@ -180,6 +180,8 @@ export const GET_INSTITUTION_APPLICATION = gql`
         courseId
         courseName
         transmission
+        drivingExperience
+        preferredTrainingType
         basePrice
         studentId
       }
@@ -221,6 +223,8 @@ export const ADMIN_GET_INSTITUTION_APPLICATIONS = gql`
         fullName
         packageName
         studentId
+        drivingExperience
+        preferredTrainingType
       }
     }
   }

@@ -459,13 +459,15 @@ export const RegisterPage: React.FC = () => {
     const isError = touched[name] && !!errors[name];
     const isValid = touched[name] && !errors[name] && formData[name as keyof typeof formData];
 
-    return `w-full mb-3 px-4 py-3 border rounded-2xl text-sm transition focus:outline-none ${isError
+    return `w-full min-h-[48px] sm:min-h-[52px] mb-3 px-4 py-3 sm:py-3.5 border rounded-xl sm:rounded-2xl text-sm sm:text-base transition focus:outline-none bg-white ${isError
       ? 'border-red-500 bg-red-50/20 text-gray-900 focus:border-red-500 focus:ring-1 focus:ring-red-200'
       : isValid
         ? 'border-gray-300 focus:border-blue-700 focus:ring-1 focus:ring-blue-100'
         : 'border-gray-300 focus:border-blue-700'
       }`;
   };
+
+  const selectClass = "w-full min-h-[48px] sm:min-h-[52px] rounded-xl sm:rounded-2xl mb-3 px-4 py-3 sm:py-3.5 border border-gray-300 text-sm sm:text-base focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-100 bg-white transition cursor-pointer";
 
   // ── Form Submit Handler with Full Validation ───────────────────────────
   const handleSubmit = async (e: React.FormEvent) => {
@@ -630,7 +632,7 @@ export const RegisterPage: React.FC = () => {
                 setSearchParams(searchParams);
               }}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 ${applicantType === 'individual'
-                ? 'bg-white text-blue-900 shadow-sm'
+                ? 'bg-blue-900 text-white shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
                 }`}
             >
@@ -1025,7 +1027,7 @@ export const RegisterPage: React.FC = () => {
                         onChange={handleInputChange}
                         onBlur={handleBlur}
                         placeholder="Kwame Mensah"
-                        className={`p-10 ${getInputClass('fullName')}`}
+                        className={getInputClass('fullName')}
                       />
                       {touched.fullName && errors.fullName && (
                         <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1 font-medium">
@@ -1131,7 +1133,7 @@ export const RegisterPage: React.FC = () => {
                         name="gender"
                         value={formData.gender}
                         onChange={handleInputChange}
-                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className={selectClass}
                       >
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -1147,7 +1149,7 @@ export const RegisterPage: React.FC = () => {
                         name="location"
                         value={formData.location}
                         onChange={handleInputChange}
-                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className={selectClass}
                       >
                         {CAMPUSES.map((camp) => (
                           <option key={camp} value={camp}>
@@ -1168,7 +1170,7 @@ export const RegisterPage: React.FC = () => {
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols- sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* ID Number */}
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
@@ -1361,7 +1363,7 @@ export const RegisterPage: React.FC = () => {
                         name="courseId"
                         value={formData.courseId}
                         onChange={handleInputChange}
-                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className={selectClass}
                       >
                         {coursesList.map((c: Course) => (
                           <option key={c.id} value={c.id}>
@@ -1379,7 +1381,7 @@ export const RegisterPage: React.FC = () => {
                         name="packageId"
                         value={formData.packageId}
                         onChange={handleInputChange}
-                        className="w-full rounded-2xl mb-4 px-4 py-3 border text-end border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white"
+                        className={selectClass}
                       >
                         {packagesList.map((p: PackageTier) => (
                           <option key={p.id} value={p.id}>
@@ -1397,7 +1399,7 @@ export const RegisterPage: React.FC = () => {
                         name="preferredTime"
                         value={formData.preferredTime}
                         onChange={handleInputChange}
-                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
+                        className={`${selectClass} font-medium`}
                       >
                         {PRACTICAL_TIME_SLOTS.map((slot) => (
                           <option key={slot} value={slot}>

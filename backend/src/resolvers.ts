@@ -823,6 +823,8 @@ export const resolvers = {
           courseId: course.id || courseId,
           courseName: course.title,
           transmission: t.transmission || 'Both (Manual & Automatic)',
+          drivingExperience: t.drivingExperience || '',
+          preferredTrainingType: t.preferredTrainingType || '',
           basePrice: price,
           studentId,
         });

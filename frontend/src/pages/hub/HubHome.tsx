@@ -162,8 +162,8 @@ export const HubHome: React.FC = () => {
             </p>
           </div>
 
-          {/* Square Center-Aligned Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+          {/* Division Cards with Full-Width Images (matches Courses cards) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {divisions.map((d, idx) => (
               <motion.div
                 key={d.name}
@@ -172,46 +172,53 @@ export const HubHome: React.FC = () => {
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -6 }}
-                className="aspect-square flex flex-col items-center justify-between text-center p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
+                className="flex flex-col justify-between text-left items-start bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-700 hover:shadow-md transition-all duration-300 group w-full"
               >
-                {/* Centered Image (Square/Circular Frame) */}
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gray-200 mx-auto shrink-0 group-hover:scale-105 transition-transform duration-500">
+                {/* Full Width Image */}
+                <div className="w-full h-48 sm:h-52 overflow-hidden relative shrink-0">
                   <img
                     src={d.image}
                     alt={d.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute top-3 left-3">
+                    <span className="text-[10px] font-semibold text-white bg-gray-900/80 backdrop-blur-sm px-2.5 py-1 rounded">
+                      Division 0{idx + 1}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Centered Title & Text */}
-                <div className="w-full my-2">
-                  <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1 group-hover:text-blue-700 transition-colors line-clamp-1">
-                    {d.name}
-                  </h3>
-                  <p className="text-xs text-gray-500 leading-relaxed max-w-[240px] mx-auto line-clamp-2">
-                    {d.desc}
-                  </p>
-                </div>
+                {/* Left-Aligned Title & Text */}
+                <div className="p-5 sm:p-6 w-full flex-1 flex flex-col justify-between items-start text-left">
+                  <div className="w-full">
+                    <h3 className="font-bold text-gray-900 text-base sm:text-lg mb-1.5 group-hover:text-blue-700 transition-colors line-clamp-1">
+                      {d.name}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3">
+                      {d.desc}
+                    </p>
+                  </div>
 
-                {/* Centered Action Link */}
-                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center">
-                  {d.active ? (
-                    <Link
-                      to={d.path}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
-                    >
-                      <span>Enter Driving School</span>
-                      <FaArrowRight className="text-[9px]" />
-                    </Link>
-                  ) : (
-                    <Link
-                      to={d.path}
-                      className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-blue-700 font-medium"
-                    >
-                      <span>Inquire About Service</span>
-                      <FaArrowRight className="text-[9px]" />
-                    </Link>
-                  )}
+                  {/* Action Link */}
+                  <div className="w-full pt-3 border-t border-gray-100 flex items-center justify-start">
+                    {d.active ? (
+                      <Link
+                        to={d.path}
+                        className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded transition shadow-sm"
+                      >
+                        <span>Enter Driving School</span>
+                        <FaArrowRight className="text-[10px]" />
+                      </Link>
+                    ) : (
+                      <Link
+                        to={d.path}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-blue-700 font-semibold hover:underline"
+                      >
+                        <span>Inquire About Service</span>
+                        <FaArrowRight className="text-[10px]" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -271,8 +278,11 @@ export const HubHome: React.FC = () => {
                 Learn Safely. Pass Confidently.
               </h2>
               <p className="text-gray-600 text-base leading-relaxed">
-                Structured driver education designed for Ghanaian road conditions, from beginner wheel controls to DVLA test clearance.
+                Comprehensive Driver Education for Every Road Condition from Fundamental Vehicle Control to Road-Ready Competence and DVLA Test Readiness.
               </p>
+              {/* <p className="text-gray-600 text-base leading-relaxed">
+                Structured driver education designed for Ghanaian road conditions, from beginner wheel controls to DVLA test clearance.
+              </p> */}
 
               <div className="space-y-2.5 pt-2">
                 {[

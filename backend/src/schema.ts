@@ -176,6 +176,8 @@ export const typeDefs = `#graphql
     courseId: String!
     courseName: String!
     transmission: String
+    drivingExperience: String
+    preferredTrainingType: String
     basePrice: Float!
     studentId: String
   }
@@ -189,6 +191,8 @@ export const typeDefs = `#graphql
     courseId: String
     courseName: String
     transmission: String
+    drivingExperience: String
+    preferredTrainingType: String
   }
 
   type InstitutionApplication {

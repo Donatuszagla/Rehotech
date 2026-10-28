@@ -688,6 +688,16 @@ export const AdminStudents: React.FC = () => {
                                         <div className="text-[11px] text-blue-700 font-medium">
                                           {tr.packageName}
                                         </div>
+                                        {tr.drivingExperience && (
+                                          <div className="text-[11px] text-gray-600">
+                                            Experience: {tr.drivingExperience}
+                                          </div>
+                                        )}
+                                        {tr.preferredTrainingType && (
+                                          <div className="text-[11px] text-gray-600">
+                                            Training: {tr.preferredTrainingType}
+                                          </div>
+                                        )}
                                         {tr.studentId && (
                                           <div className="text-[10px] text-gray-500 font-mono">
                                             Student ID: {tr.studentId}
