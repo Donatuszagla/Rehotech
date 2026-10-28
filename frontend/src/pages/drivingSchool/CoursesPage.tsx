@@ -38,19 +38,19 @@ export const CoursesPage: React.FC = () => {
               <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
                 Driver Training Courses
               </h1>
-              <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg">
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-xl">
                 From complete beginner driving to commercial licensing and defensive road safety, choose a course tailored to your schedule.
               </p>
               <div className="flex items-center gap-3 pt-2">
                 <Link
                   to="/driving-school/register"
-                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm hover:-translate-y-0.5"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm hover:-translate-y-0.5"
                 >
                   Register Online
                 </Link>
                 <Link
                   to="/driving-school/packages"
-                  className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition hover:-translate-y-0.5"
+                  className="border border-gray-300 text-gray-700 font-semibold text-sm px-5 py-3 rounded hover:border-gray-400 transition hover:-translate-y-0.5"
                 >
                   View Tuition Fees
                 </Link>
@@ -71,8 +71,8 @@ export const CoursesPage: React.FC = () => {
                 className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-md h-[300px] sm:h-[360px] w-full trapezium-right bg-gray-50"
               >
                 <img
-                  src="/images/ghana-driver-training.jpg"
-                  alt="Rehotech Student Driver Training in Ghana"
+                  src="/images/ghana-driving-cockpit-lhd.jpg"
+                  alt="Rehotech Student Driver Left-Hand Drive Training in Ghana"
                   className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
                 />
               </div>

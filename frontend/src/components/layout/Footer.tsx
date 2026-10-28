@@ -11,14 +11,14 @@ export const Footer: React.FC = () => {
         <div>
           <div className="flex items-center gap-3 mb-4">
             <div className="bg-white p-1 rounded-lg shadow-sm border border-gray-700/50 inline-flex items-center justify-center shrink-0">
-              <img src="/logo.jpeg" alt="Rehotech Logo" className="h-9 w-auto object-contain rounded" />
+              <img src="/logo.jpeg" alt="Rehotech Logo" className="h-12 w-auto object-contain rounded" />
             </div>
             <div>
-              <h4 className="font-extrabold text-base tracking-tight block">Rehotech Ghana Ltd</h4>
-              <span className="text-[11px] text-gray-400 font-medium">One Partner • Multiple Solutions</span>
+              <h4 className="font-extrabold text-base tracking-tight block text-white">Rehotech Ghana Ltd</h4>
+              <span className="text-xs text-gray-300 font-medium">One Partner • Multiple Solutions</span>
             </div>
           </div>
-          <p className="text-xs text-gray-400 leading-relaxed mb-5">
+          <p className="text-sm text-gray-300 leading-relaxed mb-5">
             Established 2016. Integrated driver education, automotive care, and corporate support services across Ghana.
           </p>
           <div className="space-y-2.5 text-sm">
@@ -82,9 +82,9 @@ export const Footer: React.FC = () => {
           </ul>
         </div>
 
-        {/* Column 3: Company Links + Campuses */}
+        {/* Column 3: Company Links + Branches */}
         <div>
-          <h4 className="font-bold text-sm uppercase tracking-wider mb-4 border-b border-gray-800 pb-2">
+          <h4 className="font-bold text-sm uppercase tracking-wider mb-4 border-b border-gray-800 pb-2 text-gray-100">
             Company
           </h4>
           <ul className="space-y-2.5 text-sm mb-6">
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
               <li key={path}>
                 <Link
                   to={path}
-                  className="group inline-flex items-center gap-2 text-gray-400 hover:text-blue-400 transition-all duration-200 ease-out hover:translate-x-1.5"
+                  className="group inline-flex items-center gap-2 text-gray-300 hover:text-blue-400 transition-all duration-200 ease-out hover:translate-x-1.5"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
                   <span className="transition-colors duration-200 group-hover:font-medium">{label}</span>
@@ -105,25 +105,25 @@ export const Footer: React.FC = () => {
             ))}
           </ul>
 
-          <h4 className="font-bold text-xs uppercase tracking-wider mb-2.5 ">
-            Active Campuses
+          <h4 className="font-bold text-sm uppercase tracking-wider mb-3 text-gray-100">
+            Active Branches
           </h4>
-          <div className="space-y-2 text-xs text-gray-400">
-            <div className="flex items-start gap-2 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
-              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-0.5 text-xs group-hover:scale-110 transition-transform" />
-              <span className="group-hover:text-gray-200 transition-colors">Kumasi Campus (HQ &amp; KNUST Junction)</span>
+          <div className="space-y-2.5 text-sm text-gray-300">
+            <div className="flex items-start gap-2.5 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
+              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-1 text-xs group-hover:scale-110 transition-transform" />
+              <span className="group-hover:text-white transition-colors">Kumasi Branch (HQ &amp; KNUST Junction)</span>
             </div>
-            <div className="flex items-start gap-2 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
-              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-0.5 text-xs group-hover:scale-110 transition-transform" />
-              <span className="group-hover:text-gray-200 transition-colors">Accra Campus (Ring Road Central &amp; East Legon)</span>
+            <div className="flex items-start gap-2.5 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
+              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-1 text-xs group-hover:scale-110 transition-transform" />
+              <span className="group-hover:text-white transition-colors">Accra Branch (Ring Road Central &amp; East Legon)</span>
             </div>
-            <div className="flex items-start gap-2 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
-              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-0.5 text-xs group-hover:scale-110 transition-transform" />
-              <span className="group-hover:text-gray-200 transition-colors">Takoradi / Cape Coast (Commercial Hub)</span>
+            <div className="flex items-start gap-2.5 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
+              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-1 text-xs group-hover:scale-110 transition-transform" />
+              <span className="group-hover:text-white transition-colors">Takoradi / Cape Coast Branch (Commercial Hub)</span>
             </div>
-            <div className="flex items-start gap-2 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
-              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-0.5 text-xs group-hover:scale-110 transition-transform" />
-              <span className="group-hover:text-gray-200 transition-colors">Nkawkaw Campus (Eastern Corridor)</span>
+            <div className="flex items-start gap-2.5 group pro-subtle-lift p-1 rounded hover:bg-gray-800/50">
+              <FaMapMarkerAlt className="text-blue-400 shrink-0 mt-1 text-xs group-hover:scale-110 transition-transform" />
+              <span className="group-hover:text-white transition-colors">Nkawkaw Branch (Eastern Corridor)</span>
             </div>
           </div>
         </div>

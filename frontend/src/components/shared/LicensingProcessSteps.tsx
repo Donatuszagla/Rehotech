@@ -53,7 +53,7 @@ export const LicensingProcessSteps: React.FC = () => {
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
             How to Get Your License
           </h2>
-          <p className="text-gray-500 text-xs sm:text-sm mt-1">
+          <p className="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
             Structured step-by-step pathway from first lesson to official certification.
           </p>
         </div>
@@ -77,16 +77,16 @@ export const LicensingProcessSteps: React.FC = () => {
                   <div className="w-14 h-14 rounded-full border border-gray-200 text-blue-700 flex items-center justify-center text-lg group-hover:border-blue-700 group-hover:scale-110 transition-all duration-300">
                     <Icon />
                   </div>
-                  <span className="absolute -top-1 -right-1 bg-blue-700 text-white font-mono font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 bg-blue-700 text-white font-mono font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">
                     {item.step}
                   </span>
                 </div>
 
                 {/* Centered Title & Description */}
-                <h3 className="text-sm font-bold text-gray-900 mb-1.5 group-hover:text-blue-700 transition-colors">
+                <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-1.5 group-hover:text-blue-700 transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-[11px] text-gray-500 leading-relaxed max-w-[170px]">
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-[170px]">
                   {item.desc}
                 </p>
               </motion.div>
@@ -97,9 +97,9 @@ export const LicensingProcessSteps: React.FC = () => {
         <div className="text-center">
           <Link
             to="/driving-school/register"
-            className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+            className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm"
           >
-            Start Your Registration <FaArrowRight className="text-[10px]" />
+            Start Your Registration <FaArrowRight className="text-xs" />
           </Link>
         </div>
       </div>

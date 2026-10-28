@@ -31,19 +31,19 @@ export const PackagesPage: React.FC = () => {
               <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
                 Driver Training Packages
               </h1>
-              <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-lg">
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-lg">
                 All pricing includes theory classes (Zoom or in-person), in-car practical hours, and DVLA facilitation. No hidden fuel surcharges.
               </p>
               <div className="flex items-center gap-3 pt-2">
                 <Link
                   to="/driving-school/register"
-                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm hover:-translate-y-0.5"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm hover:-translate-y-0.5"
                 >
                   Register Online
                 </Link>
                 <Link
                   to="/driving-school/enrollment-guide"
-                  className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition hover:-translate-y-0.5"
+                  className="border border-gray-300 text-gray-700 font-semibold text-sm px-5 py-3 rounded hover:border-gray-400 transition hover:-translate-y-0.5"
                 >
                   Enrollment Guide
                 </Link>
@@ -64,20 +64,20 @@ export const PackagesPage: React.FC = () => {
                 className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-md h-[300px] sm:h-[360px] w-full trapezium-right bg-gray-50"
               >
                 <img
-                  src="/images/ghana-graduate-license.jpg"
-                  alt="Certified Driver Licensing Success in Ghana"
+                  src="/images/ghana-driving-maneuver-yard.jpg"
+                  alt="Practical Yard Maneuvering and Training in Ghana"
                   className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
 
-              {/* Floating Badge (Stevens-Style 70% Down Payment) */}
+              {/* Floating Badge (60% Down Payment) */}
               <div className="absolute -bottom-4 -left-4 sm:left-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-2.5 z-10">
                 <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
                   ★
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-900">70% Initial Deposit</div>
-                  <div className="text-[10px] text-gray-400">Balance spread over course</div>
+                  <div className="text-sm font-bold text-gray-900">60% Down Payment</div>
+                  <div className="text-xs text-gray-500">Balance spread over course</div>
                 </div>
               </div>
             </motion.div>
@@ -101,42 +101,42 @@ export const PackagesPage: React.FC = () => {
           {/* Corporate & Institutional Callout */}
           <div className="mt-10 border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 bg-white shadow-sm">
             <div>
-              <span className="text-[11px] font-semibold text-blue-700 uppercase tracking-wider block mb-1">
+              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider block mb-1">
                 For Organizations &amp; Fleets
               </span>
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">
                 Corporate &amp; Institutional Fleet Training
               </h3>
-              <p className="text-gray-500 text-xs sm:text-sm mt-1 max-w-xl leading-relaxed">
+              <p className="text-gray-600 text-sm sm:text-base mt-2 max-w-xl leading-relaxed">
                 Customized training schedules per driver, dedicated fleet liaison, and instant official Proforma Invoices.
               </p>
             </div>
             <Link
               to="/driving-school/register?type=institution"
-              className="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs rounded transition whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 shadow-sm"
+              className="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm rounded transition whitespace-nowrap inline-flex items-center gap-2 shrink-0 shadow-sm"
             >
               <span>Enroll Organization</span>
-              <FaArrowRight className="text-[9px]" />
+              <FaArrowRight className="text-xs" />
             </Link>
           </div>
         </div>
 
         {/* Payment Policy & Transparency */}
         <div className="border border-gray-200 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto bg-white">
-          <h3 className="text-base font-bold text-gray-900 mb-3 text-center">
+          <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-4 text-center">
             Payment Options &amp; Transparency
           </h3>
-          <div className="space-y-2 text-xs text-gray-600 max-w-xl mx-auto">
-            <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+          <div className="space-y-3 text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
+            <div className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1.5" />
               <span>Flexible installment payments available via Ghana Mobile Money (MTN, Telecel, AT) or cash.</span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+            <div className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1.5" />
               <span>Full fee covers study materials, theory lectures, in-car fuel, and practical instructor time.</span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+            <div className="flex items-start gap-3">
+              <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1.5" />
               <span>Official payment receipts issued instantly for personal or company records.</span>
             </div>
           </div>

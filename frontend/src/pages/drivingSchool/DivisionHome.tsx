@@ -70,14 +70,14 @@ export const DivisionHome: React.FC = () => {
               </div>
 
               {/* Minimal Trust Indicators */}
-              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-3 text-xs text-gray-500">
+              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-4 text-sm text-gray-600">
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                   <span>DVLA Certified Instructors</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
-                  <span>70% Initial Deposit Available</span>
+                  <span>60% Initial Deposit Available</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
@@ -103,20 +103,20 @@ export const DivisionHome: React.FC = () => {
                 className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-md h-[360px] sm:h-[440px] w-full trapezium-right bg-gray-50"
               >
                 <img
-                  src="/images/ghana-driver-training.jpg"
-                  alt="Practical Driving Lesson in Ghana"
+                  src="/images/ghana-driving-hero-lhd.jpg"
+                  alt="Practical Left-Hand Drive Driving Lesson in Ghana"
                   className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
 
-              {/* Stevens-Inspired Floating 70% Deposit Badge */}
+              {/* Stevens-Inspired Floating 60% Deposit Badge */}
               <div className="absolute -bottom-5 -left-4 sm:left-4 bg-white border border-gray-200 rounded-xl p-3.5 shadow-md animate-float flex items-center gap-3 z-10">
                 <div className="w-9 h-9 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-sm shrink-0">
                   ★
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-900">Start with 70% Deposit</div>
-                  <div className="text-[10px] text-gray-500">Flexible payment while you learn</div>
+                  <div className="text-sm font-bold text-gray-900">Start with 60% Deposit</div>
+                  <div className="text-xs text-gray-500">Flexible payment while you learn</div>
                 </div>
               </div>
             </motion.div>
@@ -155,9 +155,9 @@ export const DivisionHome: React.FC = () => {
                   'Learner permit processing & DVLA clearance assistance',
                   'Dedicated practical sessions in dual-control sedans and SUVs',
                   'Computerized mock exams to ensure a first-time pass',
-                  'Campus pickup and flexible morning, afternoon, and weekend slots',
+                  'Branch pickup and flexible morning, afternoon, and weekend slots',
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2.5 text-xs text-gray-700">
+                  <div key={idx} className="flex items-center gap-2.5 text-sm sm:text-base text-gray-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                     <span>{item}</span>
                   </div>
@@ -167,15 +167,15 @@ export const DivisionHome: React.FC = () => {
               <div className="pt-4 flex items-center gap-3">
                 <Link
                   to="/driving-school/register"
-                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-5 py-2.5 rounded transition shadow-sm"
                 >
                   Enroll Today
                 </Link>
                 <a
                   href="tel:0243744631"
-                  className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition inline-flex items-center gap-1.5"
+                  className="border border-gray-300 text-gray-700 font-semibold text-sm px-4 py-2.5 rounded hover:border-gray-400 transition inline-flex items-center gap-1.5"
                 >
-                  <FaPhoneAlt className="text-[10px] text-blue-700" /> Call: 024 374 4631
+                  <FaPhoneAlt className="text-xs text-blue-700" /> Call: 024 374 4631
                 </a>
               </div>
             </motion.div>
@@ -213,7 +213,7 @@ export const DivisionHome: React.FC = () => {
               { stat: '98%', label: 'First-Time Pass Rate' },
               { stat: '500+', label: 'Licensed Drivers Trained' },
               { stat: '100%', label: 'Certified Dual-Control Fleet' },
-              { stat: '4', label: 'Campuses Across Ghana' },
+              { stat: '4', label: 'Branches Across Ghana' },
             ].map((m, idx) => (
               <motion.div
                 key={idx}
@@ -227,7 +227,7 @@ export const DivisionHome: React.FC = () => {
                 <div className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-1.5 font-mono">
                   {m.stat}
                 </div>
-                <div className="text-xs text-gray-500 font-medium max-w-[140px] leading-tight">
+                <div className="text-sm text-gray-600 font-medium max-w-[150px] leading-snug">
                   {m.label}
                 </div>
               </motion.div>
@@ -312,19 +312,19 @@ export const DivisionHome: React.FC = () => {
               <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug">
                 “I Passed My DVLA Exam on My First Try.”
               </h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              <p className="text-base text-gray-600 leading-relaxed">
                 Structured theory and road guidance take you smoothly from vehicle basics to official DVLA licensing with zero stress.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   to="/driving-school/register"
-                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-5 py-2.5 rounded transition shadow-sm"
                 >
                   Start Your Enrolment
                 </Link>
                 <Link
                   to="/driving-school/enrollment-guide"
-                  className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition"
+                  className="border border-gray-300 text-gray-700 font-semibold text-sm px-4 py-2.5 rounded hover:border-gray-400 transition"
                 >
                   Enrollment Guide
                 </Link>
@@ -397,23 +397,23 @@ export const DivisionHome: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
           <div className="border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900">
+              <h3 className="text-lg sm:text-2xl font-bold text-gray-900">
                 Ready to Get Behind the Wheel?
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-sm sm:text-base text-gray-600 mt-1.5 leading-relaxed">
                 Online registration takes less than 2 minutes. Pick your cohort and start today.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 to="/driving-school/register"
-                className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm"
               >
                 Register Now
               </Link>
               <a
                 href="tel:0243744631"
-                className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition"
+                className="border border-gray-300 text-gray-700 font-semibold text-sm px-5 py-3 rounded hover:border-gray-400 transition"
               >
                 024 374 4631
               </a>

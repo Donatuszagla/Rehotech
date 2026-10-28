@@ -5,16 +5,16 @@ import { Course } from '../../graphql/mockData';
 import { FaClock, FaArrowRight } from 'react-icons/fa';
 
 const courseImages: Record<string, string> = {
-  'course-beginner-license': '/images/ghana-driver-training.jpg',
-  'course-beginner-no-license': '/images/in-car.jpg',
-  'course-polish-license': '/images/ghana-fleet-facility.jpg',
+  'course-beginner-license': '/images/ghana-driving-hero-lhd.jpg',
+  'course-beginner-no-license': '/images/ghana-driving-cockpit-lhd.jpg',
+  'course-polish-license': '/images/ghana-driving-maneuver-yard.jpg',
   'course-polish-no-license': '/images/ghana-theory-classroom.jpg',
-  'course-executive': '/images/rental-towing.jpg',
+  'course-executive': '/images/ghana-fleet-facility.jpg',
   'course-license-only': '/images/ghana-graduate-license.jpg',
 };
 
 export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
-  const image = courseImages[course.id] || '/images/ghana-driver-training.jpg';
+  const image = courseImages[course.id] || '/images/ghana-driving-hero-lhd.jpg';
 
   return (
     <motion.div
@@ -50,16 +50,16 @@ export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
             {course.title}
           </h3>
 
-          <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed mb-3 text-left">
+          <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed mb-3 text-left">
             {course.summary}
           </p>
 
-          <div className="flex items-center gap-3 text-xs text-gray-500 mb-4 pb-3 border-b border-gray-100 text-left">
+          <div className="flex items-center gap-3 text-xs sm:text-sm text-gray-600 mb-4 pb-3 border-b border-gray-100 text-left">
             <span className="inline-flex items-center gap-1 font-medium text-gray-700">
-              <FaClock className="text-blue-700 text-[11px]" /> {course.duration}
+              <FaClock className="text-blue-700 text-xs" /> {course.duration}
             </span>
             {course.price && (
-              <span className="font-extrabold text-gray-900 text-sm">
+              <span className="font-extrabold text-gray-900 text-sm sm:text-base">
                 • GH₵ {course.price.toLocaleString()}
               </span>
             )}
@@ -70,10 +70,10 @@ export const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
         <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-start">
           <Link
             to={`/driving-school/register?course=${course.id}`}
-            className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold py-2.5 px-5 rounded transition shadow-sm"
+            className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold py-2.5 px-5 rounded transition shadow-sm"
           >
             <span>Select Course</span>
-            <FaArrowRight className="text-[9px]" />
+            <FaArrowRight className="text-[10px]" />
           </Link>
         </div>
       </div>

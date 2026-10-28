@@ -7,7 +7,7 @@ import { DIVISIONS_DATA, Division } from '../../graphql/mockData';
 import { FaArrowRight } from 'react-icons/fa';
 
 const divisionImages: Record<string, string> = {
-  'driving-school': '/images/ghana-driver-training.jpg',
+  'driving-school': '/images/ghana-driving-hero-lhd.jpg',
   'accident-claims': '/images/auto-klinick.jpg',
   'insurance-assessor': '/images/tyre-maintenance.jpg',
   'car-rental-towing': '/images/rental-towing.jpg',
@@ -29,7 +29,7 @@ export const Businesses: React.FC = () => {
           <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 mt-1">
             Our Business Divisions
           </h1>
-          <p className="text-gray-500 text-xs sm:text-sm mt-1">
+          <p className="text-gray-600 text-base sm:text-lg mt-2 leading-relaxed">
             Integrated mobility, automotive, and industrial solutions across Ghana since 2016.
           </p>
         </div>
@@ -72,7 +72,7 @@ export const Businesses: React.FC = () => {
                       {div.name}
                     </h3>
 
-                    <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
+                    <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-2">
                       {div.fullDescription}
                     </p>
                   </div>
@@ -82,18 +82,18 @@ export const Businesses: React.FC = () => {
                     {isDrivingSchool ? (
                       <Link
                         to="/driving-school"
-                        className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-4 py-2 rounded transition shadow-sm"
+                        className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded transition shadow-sm"
                       >
                         <span>Visit Driving School</span>
-                        <FaArrowRight className="text-[9px]" />
+                        <FaArrowRight className="text-[10px]" />
                       </Link>
                     ) : (
                       <Link
                         to={`/contact?service=${div.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs text-blue-700 font-semibold hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-blue-700 font-semibold hover:underline"
                       >
                         <span>Inquire About Service</span>
-                        <FaArrowRight className="text-[9px]" />
+                        <FaArrowRight className="text-[10px]" />
                       </Link>
                     )}
                   </div>

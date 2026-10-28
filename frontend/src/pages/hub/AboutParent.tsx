@@ -68,8 +68,8 @@ export const AboutParent: React.FC = () => {
                   ★
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-900">Operating Since 2016</div>
-                  <div className="text-[10px] text-gray-400">Kumasi, Accra &amp; Nationwide</div>
+                  <div className="text-sm font-bold text-gray-900">Operating Since 2016</div>
+                  <div className="text-xs text-gray-500">Kumasi, Accra &amp; Nationwide</div>
                 </div>
               </div>
             </motion.div>
@@ -87,7 +87,7 @@ export const AboutParent: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
               Core Operating Pillars
             </h2>
-            <p className="text-gray-500 text-xs sm:text-sm mt-1">
+            <p className="text-gray-600 text-base mt-2 leading-relaxed">
               Integrated solutions built on safety, reliability, and prompt execution.
             </p>
           </div>
@@ -129,10 +129,10 @@ export const AboutParent: React.FC = () => {
                   <div className="w-14 h-14 rounded-full border border-gray-200 text-blue-700 flex items-center justify-center text-xl mb-4 group-hover:border-blue-700 group-hover:scale-110 transition-all duration-300">
                     <Icon />
                   </div>
-                  <h3 className="text-sm font-bold text-gray-900 mb-1.5 group-hover:text-blue-700 transition-colors">
+                  <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs text-gray-500 leading-relaxed max-w-[190px]">
+                  <p className="text-sm text-gray-600 leading-relaxed max-w-[210px]">
                     {pillar.desc}
                   </p>
                 </motion.div>
@@ -181,29 +181,29 @@ export const AboutParent: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug">
                 Your Road to Driving Independence
               </h2>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-base leading-relaxed">
                 We empower learners of all experience levels with patient instruction, modern dual-control training vehicles, and comprehensive DVLA test guidance.
               </p>
 
-              <div className="space-y-2.5 pt-2 text-xs text-gray-600">
+              <div className="space-y-3 pt-2 text-sm sm:text-base text-gray-700">
                 <div className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                   <span>98% first-time pass rate on statutory DVLA computerized exams</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
-                  <span>70% initial deposit option to begin classes immediately</span>
+                  <span>60% initial deposit option to begin classes immediately</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
-                  <span>Active centers in Kumasi, Accra, Takoradi, and Nkawkaw</span>
+                  <span>Active branches across Accra, Kumasi, Takoradi, and Nkawkaw</span>
                 </div>
               </div>
 
               <div className="pt-3">
                 <Link
                   to="/driving-school/register"
-                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm"
                 >
                   Enroll Today
                 </Link>
@@ -218,25 +218,25 @@ export const AboutParent: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg sm:text-2xl font-bold text-gray-900">
                 Partner with Rehotech Ghana
               </h3>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-sm sm:text-base text-gray-600 mt-1">
                 Reach out for individual driving courses or corporate fleet partnerships.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 to="/contact"
-                className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm"
               >
                 Contact Us
               </Link>
               <a
                 href="tel:0243744631"
-                className="border border-gray-300 text-gray-700 font-semibold text-xs px-4 py-2.5 rounded hover:border-gray-400 transition inline-flex items-center gap-1.5"
+                className="border border-gray-300 text-gray-700 font-semibold text-sm px-5 py-3 rounded hover:border-gray-400 transition inline-flex items-center gap-2"
               >
-                <FaPhoneAlt className="text-[10px] text-blue-700" /> 024 374 4631
+                <FaPhoneAlt className="text-xs text-blue-700" /> 024 374 4631
               </a>
             </div>
           </div>

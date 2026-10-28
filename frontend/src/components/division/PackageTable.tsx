@@ -30,7 +30,7 @@ export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 ${
                 activeTab === tab.id
                   ? 'bg-blue-700 text-white shadow-sm'
                   : 'text-gray-600 hover:text-blue-700 hover:bg-gray-50'
@@ -88,11 +88,11 @@ export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }
                     </span>
                   )}
 
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-blue-700 transition-colors mb-1.5">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-blue-700 transition-colors mb-1.5">
                     {pkg.name}
                   </h3>
 
-                  <p className="text-xs text-gray-500 max-w-[220px] mx-auto mb-4 leading-relaxed line-clamp-2">
+                  <p className="text-sm text-gray-600 max-w-[240px] mx-auto mb-4 leading-relaxed line-clamp-2">
                     {pkg.description}
                   </p>
 
@@ -102,15 +102,15 @@ export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }
                       GH₵ {displayPrice.toLocaleString()}
                     </div>
                     {activeTab === 'student' && (
-                      <span className="text-[11px] text-gray-400 line-through block">
+                      <span className="text-xs text-gray-400 line-through block">
                         GH₵ {pkg.price.toLocaleString()}
                       </span>
                     )}
-                    <span className="text-[11px] text-gray-400 mt-0.5 block">{pkg.period}</span>
+                    <span className="text-xs text-gray-500 mt-1 block">{pkg.period}</span>
                   </div>
 
                   {/* Centered Inclusions */}
-                  <div className="space-y-1.5 my-4 text-xs text-gray-600 max-w-[240px] text-left">
+                  <div className="space-y-2 my-4 text-xs sm:text-sm text-gray-600 max-w-[240px] text-left">
                     {pkg.inclusions.slice(0, 3).map((inc, i) => (
                       <div key={i} className="flex items-start gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1.5 shrink-0" />
@@ -121,20 +121,20 @@ export const PackageTable: React.FC<{ packages: PackageTier[] }> = ({ packages }
                 </div>
 
                 <div className="w-full pt-3 border-t border-gray-100 flex flex-col items-center">
-                  <span className="text-[11px] text-gray-400 mb-3">
+                  <span className="text-xs text-gray-500 mb-3">
                     Best for: {pkg.recommendedFor.slice(0, 32)}...
                   </span>
 
                   <Link
                     to={`/driving-school/register?package=${pkg.id}`}
-                    className={`w-full max-w-[200px] py-2 px-4 rounded text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
+                    className={`w-full max-w-[200px] py-2.5 px-4 rounded text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition ${
                       isFeatured
-                        ? 'bg-blue-700 hover:bg-blue-800 text-white'
+                        ? 'bg-blue-700 hover:bg-blue-800 text-white shadow-sm'
                         : 'border border-gray-300 text-gray-700 hover:border-blue-700 hover:text-blue-700'
                     }`}
                   >
                     <span>Choose Plan</span>
-                    <FaArrowRight className="text-[9px]" />
+                    <FaArrowRight className="text-[10px]" />
                   </Link>
                 </div>
               </motion.div>

@@ -33,9 +33,9 @@ const STAGES: StageInfo[] = [
     stepNumber: '01',
     badge: 'Stage 1',
     title: 'Registration & Permit',
-    shortDesc: 'Digital enrollment, campus selection, and DVLA learner permit processing.',
+    shortDesc: 'Digital enrollment, branch selection, and DVLA learner permit processing.',
     detailedDesc:
-      'Begin your journey through our seamless digital admissions portal. Complete your profile, select your preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), and initiate your DVLA learner permit processing and documentation.',
+      'Begin your journey through our seamless digital admissions portal. Complete your profile, select your preferred branch (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), and initiate your DVLA learner permit processing and documentation.',
     duration: 'Day 1',
     competencies: [
       'Official student profile registration & DVLA documentation',

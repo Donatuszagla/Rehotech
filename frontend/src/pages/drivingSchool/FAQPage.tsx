@@ -25,18 +25,18 @@ export const FAQPage: React.FC = () => {
           <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 mt-1">
             Frequently Asked Questions
           </h1>
-          <p className="text-gray-500 text-xs sm:text-sm mt-1">
+          <p className="text-gray-600 text-base sm:text-lg mt-2 leading-relaxed">
             Direct answers on license requirements, lesson scheduling, tuition fees, and DVLA testing.
           </p>
         </div>
 
         {/* Filter categories */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2.5 mb-8">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
+              className={`px-3.5 py-2 rounded text-xs sm:text-sm font-semibold transition ${
                 selectedCategory === cat
                   ? 'bg-blue-700 text-white shadow-sm'
                   : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-300'

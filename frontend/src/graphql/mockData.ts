@@ -61,12 +61,13 @@ export interface FAQItem {
   answer: string;
 }
 
-export const CAMPUSES = [
-  'Accra Campus',
-  'Kumasi Campus',
-  'Takoradi / Cape Coast Campus',
-  'Nkawkaw Campus',
+export const BRANCHES = [
+  'Accra Branch',
+  'Kumasi Branch',
+  'Takoradi / Cape Coast Branch',
+  'Nkawkaw Branch',
 ];
+export const CAMPUSES = BRANCHES;
 
 export const PRACTICAL_TIME_SLOTS = [
   'Morning (7:00 AM – 10:00 AM)',
@@ -536,7 +537,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-gen-2',
     category: 'General Information',
     question: 'Is using the digital platform mandatory?',
-    answer: 'While we strongly recommend using the Rehotech Student Portal for seamless lesson tracking, digital receipts, and real-time exam notifications, our campus admissions staff across Accra, Kumasi, Takoradi / Cape Coast, and Nkawkaw are always on hand to assist with guided digital registration.'
+    answer: 'While we strongly recommend using the Rehotech Student Portal for seamless lesson tracking, digital receipts, and real-time exam notifications, our branch admissions staff across Accra, Kumasi, Takoradi / Cape Coast, and Nkawkaw are always on hand to assist with guided digital registration.'
   },
   {
     id: 'faq-gen-3',
@@ -550,19 +551,19 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-reg-1',
     category: 'Registration & Account Management',
     question: 'How do I register as a student?',
-    answer: 'Registration is done online in four simple steps: (1) Fill in your personal information on our portal, (2) Choose your training course and preferred campus (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), (3) Upload a passport photo and valid Ghana Card, and (4) Complete tuition payment via our digital checkout.'
+    answer: 'Registration is done online in four simple steps: (1) Fill in your personal information on our portal, (2) Choose your training course and preferred branch (Accra, Kumasi, Takoradi / Cape Coast, or Nkawkaw), (3) Upload a passport photo and valid Ghana Card, and (4) Complete tuition payment via our digital checkout.'
   },
   {
     id: 'faq-reg-2',
     category: 'Registration & Account Management',
     question: 'Can tertiary students receive a discount?',
-    answer: 'Yes! We offer special student cohort rates and promotional group discounts for tertiary students presenting a valid university or polytechnic student ID card. Contact our help desk on 024 374 4631 for active campus promo codes.'
+    answer: 'Yes! We offer special student cohort rates and promotional group discounts for tertiary students presenting a valid university or polytechnic student ID card. Contact our help desk on 024 374 4631 for active branch promo codes.'
   },
   {
     id: 'faq-reg-3',
     category: 'Registration & Account Management',
     question: 'Can I update my personal details later?',
-    answer: 'Yes. You can update your emergency contact, phone number, and preferred schedule directly inside the Rehotech Student Portal or by contacting your assigned campus coordinator.'
+    answer: 'Yes. You can update your emergency contact, phone number, and preferred schedule directly inside the Rehotech Student Portal or by contacting your assigned branch coordinator.'
   },
   {
     id: 'faq-reg-4',
@@ -582,7 +583,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'faq-sched-1',
     category: 'Lesson Booking & Scheduling',
     question: 'How do I book driving lessons?',
-    answer: 'Lessons are booked through the digital platform or with your dedicated training coordinator by selecting: (1) Your available dates and practical time slot (Morning, Midday, Afternoon, Evening, or Weekend Cohort), (2) Preferred campus location, and (3) Transmission type (Both Manual & Automatic default, or single mode preference).'
+    answer: 'Lessons are booked through the digital platform or with your dedicated training coordinator by selecting: (1) Your available dates and practical time slot (Morning, Midday, Afternoon, Evening, or Weekend Cohort), (2) Preferred branch location, and (3) Transmission type (Both Manual & Automatic default, or single mode preference).'
   },
   {
     id: 'faq-sched-2',

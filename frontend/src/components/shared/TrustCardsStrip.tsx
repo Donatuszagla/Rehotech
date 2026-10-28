@@ -45,10 +45,10 @@ export const TrustCardsStrip: React.FC = () => {
               </div>
 
               {/* Centered Content */}
-              <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors">
                 {card.title}
               </h3>
-              <p className="text-xs text-gray-500 leading-relaxed max-w-[240px]">
+              <p className="text-sm text-gray-600 leading-relaxed max-w-[260px]">
                 {card.description}
               </p>
             </motion.div>

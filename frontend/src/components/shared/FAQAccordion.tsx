@@ -30,7 +30,7 @@ export const FAQAccordion: React.FC<{ limit?: number; items?: FAQItem[] }> = ({ 
               onClick={() => toggle(item.id)}
               className="w-full px-5 py-4 text-left flex items-center justify-between bg-white hover:text-blue-700 transition"
             >
-              <span className="font-semibold text-sm sm:text-base text-gray-900 pr-4">
+              <span className="font-semibold text-base sm:text-lg text-gray-900 pr-4">
                 {item.question}
               </span>
               <FaChevronDown
@@ -41,7 +41,7 @@ export const FAQAccordion: React.FC<{ limit?: number; items?: FAQItem[] }> = ({ 
             </button>
 
             {isOpen && (
-              <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-white">
+              <div className="px-5 pb-5 pt-3 text-sm sm:text-base text-gray-700 leading-relaxed border-t border-gray-100 bg-white">
                 {item.answer}
               </div>
             )}

@@ -8,7 +8,7 @@ const divisions = [
     name: 'Driving School & Consultancy',
     desc: 'Accredited driver education, DVLA licensing facilitation, and defensive road training.',
     path: '/driving-school',
-    image: '/images/ghana-driver-training.jpg',
+    image: '/images/ghana-driving-hero-lhd.jpg',
     active: true,
   },
   {
@@ -62,9 +62,9 @@ export const HubHome: React.FC = () => {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 space-y-5"
             >
-              <span className="inline-block text-xs font-semibold text-blue-700 tracking-wider uppercase">
+              {/* <span className="inline-block text-xs font-semibold text-blue-700 tracking-wider uppercase">
                 Rehotech Ghana • Est. 2016
-              </span>
+              </span> */}
               <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
                 One Partner.<br />Multiple Solutions.
               </h1>
@@ -93,14 +93,14 @@ export const HubHome: React.FC = () => {
               </div>
 
               {/* Minimal Trust Indicators */}
-              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-5 text-xs text-gray-500">
+              <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-5 text-sm text-gray-600">
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                   DVLA-Accredited Curriculum
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
-                  Accra &amp; Kumasi Campuses
+                  Accra &amp; Kumasi Branches
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
@@ -138,8 +138,8 @@ export const HubHome: React.FC = () => {
                   ★
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-900">DVLA Accredited</div>
-                  <div className="text-[10px] text-gray-400">Kumasi &amp; Accra Operations</div>
+                  <div className="text-sm font-bold text-gray-900">DVLA Accredited</div>
+                  <div className="text-xs text-gray-500">Kumasi &amp; Accra Operations</div>
                 </div>
               </div>
             </motion.div>
@@ -162,8 +162,8 @@ export const HubHome: React.FC = () => {
             </p>
           </div>
 
-          {/* Left-Aligned Divisions Grid with Full-Width Images */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Square Center-Aligned Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
             {divisions.map((d, idx) => (
               <motion.div
                 key={d.name}
@@ -172,53 +172,46 @@ export const HubHome: React.FC = () => {
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -6 }}
-                className="flex flex-col justify-between text-left items-start bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-700 hover:shadow-md transition-all duration-300 group w-full"
+                className="aspect-square flex flex-col items-center justify-between text-center p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-700 hover:shadow-md transition-all duration-300 group"
               >
-                {/* Full Width Image */}
-                <div className="w-full h-48 sm:h-52 overflow-hidden relative shrink-0">
+                {/* Centered Image (Square/Circular Frame) */}
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gray-200 mx-auto shrink-0 group-hover:scale-105 transition-transform duration-500">
                   <img
                     src={d.image}
                     alt={d.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-3 left-3">
-                    <span className="text-[10px] font-semibold text-white bg-gray-900/80 backdrop-blur-sm px-2.5 py-1 rounded">
-                      Division 0{idx + 1}
-                    </span>
-                  </div>
                 </div>
 
-                {/* Left-Aligned Information */}
-                <div className="p-5 sm:p-6 w-full flex-1 flex flex-col justify-between items-start text-left">
-                  <div className="w-full">
-                    <h3 className="font-bold text-gray-900 text-base sm:text-lg mb-1.5 group-hover:text-blue-700 transition-colors line-clamp-1">
-                      {d.name}
-                    </h3>
-                    <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
-                      {d.desc}
-                    </p>
-                  </div>
+                {/* Centered Title & Text */}
+                <div className="w-full my-2">
+                  <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1 group-hover:text-blue-700 transition-colors line-clamp-1">
+                    {d.name}
+                  </h3>
+                  <p className="text-xs text-gray-500 leading-relaxed max-w-[240px] mx-auto line-clamp-2">
+                    {d.desc}
+                  </p>
+                </div>
 
-                  {/* Left-Aligned Action Link */}
-                  <div className="w-full pt-3 border-t border-gray-100 flex items-center justify-start">
-                    {d.active ? (
-                      <Link
-                        to={d.path}
-                        className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold py-2 px-4 rounded transition shadow-sm"
-                      >
-                        <span>Enter Driving School</span>
-                        <FaArrowRight className="text-[9px]" />
-                      </Link>
-                    ) : (
-                      <Link
-                        to={d.path}
-                        className="inline-flex items-center gap-1.5 text-xs text-blue-700 hover:text-blue-800 font-semibold hover:underline"
-                      >
-                        <span>Inquire About Service</span>
-                        <FaArrowRight className="text-[9px]" />
-                      </Link>
-                    )}
-                  </div>
+                {/* Centered Action Link */}
+                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center">
+                  {d.active ? (
+                    <Link
+                      to={d.path}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+                    >
+                      <span>Enter Driving School</span>
+                      <FaArrowRight className="text-[9px]" />
+                    </Link>
+                  ) : (
+                    <Link
+                      to={d.path}
+                      className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-blue-700 font-medium"
+                    >
+                      <span>Inquire About Service</span>
+                      <FaArrowRight className="text-[9px]" />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             ))}
@@ -245,20 +238,20 @@ export const HubHome: React.FC = () => {
                 className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-md h-[340px] sm:h-[400px] w-full trapezium-left bg-gray-50"
               >
                 <img
-                  src="/images/ghana-driver-training.jpg"
-                  alt="Practical In-Car Driver Training in Ghana"
+                  src="/images/ghana-driving-cockpit-lhd.jpg"
+                  alt="Practical Left-Hand Drive In-Car Driver Training in Ghana"
                   className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
 
-              {/* Stevens-Inspired 70% Deposit Floating Badge */}
+              {/* 60% Deposit Floating Badge */}
               <div className="absolute -bottom-4 right-4 bg-white border border-gray-200 rounded-xl p-3 shadow-md animate-float flex items-center gap-2.5 z-10">
                 <div className="w-8 h-8 rounded-full border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
                   ★
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-900">70% Down Payment</div>
-                  <div className="text-[10px] text-gray-400">Begin training immediately</div>
+                  <div className="text-sm font-bold text-gray-900">60% Down Payment</div>
+                  <div className="text-xs text-gray-500">Begin training immediately</div>
                 </div>
               </div>
             </motion.div>
@@ -277,7 +270,7 @@ export const HubHome: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug">
                 Learn Safely. Pass Confidently.
               </h2>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-base leading-relaxed">
                 Structured driver education designed for Ghanaian road conditions, from beginner wheel controls to DVLA test clearance.
               </p>
 
@@ -288,7 +281,7 @@ export const HubHome: React.FC = () => {
                   'Flexible theory (live Zoom or classroom) with mock DVLA tests',
                   'Assistance with medical eye exams and official licensing',
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2.5 text-xs text-gray-700">
+                  <div key={idx} className="flex items-center gap-2.5 text-sm sm:text-base text-gray-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
                     <span>{item}</span>
                   </div>
@@ -298,13 +291,13 @@ export const HubHome: React.FC = () => {
               <div className="pt-4 flex items-center gap-3">
                 <Link
                   to="/driving-school/register"
-                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs px-5 py-2.5 rounded transition shadow-sm"
+                  className="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-6 py-3 rounded transition shadow-sm"
                 >
                   Enroll Today
                 </Link>
                 <Link
                   to="/driving-school/courses"
-                  className="border border-gray-300 text-gray-700 font-semibold text-xs px-5 py-2.5 rounded hover:border-gray-400 transition"
+                  className="border border-gray-300 text-gray-700 font-semibold text-sm px-5 py-3 rounded hover:border-gray-400 transition"
                 >
                   View Courses
                 </Link>

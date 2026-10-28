@@ -62,7 +62,7 @@ export const RegisterPage: React.FC = () => {
     whatsappNumber: '',
     dateOfBirth: '',
     gender: 'Male',
-    location: CAMPUSES[0] || 'Accra Campus',
+    location: CAMPUSES[0] || 'Accra Branch',
 
     // 2. ID Information (Strictly Ghana Card)
     idType: 'Ghana Card',
@@ -1138,10 +1138,10 @@ export const RegisterPage: React.FC = () => {
                       </select>
                     </div>
 
-                    {/* Campus / Location */}
+                    {/* Branch / Location */}
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                        Campus
+                        Training Branch
                       </label>
                       <select
                         name="location"
@@ -1168,7 +1168,7 @@ export const RegisterPage: React.FC = () => {
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols- sm:grid-cols-3 gap-4">
                     {/* ID Number */}
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
@@ -1388,24 +1388,6 @@ export const RegisterPage: React.FC = () => {
                         ))}
                       </select>
                     </div>
-
-                    {/* <div>
-                      <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                        Transmission Type *
-                      </label>
-                      <select
-                        name="transmission"
-                        value={formData.transmission}
-                        onChange={handleInputChange}
-                        className="w-full rounded-2xl mb-4 px-4 py-3 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-700 bg-white font-medium"
-                      >
-                        {TRANSMISSION_TYPES.map((type) => (
-                          <option key={type} value={type}>
-                            {type === 'Both (Manual & Automatic)' ? `${type} — Default` : type}
-                          </option>
-                        ))}
-                      </select>
-                    </div> */}
 
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">

@@ -55,7 +55,7 @@ export const CorporateRegistrationFlow: React.FC<{
     email: '',
     phone: '',
     whatsappNumber: '',
-    campus: CAMPUSES[0] || 'Accra Campus',
+    campus: CAMPUSES[0] || 'Accra Branch',
     trainingLocationPreference: 'Rehotech Training Grounds',
     paymentMethod: 'Paystack',
     notes: '',
@@ -425,7 +425,7 @@ export const CorporateRegistrationFlow: React.FC<{
 
           <div>
             <span className="font-bold text-gray-800 uppercase block mb-1">Training Program Details:</span>
-            <div className="text-gray-700">Campus: <strong className="text-gray-900">{orgData.campus}</strong></div>
+            <div className="text-gray-700">Branch: <strong className="text-gray-900">{orgData.campus}</strong></div>
             <div className="text-gray-700">Location: <strong className="text-gray-900">{orgData.trainingLocationPreference}</strong></div>
             <div className="text-gray-700">Total Enrolled Trainees: <strong className="text-gray-900">{submissionResult.traineeCount} Personnel</strong></div>
             <div className="text-gray-700">Payment Status: <span className="font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Awaiting Bank Transfer</span></div>
@@ -778,12 +778,12 @@ export const CorporateRegistrationFlow: React.FC<{
 
           <div>
             <label className="block font-semibold text-gray-700 mb-1">
-              Academy Campus *
+              Academy Branch *
             </label>
             <select
               value={orgData.campus}
               onChange={(e) => setOrgData({ ...orgData, campus: e.target.value })}
-              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-xs bg-white"
+              className="w-full p-2.5 mb-3 px-4 py-3 border rounded-2xl border border-gray-300 text-sm bg-white"
             >
               {CAMPUSES.map((c) => (
                 <option key={c} value={c}>
