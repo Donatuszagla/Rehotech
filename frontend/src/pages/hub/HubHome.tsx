@@ -181,11 +181,6 @@ export const HubHome: React.FC = () => {
                     alt={d.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3">
-                    <span className="text-[10px] font-semibold text-white bg-gray-900/80 backdrop-blur-sm px-2.5 py-1 rounded">
-                      Division 0{idx + 1}
-                    </span>
-                  </div>
                 </div>
 
                 {/* Left-Aligned Title & Text */}

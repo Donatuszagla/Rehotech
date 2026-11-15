@@ -5,7 +5,7 @@ import { useQuery } from '@apollo/client';
 import { GET_PACKAGES } from '../../graphql/queries';
 import { PACKAGES_DATA } from '../../graphql/mockData';
 import { PackageTable } from '../../components/division/PackageTable';
-import { PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
+import { PackageTableSkeleton } from '../../components/shared/SkeletonLoaders';
 import { FaArrowRight } from 'react-icons/fa';
 
 export const PackagesPage: React.FC = () => {
@@ -86,14 +86,10 @@ export const PackagesPage: React.FC = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12">
-        {/* Pricing Cards with Stevens-Style Tab Switcher */}
+        {/* Driving School Package Pricing in Tabular Form */}
         <div className="mb-12">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <PackageCardSkeleton key={i} />
-              ))}
-            </div>
+            <PackageTableSkeleton />
           ) : (
             <PackageTable packages={packages} />
           )}

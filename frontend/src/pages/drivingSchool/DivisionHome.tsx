@@ -11,7 +11,7 @@ import { FAQAccordion } from '../../components/shared/FAQAccordion';
 import { CourseCard } from '../../components/division/CourseCard';
 import { PackageTable } from '../../components/division/PackageTable';
 import { ScrollReveal } from '../../components/shared/ScrollReveal';
-import { CourseCardSkeleton, PackageCardSkeleton } from '../../components/shared/SkeletonLoaders';
+import { CourseCardSkeleton, PackageTableSkeleton } from '../../components/shared/SkeletonLoaders';
 import { FaPhoneAlt, FaWhatsapp, FaArrowRight, FaShieldAlt, FaCar, FaClock } from 'react-icons/fa';
 
 export const DivisionHome: React.FC = () => {
@@ -350,11 +350,7 @@ export const DivisionHome: React.FC = () => {
           </div>
 
           {packagesLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <PackageCardSkeleton key={i} />
-              ))}
-            </div>
+            <PackageTableSkeleton />
           ) : (
             <PackageTable packages={packages} />
           )}

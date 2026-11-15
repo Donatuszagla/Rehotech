@@ -399,105 +399,156 @@ export const COURSES_DATA: Course[] = [
 
 export const PACKAGES_DATA: PackageTier[] = [
   {
-    id: 'pkg-beginner-license',
-    name: 'Beginner Driver with License',
-    badge: 'Most Popular',
-    price: 2600,
-    period: '4–6 Weeks Course',
-    isFeatured: true,
-    description: 'All-inclusive training program for absolute beginners desiring complete driving mastery and an official DVLA driver\'s license.',
+    id: 'pkg-regular-no-license',
+    name: 'Regular without license',
+    badge: 'Comprehensive',
+    price: 2300,
+    period: '6 weeks',
+    isFeatured: false,
+    description: 'Full 6-week foundational driver training course focusing on vehicle control, maneuvers, and highway safety without DVLA licensing fees.',
     inclusions: [
-      '20 Hours Theory ( Zoom / In person ) Lectures',
-      '24 Hours Hands-on Practical Lessons on Modern Training Fleet',
-      'Learner Permit Clearance & Processing',
-      'Official Ghana Highway Code & Learning Materials',
-      'DVLA Computerized Mock Examination Prep',
-      'Official DVLA Driver\'s License (Class B) Issuance Facilitation'
-    ],
-    exclusions: ['Optional expedited express DVLA processing'],
-    recommendedFor: 'New learners wanting complete training plus official license'
-  },
-  {
-    id: 'pkg-beginner-no-license',
-    name: 'Beginner Driver without License',
-    price: 1900,
-    period: '3–4 Weeks Course',
-    description: 'Focuses entirely on driving competence, muscle memory, and vehicle handling without immediate licensing fees.',
-    inclusions: [
-      '16 Hours Theory ( Zoom / In person ) Lectures',
-      '20 Hours Hands-on Practical Lessons on Modern Training Fleet',
+      '6 Weeks In-Car Practical Lessons on Modern Training Fleet',
+      'Theory & Road Safety Lectures (Zoom / In-person)',
       'Ghana Highway Code & Study Materials Provided',
-      'Pedal Coordination & Maneuver Training',
+      'Reverse, Parallel Parking & Hill Control Clinic',
       'Certificate of Competence upon completion'
     ],
     exclusions: ['DVLA License Processing'],
-    recommendedFor: 'Students & learners desiring road skills before licensing'
+    recommendedFor: 'Beginners desiring complete driving skills before licensing'
   },
   {
-    id: 'pkg-polish-license',
-    name: 'Polish with License',
-    price: 2550,
-    period: '2–3 Weeks Course',
-    description: 'Targeted maneuvers, precision clinics, and complete DVLA license verification and processing.',
+    id: 'pkg-regular-std-license',
+    name: 'Regular with standard license',
+    badge: 'Most Popular',
+    price: 2950,
+    period: '6 weeks',
+    isFeatured: true,
+    description: 'Our flagship 6-week beginner program including complete in-car training, theory, and standard official DVLA driver\'s license facilitation.',
     inclusions: [
-      '10 Hours Theory ( Zoom / In person ) Lectures',
-      '15 Hours Practical Driving Refinement on Modern Training Fleet',
-      'Learner Permit Clearance & Processing',
-      'Parking, Reverse & Hill Control Precision Clinic',
-      'Official DVLA Driver\'s License (Class B) Processing'
+      '6 Weeks Comprehensive In-Car Lessons on Modern Training Fleet',
+      'Full Theory, Hazard Perception & Highway Code Lectures',
+      'Learner Permit Clearance & Verification',
+      'DVLA Computerized Mock Examination Prep',
+      'Official DVLA Driver\'s License (Standard Processing)'
     ],
-    recommendedFor: 'Drivers needing maneuver refinement and legitimate license'
+    recommendedFor: 'New learners seeking thorough training with standard official license'
+  },
+  {
+    id: 'pkg-regular-prem-license',
+    name: 'Regular with premium license',
+    badge: 'Premium Track',
+    price: 3200,
+    period: '6 weeks',
+    isFeatured: false,
+    description: 'Complete 6-week driver education with premium expedited DVLA license scheduling, priority test escort, and personalized instructor support.',
+    inclusions: [
+      '6 Weeks In-Car Practical Lessons on Modern Training Fleet',
+      'Priority Theory Sessions & Interactive Mock Exams',
+      'Expedited Learner Permit Clearance',
+      'Priority DVLA Road Test Booking & VIP Escort',
+      'Official DVLA Driver\'s License (Premium Track)'
+    ],
+    recommendedFor: 'Learners seeking comprehensive training with expedited licensing support'
+  },
+  {
+    id: 'pkg-express-no-license',
+    name: 'Express without license',
+    badge: 'Fast Track',
+    price: 2700,
+    period: '3 weeks',
+    isFeatured: false,
+    description: 'Accelerated 3-week intensive program designed for fast-paced learners desiring rapid driving competence and daily road practice.',
+    inclusions: [
+      '3 Weeks Intensive Daily Practical Lessons',
+      'Fast-Track Theory & Road Safety Modules',
+      'Highway Cruising, Roundabouts & Hill Starts',
+      'Certificate of Competence upon completion'
+    ],
+    exclusions: ['DVLA License Processing'],
+    recommendedFor: 'Fast learners needing rapid driving competence in 3 weeks'
+  },
+  {
+    id: 'pkg-express-std-license',
+    name: 'Express with standard license',
+    badge: 'Recommended',
+    price: 3350,
+    period: '3 weeks',
+    isFeatured: true,
+    description: 'Intensive 3-week accelerated driver training paired with standard DVLA computerized test prep and official license facilitation.',
+    inclusions: [
+      '3 Weeks Intensive Practical Wheel Training',
+      'Fast-Track Theory & Mock Exam Preparation',
+      'Learner Permit Clearance & Processing',
+      'Official DVLA Road Test Booking & Facilitation',
+      'Official DVLA Driver\'s License (Standard Processing)'
+    ],
+    recommendedFor: 'Learners needing fast 3-week training combined with official licensing'
+  },
+  {
+    id: 'pkg-express-prem-license',
+    name: 'Express with premium license',
+    badge: 'VIP Express',
+    price: 3600,
+    period: '3 weeks',
+    isFeatured: false,
+    description: 'VIP fast-track training program combining 3-week intensive coaching with expedited priority DVLA licensing and personal escort.',
+    inclusions: [
+      '3 Weeks Intensive Practical Coaching on Modern Fleet',
+      'One-on-One Dedicated Senior Instructor',
+      'Fast-Track DVLA Exam Prep & Priority Test Scheduling',
+      'Official DVLA Driver\'s License (Premium Track)'
+    ],
+    recommendedFor: 'Busy executives & professionals needing quick 3-week mastery with VIP licensing'
   },
   {
     id: 'pkg-polish-no-license',
-    name: 'Polish without License',
-    price: 1850,
-    period: '1–2 Weeks Course',
-    description: 'Skills booster and anxiety elimination clinic for already-licensed or overseas drivers without licensing fees.',
+    name: 'Polishing without license',
+    badge: 'Refresher',
+    price: 1800,
+    period: '2-4 weeks',
+    isFeatured: false,
+    description: 'Targeted maneuvers and anxiety elimination refresher course for licensed or returning drivers without licensing fees.',
     inclusions: [
-      '6 Hours Theory ( Zoom / In person ) Lectures',
-      '12 Hours 1-on-1 Practical Wheel Training',
-      'Choice of Manual or Automatic Modern Training Car',
-      'Roundabouts, Highway Merging & Reverse Clinic',
-      'Dedicated Certified Driving Instructor'
+      '2-4 Weeks Practical Refinement Lessons',
+      'Parallel Parking, Bay Parking & Reverse Clinic',
+      'Steep Incline Starts & Stop-and-Go Traffic',
+      'Roundabouts & Defensive Collision Avoidance'
     ],
     exclusions: ['DVLA License Processing'],
-    recommendedFor: 'Drivers needing a confidence booster or retraining'
+    recommendedFor: 'Drivers needing confidence booster and maneuver refinement'
   },
   {
-    id: 'pkg-executive',
-    name: 'Executive All-Inclusive',
-    badge: 'VIP Turnkey',
-    price: 4000,
-    period: '4–6 Weeks Turnkey',
-    isFeatured: true,
-    description: 'Premium VIP turnkey experience: complete hands-off peace of mind. Every single requirement, training hour, and licensing step handled.',
+    id: 'pkg-polish-std-license',
+    name: 'Polishing with standard license',
+    badge: 'Refresher + License',
+    price: 2450,
+    period: '2-4 weeks',
+    isFeatured: false,
+    description: 'Targeted skills polishing combined with standard DVLA theory verification, mock exam prep, and official driver\'s license acquisition.',
     inclusions: [
-      '30 Hours Hands-on Practical Lessons on Modern Training Fleet',
-      'Unlimited Theory ( Zoom / In person ) & Weekend Clinics',
+      '2-4 Weeks Practical Skills Refinement',
+      'Parking & Maneuver Precision Clinic',
+      'DVLA Theory Review & Computerized Mock Exam Prep',
+      'Official DVLA Driver\'s License (Standard Processing)'
+    ],
+    recommendedFor: 'Proficient drivers needing skill refinement and standard official license'
+  },
+  {
+    id: 'pkg-polish-prem-license',
+    name: 'Polishing with premium license',
+    badge: 'VIP Polishing',
+    price: 2700,
+    period: '2-4 weeks',
+    isFeatured: false,
+    description: 'Precision maneuver training combined with expedited premium DVLA licensing support and priority test scheduling.',
+    inclusions: [
+      '2-4 Weeks Precision Practical Training',
+      'Targeted Maneuvers & Hazard Perception',
       'Learner Permit Clearance & Processing',
-      'All DVLA Computerized Exam & Booking Fees Included',
-      'Car Rental & Escort for Official DVLA Road Test',
-      'Official DVLA Driver\'s License Home/Office Delivery Facilitation',
-      'Priority Scheduling & Dedicated Senior VIP Instructor',
-      'Student Portal VIP Access with full lesson recordings'
+      'Priority DVLA Exam Scheduling & Escort',
+      'Official DVLA Driver\'s License (Premium Track)'
     ],
-    recommendedFor: 'Busy executives, university students & professionals'
-  },
-  {
-    id: 'pkg-license-only',
-    name: 'License Only',
-    price: 1750,
-    period: '1–2 Weeks Accelerated',
-    description: 'Direct licensing verification track for experienced drivers who already know how to drive.',
-    inclusions: [
-      '8 Hours DVLA Mock Exam Preparation & Theory Review',
-      '4 Hours In-Car Competency Evaluation on Modern Training Fleet',
-      'Certified Medical Eye Examination Included',
-      'DVLA Written & Practical Test Scheduling',
-      'Official DVLA Driver\'s License (Class B) Issuance Facilitation'
-    ],
-    recommendedFor: 'Proficient drivers needing legitimate DVLA licensing'
+    recommendedFor: 'Proficient drivers wanting skills refinement with expedited premium licensing'
   }
 ];
 

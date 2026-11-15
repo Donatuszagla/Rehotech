@@ -85,6 +85,27 @@ export const PackageCardSkeleton: React.FC = () => {
   );
 };
 
+export const PackageTableSkeleton: React.FC = () => {
+  return (
+    <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm animate-pulse">
+      <div className="h-14 bg-gray-50 border-b border-gray-200 flex items-center px-6 gap-6">
+        <div className="h-4 bg-gray-200 rounded w-1/4 skeleton-shimmer" />
+        <div className="h-4 bg-gray-200 rounded w-1/6 skeleton-shimmer" />
+        <div className="h-4 bg-gray-200 rounded w-1/6 skeleton-shimmer" />
+        <div className="h-4 bg-gray-200 rounded w-24 ml-auto skeleton-shimmer" />
+      </div>
+      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+        <div key={i} className="h-16 border-b border-gray-100 flex items-center px-6 gap-6">
+          <div className="h-4 bg-gray-200 rounded w-1/3 skeleton-shimmer" />
+          <div className="h-4 bg-gray-100 rounded w-1/6 skeleton-shimmer" />
+          <div className="h-5 bg-gray-200 rounded w-1/6 skeleton-shimmer" />
+          <div className="h-9 bg-gray-200 rounded w-28 ml-auto skeleton-shimmer" />
+        </div>
+      ))}
+    </div>
+  );
+};
+
 /**
  * Skeleton wireframe for FAQ Items
  */

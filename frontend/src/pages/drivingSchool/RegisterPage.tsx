@@ -51,7 +51,7 @@ export const RegisterPage: React.FC = () => {
   const packagesList = packagesData?.packages || PACKAGES_DATA;
 
   const preSelectedCourse = searchParams.get('course') || (coursesList[0]?.id || 'course-beginner-license');
-  const preSelectedPkg = searchParams.get('package') || (packagesList[0]?.id || 'pkg-beginner-license');
+  const preSelectedPkg = searchParams.get('package') || (packagesList[0]?.id || 'pkg-regular-std-license');
 
   // ── Form State ─────────────────────────────────────────────────────────
   const [formData, setFormData] = useState({
@@ -117,8 +117,8 @@ export const RegisterPage: React.FC = () => {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const errorBannerRef = useRef<HTMLDivElement>(null);
 
-  const selectedCourse = COURSES_DATA.find((c) => c.id === formData.courseId) || COURSES_DATA[0];
-  const selectedPackage = PACKAGES_DATA.find((p) => p.id === formData.packageId) || PACKAGES_DATA[1];
+  const selectedCourse = coursesList.find((c: any) => c.id === formData.courseId) || COURSES_DATA[0];
+  const selectedPackage = packagesList.find((p: any) => p.id === formData.packageId) || PACKAGES_DATA[0];
 
   // Paystack Merchant Public Key (Ghana Test Key)
   const envKey = (import.meta.env.VITE_PAYSTACK_PUBLIC_KEY as string)?.trim();
@@ -354,18 +354,34 @@ export const RegisterPage: React.FC = () => {
 
     // Synchronize Course and Package automatically
     const COURSE_TO_PACKAGE: Record<string, string> = {
-      'course-beginner-license': 'pkg-beginner-license',
-      'course-beginner-no-license': 'pkg-beginner-no-license',
-      'course-polish-license': 'pkg-polish-license',
+      'course-beginner-license': 'pkg-regular-std-license',
+      'course-beginner-no-license': 'pkg-regular-no-license',
+      'course-polish-license': 'pkg-polish-std-license',
       'course-polish-no-license': 'pkg-polish-no-license',
-      'course-executive': 'pkg-executive',
-      'course-license-only': 'pkg-license-only',
+      'course-executive': 'pkg-express-prem-license',
+      'course-license-only': 'pkg-regular-prem-license',
+      // backward compatibility aliases
+      'pkg-beginner-license': 'pkg-regular-std-license',
+      'pkg-beginner-no-license': 'pkg-regular-no-license',
+      'pkg-polish-license': 'pkg-polish-std-license',
+      'pkg-polish-no-license': 'pkg-polish-no-license',
+      'pkg-executive': 'pkg-express-prem-license',
+      'pkg-license-only': 'pkg-regular-prem-license',
     };
     const PACKAGE_TO_COURSE: Record<string, string> = {
+      'pkg-regular-no-license': 'course-beginner-no-license',
+      'pkg-regular-std-license': 'course-beginner-license',
+      'pkg-regular-prem-license': 'course-beginner-license',
+      'pkg-express-no-license': 'course-beginner-no-license',
+      'pkg-express-std-license': 'course-beginner-license',
+      'pkg-express-prem-license': 'course-executive',
+      'pkg-polish-no-license': 'course-polish-no-license',
+      'pkg-polish-std-license': 'course-polish-license',
+      'pkg-polish-prem-license': 'course-polish-license',
+      // legacy IDs that differ
       'pkg-beginner-license': 'course-beginner-license',
       'pkg-beginner-no-license': 'course-beginner-no-license',
       'pkg-polish-license': 'course-polish-license',
-      'pkg-polish-no-license': 'course-polish-no-license',
       'pkg-executive': 'course-executive',
       'pkg-license-only': 'course-license-only',
     };
